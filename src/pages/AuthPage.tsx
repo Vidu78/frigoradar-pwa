@@ -139,19 +139,20 @@ export default function AuthPage() {
           <form onSubmit={handleEmailAuth} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             
             <div className="input-group" style={{ marginBottom: 0 }}>
-              <label className="input-label">{t('auth.email')}</label>
+              <label className="input-label" htmlFor="auth-email">{t('auth.email')}</label>
               <div style={{ position: 'relative' }}>
                 <Mail size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input-field" placeholder={t('auth.email_placeholder')} style={{ width: '100%', paddingLeft: '42px' }} />
+                <input id="auth-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="input-field" placeholder={t('auth.email_placeholder')} style={{ width: '100%', paddingLeft: '42px' }} />
               </div>
             </div>
 
             <div className="input-group" style={{ marginBottom: '8px' }}>
-              <label className="input-label">{t('auth.password')}</label>
+              <label className="input-label" htmlFor="auth-password">{t('auth.password')}</label>
               <div style={{ position: 'relative' }}>
                 <Lock size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input 
-                  type={showPassword ? "text" : "password"} 
+                <input
+                  id="auth-password"
+                  type={showPassword ? "text" : "password"}
                   required 
                   value={password} 
                   onChange={(e) => setPassword(e.target.value)} 
@@ -161,6 +162,8 @@ export default function AuthPage() {
                 />
                 <button 
                   type="button"
+                  aria-label={t('auth.password')}
+                  aria-pressed={showPassword}
                   onClick={() => setShowPassword(!showPassword)}
                   style={{ position: 'absolute', right: '14px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: 0, display: 'flex', alignItems: 'center' }}
                 >
