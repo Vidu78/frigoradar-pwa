@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI, type GenerateContentRequest } from '@google/generative-ai';
+import { segnala } from './segnala.js';
 
 // Ordine di preferenza: vince il primo che risponde, gli altri sono la rete.
 // Verificato il 22/09/2026: sul piano gratuito gemini-3.6-flash ha una manciata
@@ -39,12 +40,20 @@ export async function generaTesto(
           `out=${u?.candidatesTokenCount ?? '?'} think=${(u as any)?.thoughtsTokenCount ?? 0}` +
           (esiti.length ? ` (dopo ${esiti.join(', ')})` : '')
         );
+        await segnala({
+          tipo: 'ai', modello: nome, in: u?.promptTokenCount ?? 0,
+          out: (u?.candidatesTokenCount ?? 0) + ((u as any)?.thoughtsTokenCount ?? 0),
+        });
         return result.response.text().trim();
       } catch (e: any) {
         const status: number | undefined = e?.status;
         esiti.push(`${nome}=${status ?? 'rete'}`);
         // Chiave errata, prompt rifiutato, ecc.: insistere non serve.
-        if (status !== undefined && status !== 404 && !TRANSITORI.has(status)) throw e;
+        // 402 = credito prepagato finito, 403 = fatturazione sospesa: qui arriva l'email.
+        if (status !== undefined && status !== 404 && !TRANSITORI.has(status)) {
+          await segnala({ tipo: 'errore', dove: 'gemini', messaggio: `${nome} ${status}: ${String(e?.message ?? '').slice(0, 300)}` });
+          throw e;
+        }
         if (status === 404) break;
         if (tentativo < tentativi) await new Promise(r => setTimeout(r, ATTESA_MS));
       }
@@ -54,6 +63,7 @@ export async function generaTesto(
   // dover indovinare dal solo ultimo errore. Il flag dice al chiamante che
   // e' un guasto passeggero di Google, non una richiesta sbagliata: merita
   // "riprova tra poco", non "errore del server".
+  await segnala({ tipo: 'errore', dove: 'gemini', messaggio: `nessun modello ha risposto (${esiti.join(', ')})` });
   const e = new Error(`Gemini non disponibile (${esiti.join(', ')})`) as Error & { aiOccupata?: boolean };
   e.aiOccupata = true;
   throw e;

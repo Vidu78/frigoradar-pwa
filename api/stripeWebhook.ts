@@ -1,6 +1,7 @@
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import { segnala } from '../lib/segnala.js';
 
 // Il piano lo decide solo questo file, e solo dopo aver verificato la firma di
 // Stripe: e' l'unico punto autorizzato a scrivere households.plan.
@@ -45,7 +46,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const aggiorna = async (householdId: string, campi: Record<string, unknown>) => {
     const { error } = await supabase.from('households').update(campi).eq('id', householdId);
-    if (error) console.error('Aggiornamento household fallito:', error);
+    if (error) {
+      console.error('Aggiornamento household fallito:', error);
+      // Qualcuno ha pagato (o disdetto) e il piano non si e' aggiornato: va saputo subito.
+      await segnala({ tipo: 'errore', dove: 'pagamenti', messaggio: `household ${householdId}: piano non aggiornato (${error.message})` });
+    }
   };
 
   try {
