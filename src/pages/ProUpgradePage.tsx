@@ -184,7 +184,8 @@ export default function ProUpgradePage() {
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'center' }}>
             {t('pro.already_pro_sub')}
           </p>
-          <button
+          {/* nelle app (iOS/Android) niente link alla gestione Stripe: Apple e Play lo contano come acquisto esterno */}
+          {!niente_acquisto && <button
             onClick={apriGestione}
             disabled={loading}
             style={{
@@ -195,7 +196,7 @@ export default function ProUpgradePage() {
             }}
           >
             <Settings size={18} /> {t('pro.manage')}
-          </button>
+          </button>}
           <button
             onClick={() => navigate('/')}
             style={{
