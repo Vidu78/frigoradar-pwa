@@ -55,12 +55,24 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const stripe = new Stripe(chiave);
   const origine = `https://${req.headers.host}`;
 
+  // Un cliente salvato quando Stripe era in sandbox non esiste nell'account live:
+  // passarlo fa fallire il checkout ("No such customer"). Se non c'e', si riparte da zero.
+  let cliente: string | undefined = household.stripe_customer_id || undefined;
+  if (cliente) {
+    try {
+      const c = await stripe.customers.retrieve(cliente);
+      if ((c as any).deleted) cliente = undefined;
+    } catch {
+      cliente = undefined;
+    }
+  }
+
   try {
     const sessione = await stripe.checkout.sessions.create({
       mode: 'subscription',
       line_items: [{ price: prezzo, quantity: 1 }],
-      customer: household.stripe_customer_id || undefined,
-      customer_email: household.stripe_customer_id ? undefined : utente.email,
+      customer: cliente,
+      customer_email: cliente ? undefined : utente.email,
       // Il webhook si fida solo di questo: l'id non passa mai dal client.
       metadata: { household_id: household.id },
       subscription_data: { metadata: { household_id: household.id } },
