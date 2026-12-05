@@ -11,6 +11,11 @@ import { registerSW } from 'virtual:pwa-register';
 // aggiornamenti. immediate: true registra subito, senza aspettare il load.
 registerSW({ immediate: true });
 
+// App Android (TWA): il referrer android-app:// c'e' solo qui, all'avvio. Va letto
+// subito: la pagina PRO e' lazy e, se si apre dopo il login Google, il referrer e'
+// gia' Supabase e il checkout Stripe ricompariva dentro l'app (vietato da Play).
+if (document.referrer.startsWith('android-app://')) sessionStorage.setItem('twa', '1');
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />

@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 // quindi li' l'acquisto Stripe non si mostra affatto. Il referrer c'e' solo
 // all'avvio freddo (dopo il login Google diventa Supabase), percio' il flag
 // si tiene in sessionStorage: sopravvive al giro OAuth, non a Chrome.
-if (document.referrer.startsWith('android-app://')) sessionStorage.setItem('twa', '1');
+// il flag lo scrive main.tsx all'avvio: questa pagina e' lazy e arriverebbe tardi.
 const inAppAndroid = sessionStorage.getItem('twa') === '1';
 // stessa regola nell'app iOS: niente acquisti fuori dal sistema di Apple
 const niente_acquisto = inAppAndroid || navigator.userAgent.includes('FrigoRadarApp');
