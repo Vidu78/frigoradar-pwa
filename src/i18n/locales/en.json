@@ -593,5 +593,11 @@
     "kept_text": "Nothing traceable to you. Only the data the law requires us to keep remains: PRO subscription payment receipts, held by Stripe for tax purposes. Everything else is deleted within <strong>30 days</strong> of the request.",
     "doubts": "Any questions:",
     "privacy": "Privacy policy"
+  },
+  "push_invite": {
+    "title": "Want a heads-up before food expires?",
+    "sub": "One morning notification when something is about to expire.",
+    "yes": "Yes, notify me",
+    "later": "Not now"
   }
 }

@@ -593,5 +593,11 @@
     "kept_text": "Nulla di riconducibile a te. Restano solo i dati che la legge ci impone di conservare: le ricevute dei pagamenti dell'abbonamento PRO, tenute da Stripe per gli obblighi fiscali. Tutto il resto viene eliminato entro <strong>30 giorni</strong> dalla richiesta.",
     "doubts": "Per qualsiasi dubbio:",
     "privacy": "Informativa privacy"
+  },
+  "push_invite": {
+    "title": "Ti avviso prima che scada?",
+    "sub": "Una notifica al mattino quando un prodotto sta per scadere.",
+    "yes": "Sì, avvisami",
+    "later": "Non ora"
   }
 }

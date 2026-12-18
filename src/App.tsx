@@ -19,6 +19,7 @@ const LoyaltyWallet = lazy(() => import('./pages/LoyaltyWallet'));
 import BottomNavigation, { type TabType } from './components/BottomNavigation';
 import PendingRecipeBanner from './components/PendingRecipeBanner';
 import Toast from './components/Toast';
+import InvitoNotifiche from './components/InvitoNotifiche';
 import { Download, X, Receipt, Camera, Plus as PlusIcon } from 'lucide-react';
 const AddItemModal = lazy(() => import('./components/AddItemModal'));
 const ReceiptScannerModal = lazy(() => import('./components/ReceiptScannerModal'));
@@ -87,7 +88,8 @@ const AppContainer = () => {
   return (
     <div style={{ height: '100dvh', width: '100vw', overflow: 'hidden', position: 'relative', display: 'flex', flexDirection: 'column' }}>
       <Toast />
-      
+      <InvitoNotifiche />
+
       {/* PWA Install Banner */}
       {deferredPrompt && (
         <div style={{ background: 'linear-gradient(135deg, var(--primary) 0%, #27AE60 100%)', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 1000, position: 'relative', flexShrink: 0 }}>
