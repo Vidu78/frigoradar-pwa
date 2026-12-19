@@ -1,14 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useShoppingStore } from '../store/shoppingStore';
 import { useInventoryStore } from '../store/inventoryStore';
-import { useAuthStore } from '../store/authStore';
-import { ShoppingCart, CheckCircle2, Circle, Plus, Trash2, ArrowRight, Lock } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { ShoppingCart, CheckCircle2, Circle, Plus, Trash2, ArrowRight } from 'lucide-react';
 import AddItemModal from '../components/AddItemModal';
 import { LoyaltyWalletModal } from './LoyaltyWallet';
 import { CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { inNativeApp } from '../lib/nativeApp';
 import { useOfferteStore } from '../store/offerteStore';
 import { offertePer } from '../utils/offerte';
 import { nomeCatena } from '../data/catene';
@@ -16,9 +13,7 @@ import { OffertaSuVoce, SceltaSupermercati, CercaOfferte, NegoziVicini } from '.
 import { Star, Tag } from 'lucide-react';
 
 export default function ShoppingList() {
-  const navigate = useNavigate();
   const { t } = useTranslation();
-  const { isPro } = useAuthStore();
   const { items, fetchItems, addItem, toggleItemCheck, removeItem } = useShoppingStore();
   const { items: inventory, fetchItems: fetchInventory, addItem: addToInventory } = useInventoryStore();
   // Quanti ne hai gia' in casa, per non ricomprare cio' che c'e' (confronto per nome)
@@ -101,21 +96,6 @@ export default function ShoppingList() {
         </button>
       </div>
 
-      {!isPro && (
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backdropFilter: 'blur(12px)', background: 'rgba(0,0,0,0.4)', zIndex: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', textAlign: 'center' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px', boxShadow: '0 0 30px rgba(255,215,0,0.4)' }}>
-            <Lock size={40} color="black" />
-          </div>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '12px', color: '#FFD700' }}>{t('common.premium_feature')}</h2>
-          <p style={{ color: 'white', fontSize: '1.1rem', marginBottom: '32px', maxWidth: '300px', lineHeight: '1.5' }}>{t('shopping.premium_sub')}</p>
-          {!inNativeApp() && <button 
-            onClick={() => navigate('/pro')}
-            style={{ padding: '16px 32px', borderRadius: '16px', border: 'none', background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', color: 'black', fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 8px 20px rgba(255, 215, 0, 0.4)' }}
-          >
-            {t('common.discover_pro')}
-          </button>}
-        </div>
-      )}
 
       {/* I tuoi supermercati */}
       {catene.length === 0 ? (

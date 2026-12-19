@@ -29,9 +29,9 @@ const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string; color
 export default function BottomNavigation({ activeTab, onTabChange, onAddClick }: BottomNavigationProps) {
   const { t } = useTranslation();
   const { isPro } = useAuthStore();
-  // tolte una per lato (spesa a sinistra, ricette a destra): la barra resta simmetrica
   const voci = nascondiPro(isPro) ? VOCI.filter((v) => !TAB_SOLO_PRO.includes(v.tab)) : VOCI;
-  const META = voci.length / 2;
+  // ponytail: con 5 voci (iOS senza PRO) tre a sinistra e due a destra
+  const META = Math.ceil(voci.length / 2);
 
   const voce = ({ tab, icona: Icona, etichetta, colore, tour }: typeof VOCI[number]) => {
     const attiva = activeTab === tab;

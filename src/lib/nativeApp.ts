@@ -9,5 +9,6 @@ export function askNativeApp(msg: Record<string, unknown>): void {
 
 // Nell'app iOS il PRO non si puo' comprare (Apple vieta pagamenti esterni):
 // chi non e' PRO non vede proprio le schede che ne dipendono.
-export const TAB_SOLO_PRO = ['shopping', 'recipes'];
+// Lista spesa e offerte sono gratis per tutti dal 19/12/2026: resta fuori solo Ricette AI.
+export const TAB_SOLO_PRO = ['recipes'];
 export const nascondiPro = (isPro: boolean): boolean => inNativeApp() && !isPro;

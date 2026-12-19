@@ -74,7 +74,7 @@ export default function WelcomeTutorialModal({ onComplete }: GuidedTourProps) {
 
   const { isPro } = useAuthStore();
   // nell'app iOS senza PRO quelle schede non ci sono: niente passi del tour a vuoto
-  const steps = nascondiPro(isPro) ? TOUR_STEPS.filter((s) => s.id !== 'add_product' && s.id !== 'recipes') : TOUR_STEPS;
+  const steps = nascondiPro(isPro) ? TOUR_STEPS.filter((s) => s.id !== 'recipes') : TOUR_STEPS;
   const current = steps[step];
 
   // Trova il rect dell'elemento target

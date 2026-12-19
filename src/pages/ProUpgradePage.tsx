@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { authHeaders, limiteRaggiunto } from '../lib/api';
-import { Sparkles, ShoppingCart, Users, CheckCircle2, ChevronLeft, Loader2, Star, Home, Settings } from 'lucide-react';
+import { Sparkles, Users, CheckCircle2, ChevronLeft, Loader2, Star, Home, Settings } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useDialogStore } from '../store/dialogStore';
 import { useTranslation } from 'react-i18next';
@@ -143,16 +143,6 @@ export default function ProUpgradePage() {
           <div>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_chef')}</h3>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t('pro.feat_chef_sub')}</p>
-          </div>
-        </div>
-
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid rgba(255,215,0,0.2)' }}>
-          <div style={{ background: 'rgba(255,215,0,0.1)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
-            <ShoppingCart size={24} color="#FFD700" />
-          </div>
-          <div>
-            <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_shopping')}</h3>
-            <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t('pro.feat_shopping_sub')}</p>
           </div>
         </div>
 
