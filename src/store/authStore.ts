@@ -54,9 +54,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     });
 
     supabase.auth.onAuthStateChange((_event, session) => {
-      set({ 
-        session, 
-        isPro: false,
+      set({
+        session,
+        // Stesso utente (es. preferenze salvate): il piano non cambia, niente lucchetto che lampeggia
+        isPro: get().session?.user?.id === session?.user?.id ? get().isPro : false,
         hasCompletedOnboarding: session?.user?.user_metadata?.has_completed_onboarding === true,
         preferences: session?.user?.user_metadata?.onboarding_preferences || null,
         stats: {

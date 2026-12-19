@@ -9,6 +9,11 @@ import { LoyaltyWalletModal } from './LoyaltyWallet';
 import { CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { inNativeApp } from '../lib/nativeApp';
+import { useOfferteStore } from '../store/offerteStore';
+import { offertePer } from '../utils/offerte';
+import { nomeCatena } from '../data/catene';
+import { OffertaSuVoce, SceltaSupermercati, CercaOfferte, NegoziVicini } from '../components/Volantini';
+import { Star, Tag } from 'lucide-react';
 
 export default function ShoppingList() {
   const navigate = useNavigate();
@@ -27,6 +32,13 @@ export default function ShoppingList() {
     }).length;
   };
   const [newItemName, setNewItemName] = useState('');
+  // Volantini: scelta dei supermercati e offerte valide delle catene scelte
+  const { offerte, caricate, carica, scelta } = useOfferteStore();
+  const { catene, prima } = scelta();
+  const [sceltaAperta, setSceltaAperta] = useState(false);
+  useEffect(() => { void carica(); }, [carica]);
+  const offerteVoce = (name: string) => offertePer(name, offerte, prima);
+  const inOfferta = items.filter((i) => !i.checked && offerteVoce(i.name).length > 0).length;
   
   // State for magic flow
   // State for magic flow
@@ -105,6 +117,41 @@ export default function ShoppingList() {
         </div>
       )}
 
+      {/* I tuoi supermercati */}
+      {catene.length === 0 ? (
+        <button onClick={() => setSceltaAperta(true)} style={{
+          width: '100%', textAlign: 'left', marginBottom: '20px', padding: '16px', borderRadius: '16px',
+          background: 'rgba(255,214,10,0.08)', border: '1px solid rgba(255,214,10,0.4)', color: 'white', cursor: 'pointer'
+        }}>
+          <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '1rem' }}>
+            <Tag size={18} color="#FFD60A" /> {t('offers.where', { defaultValue: 'Dove fai la spesa?' })}
+          </span>
+          <span style={{ display: 'block', marginTop: 4, fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
+            {t('offers.invite', { defaultValue: 'Scegli i tuoi supermercati: ti avvisiamo quando un prodotto della lista è in offerta nei loro volantini.' })}
+          </span>
+        </button>
+      ) : (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: '20px', flexWrap: 'wrap' }}>
+          {catene.map((c) => (
+            <span key={c} style={{
+              display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 999, fontSize: '0.8rem', fontWeight: 600,
+              background: c === prima ? 'rgba(255,214,10,0.15)' : 'rgba(255,255,255,0.08)', color: c === prima ? '#FFD60A' : 'white'
+            }}>
+              {c === prima && <Star size={12} fill="#FFD60A" />}{nomeCatena(c)}
+            </span>
+          ))}
+          <button onClick={() => setSceltaAperta(true)} style={{ background: 'none', border: 'none', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', padding: '6px 4px' }}>
+            {t('offers.change', { defaultValue: 'Cambia' })}
+          </button>
+          {caricate && inOfferta > 0 && (
+            <p style={{ width: '100%', margin: '6px 0 0', color: '#FFD60A', fontWeight: 700, fontSize: '0.9rem' }}>
+              <Tag size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+              {t('offers.on_list', { defaultValue: '{{n}} prodotti della tua lista sono in offerta', n: inOfferta })}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Add form */}
       <form onSubmit={handleAdd} style={{ display: 'flex', gap: '12px', marginBottom: '24px' }}>
         <input 
@@ -131,7 +178,7 @@ export default function ShoppingList() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {items.map(item => (
           <div key={item.id} style={{
-            background: 'var(--bg-panel)', border: '1px solid var(--border)',
+            background: 'var(--bg-panel)', border: `1px solid ${!item.checked && offerteVoce(item.name).length ? 'rgba(255,214,10,0.55)' : 'var(--border)'}`,
             padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px',
             opacity: item.checked ? 0.6 : 1, transition: 'all 0.3s ease'
           }}>
@@ -149,6 +196,7 @@ export default function ShoppingList() {
                   {t('shopping.already_have', { count: giaInCasa(item.name) })}
                 </span>
               )}
+              {!item.checked && <OffertaSuVoce trovate={offerteVoce(item.name)} prima={prima} />}
             </span>
 
             {item.checked && (
@@ -179,6 +227,13 @@ export default function ShoppingList() {
           </div>
         )}
       </div>
+
+      {catene.length > 0 && (
+        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(nome) => addItem(nome)} />
+      )}
+      <NegoziVicini scelte={catene} prima={prima} />
+
+      {sceltaAperta && <SceltaSupermercati onClose={() => setSceltaAperta(false)} />}
 
       {transferItem && (
         <AddItemModal
