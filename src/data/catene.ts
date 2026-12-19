@@ -8,7 +8,7 @@ export const CATENE: { id: string; nome: string; volantino?: boolean }[] = [
   { id: 'aldi', nome: 'Aldi' },
   { id: 'penny', nome: 'Penny' },
   { id: 'conad', nome: 'Conad' },
-  { id: 'coop', nome: 'Coop' },
+  { id: 'coop', nome: 'Coop', volantino: true },
   { id: 'esselunga', nome: 'Esselunga' },
   { id: 'carrefour', nome: 'Carrefour' },
   { id: 'famila', nome: 'Famila' },

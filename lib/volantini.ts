@@ -110,4 +110,43 @@ async function md(): Promise<OffertaGrezza[]> {
   });
 }
 
-export const FONTI: Record<string, () => Promise<OffertaGrezza[]>> = { lidl, md };
+// ---------- Coop Alleanza 3.0: JSON del volantino digitale del negozio ----------
+// Volantini per negozio. ponytail: uno solo, Ipercoop Bari Japigia (pdv_id 9082,
+// letto da data-pdv_id della sua pagina volantino); altre zone = altri pdv_id.
+// Robots di www permette tutto; quello dell'host API risponde 403 (nessuna regola leggibile).
+const COOP_PDV = 9082;
+const COOP_API = 'https://svdgt.coopalleanza3-0.it/apim';
+const euroNum = (s: string) => Number(s.replace(/[^\d,]/g, '').replace(',', '.'));
+const dataIt = (s: string) => { const [g, m, a] = String(s || '').split('/'); return a ? `${a}-${m}-${g}` : null; };
+
+async function coop(): Promise<OffertaGrezza[]> {
+  const h = { accept: 'application/json', referer: 'https://www.coopalleanza3-0.it/' };
+  const { leaflets = [] } = JSON.parse(await scarica(`${COOP_API}/leaflets/${COOP_PDV}`, { headers: h }));
+  const oggi = giorno(new Date());
+  const out: OffertaGrezza[] = [];
+  // Cataloghi (regali, casa) e Coop Salute non sono la spesa di tutti i giorni
+  for (const l of (leaflets as any[]).filter((l) => l.digitale && !['cataloghi', 'coopsalute'].includes(l.taxonomy?.tag)).slice(0, 4)) {
+    const al = dataIt(l.valido_a);
+    if (!al || al < oggi) continue;
+    const { promos = [] } = JSON.parse(await scarica(`${COOP_API}/${l.id}/${COOP_PDV}/promos?`, { headers: h }));
+    for (const p of promos as any[]) {
+      if (p.item_type !== 'promo') continue;
+      const txt: string[] = (p.DXTop?.txt || []).filter(Boolean);
+      const pieno = txt.find((x) => x.startsWith('~'));
+      const prezzo = txt.find((x) => !x.startsWith('~') && !x.startsWith('*') && !/ al (kg|litro|grammo|pezzo)/.test(x));
+      if (!prezzo) continue;
+      out.push({
+        nome: conMarca(p.brand, testo(p.desc_promo).toLowerCase().replace(/^./, (c) => c.toUpperCase())),
+        formato: testo(p.desc_promo2) || null,
+        prezzo: euroNum(prezzo),
+        prezzo_pieno: pieno ? euroNum(pieno) : null,
+        valida_dal: dataIt(l.valido_da),
+        valida_al: al,
+        fonte: l.url || 'https://www.coopalleanza3-0.it/offerte-volantino-digitale.html',
+      });
+    }
+  }
+  return out;
+}
+
+export const FONTI: Record<string, () => Promise<OffertaGrezza[]>> = { lidl, md, coop };
