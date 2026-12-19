@@ -28,3 +28,12 @@ dalle policy esistenti. Nessuna tabella, endpoint, bucket o dipendenza nuova.
 | 18 | Header sicurezza | OK — HSTS, nosniff, `X-Frame-Options: DENY`, CSP, Referrer-Policy, Permissions-Policy verificati live |
 | 19 | HTTPS forzato | OK — HSTS 2 anni |
 | 20 | Dipendenze | OK — `npm audit --omit=dev`: 0 vulnerabilita' |
+
+## 19/12/2026 — Offerte dei volantini e supermercati vicini
+
+- `public.offerte`: RLS attiva, `select` solo `authenticated` e solo righe con `valida_al >= current_date`; scrive solo `service_role` (cron). Check su catena, lunghezze, prezzo. Nessun dato personale.
+- `api/cronOfferte`: protetta da `CRON_SECRET` come `cronNotifiche`; righe validate prima dell'upsert; fonti solo siti ufficiali con robots.txt che lo consente (Lidl, MD), user-agent dichiarato, ~20 richieste al giorno.
+- `api/negoziVicini`: richiede sessione (ospiti ammessi, nessun costo), coordinate arrotondate a 3 decimali (~100 m) e limitate all'Italia, chiamata a Overpass dal server (l'IP dell'utente non esce), nulla salvato, timeout 20 s.
+- Scelta supermercati in `user_metadata.supermercati` (solo preferenze, nessun permesso dipende da lì).
+- `Permissions-Policy`: `geolocation=(self)` (prima `()`); la posizione si chiede solo al tocco.
+- Testi delle offerte resi da React (escape automatico); link "Vai" con `rel="noopener noreferrer"`.
