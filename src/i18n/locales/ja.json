@@ -226,7 +226,6 @@
     "subtitle": "あなたに合わせた食品ロスゼロのレシピ",
     "generate": "マジックレシピを作成",
     "generating": "シェフが考えています…",
-    "premium_sub": "FrigoRadar PRO で AI シェフを使い、レシピを無制限に作成。",
     "settings": "設定",
     "people": "人数",
     "priority": "食材の優先度",
@@ -244,7 +243,11 @@
     "enjoy_sub": "レシピは保留として保存しました。次回アプリを開いたときに、使った食材を確認して冷蔵庫から差し引きます。",
     "another": "別のレシピを作る",
     "product": "商品",
-    "ai_image": "AI生成画像（イメージです）"
+    "ai_image": "AI生成画像（イメージです）",
+    "free_left": "今週の無料レシピの残り: {{n}}",
+    "free_used": "今週の無料レシピは使用済みです",
+    "free_used_sub": "次の無料レシピは月曜日から使えます。",
+    "free_pro": "PRO ならレシピ無制限"
   },
   "common": {
     "save": "保存",
@@ -271,8 +274,6 @@
     "server_error_msg": "サーバーエラー: {{status}}。{{error}} {{details}}",
     "connection_error": "接続エラー",
     "connection_error_msg": "接続を確認してもう一度お試しください。",
-    "premium_feature": "プレミアム機能",
-    "discover_pro": "FrigoRadar PRO を見る",
     "coming_soon": "近日公開",
     "ai_busy": "AIサービスが混雑しています",
     "ai_busy_msg": "AIアシスタントへのリクエストが集中しています。数分後にもう一度お試しください。クレジットは消費されていません。"

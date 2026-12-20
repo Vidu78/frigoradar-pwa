@@ -1,20 +1,52 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
+import { supabase } from '../lib/supabase';
 import { useInventoryStore } from '../store/inventoryStore';
 import { useAuthStore } from '../store/authStore';
 import { useDialogStore } from '../store/dialogStore';
-import { Sparkles, Users, Clock, Flame, CheckCircle2, ChevronRight, Utensils, Lock } from 'lucide-react';
+import { Sparkles, Users, Clock, Flame, CheckCircle2, ChevronRight, Utensils } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { inNativeApp } from '../lib/nativeApp';
+
+// Ricette gratis a settimana per chi non e' PRO. Serve SOLO a mostrare il
+// contatore: il limite vero lo applica consume_ai_credit nel database
+// (supabase/migrations/20260922_tetto_giornaliero_ai.sql), che azzera il
+// contatore il lunedi' (date_trunc('week') in UTC). Se cambia la', va cambiato qui.
+const RICETTE_GRATIS = 1;
+
+const lunediUTC = () => {
+  const d = new Date();
+  const indietro = (d.getUTCDay() + 6) % 7;
+  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - indietro)).toISOString().slice(0, 10);
+};
 
 export default function AiRecipes() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { items, setPendingRecipe } = useInventoryStore();
-  const { isPro } = useAuthStore();
+  const { session } = useAuthStore();
   const { showDialog } = useDialogStore();
-  
+  // null = PRO, prova attiva o dato non disponibile: niente contatore
+  const [restanti, setRestanti] = useState<number | null>(null);
+
+  const caricaRestanti = useCallback(async () => {
+    if (!session) return;
+    const householdId = session.user.user_metadata?.family_id || session.user.id;
+    const { data } = await supabase
+      .from('households')
+      .select('plan, trial_until, week_start, ai_recipes_week')
+      .eq('id', householdId)
+      .maybeSingle();
+    const illimitato = !data || data.plan === 'pro' || (data.trial_until && new Date(data.trial_until) > new Date());
+    setRestanti(illimitato ? null
+      : data.week_start === lunediUTC() ? Math.max(0, RICETTE_GRATIS - data.ai_recipes_week) : RICETTE_GRATIS);
+  }, [session]);
+
+  // lo stato cambia dopo la risposta del database, non in modo sincrono
+  // eslint-disable-next-line react/set-state-in-effect
+  useEffect(() => { void caricaRestanti(); }, [caricaRestanti]);
+
   const [peopleCount, setPeopleCount] = useState(2);
   const [difficulty, setDifficulty] = useState<'FACILE' | 'MEDIO' | 'STELLATO'>('FACILE');
   const [priority, setPriority] = useState<'TUTTI' | 'IN_SCADENZA'>('IN_SCADENZA');
@@ -71,6 +103,7 @@ export default function AiRecipes() {
       });
     } finally {
       setLoading(false);
+      void caricaRestanti();
     }
   };
 
@@ -95,22 +128,6 @@ export default function AiRecipes() {
           </p>
         </div>
       </div>
-
-      {!isPro && (
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backdropFilter: 'blur(12px)', background: 'rgba(0,0,0,0.4)', zIndex: 50, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px', textAlign: 'center' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px', boxShadow: '0 0 30px rgba(255,215,0,0.4)' }}>
-            <Lock size={40} color="black" />
-          </div>
-          <h2 style={{ fontSize: '1.8rem', marginBottom: '12px', color: '#FFD700' }}>{t('common.premium_feature')}</h2>
-          <p style={{ color: 'white', fontSize: '1.1rem', marginBottom: '32px', maxWidth: '300px', lineHeight: '1.5' }}>{t('recipes.premium_sub')}</p>
-          {!inNativeApp() && <button 
-            onClick={() => navigate('/pro')}
-            style={{ padding: '16px 32px', borderRadius: '16px', border: 'none', background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', color: 'black', fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 8px 20px rgba(255, 215, 0, 0.4)' }}
-          >
-            {t('common.discover_pro')}
-          </button>}
-        </div>
-      )}
 
       {/* INPUTS */}
       {!recipe && !loading && !cooked && (
@@ -203,18 +220,41 @@ export default function AiRecipes() {
             </div>
           </div>
 
-          <button 
-            onClick={generateRecipe}
-            style={{
-              width: '100%', padding: '16px', borderRadius: '16px', border: 'none',
-              background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-              color: 'black', fontSize: '1.1rem', fontWeight: 700,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-              cursor: 'pointer', boxShadow: '0 4px 20px rgba(255, 215, 0, 0.3)'
-            }}
-          >
-            <Utensils size={20} /> {t('recipes.generate')}
-          </button>
+          {restanti === 0 ? (
+            // Credito della settimana finito: si spiega quando torna, il PRO e' solo un'opzione
+            <div role="status" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px', textAlign: 'center' }}>
+              <p style={{ margin: '0 0 4px', fontWeight: 700 }}>{t('recipes.free_used')}</p>
+              <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('recipes.free_used_sub')}</p>
+              {!inNativeApp() && (
+                <button
+                  onClick={() => navigate('/pro')}
+                  style={{ marginTop: '14px', padding: '10px 18px', borderRadius: '12px', border: '1px solid #FFD700', background: 'transparent', color: '#FFD700', fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer' }}
+                >
+                  {t('recipes.free_pro')}
+                </button>
+              )}
+            </div>
+          ) : (
+            <>
+              <button
+                onClick={generateRecipe}
+                style={{
+                  width: '100%', padding: '16px', borderRadius: '16px', border: 'none',
+                  background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+                  color: 'black', fontSize: '1.1rem', fontWeight: 700,
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                  cursor: 'pointer', boxShadow: '0 4px 20px rgba(255, 215, 0, 0.3)'
+                }}
+              >
+                <Utensils size={20} /> {t('recipes.generate')}
+              </button>
+              {restanti !== null && (
+                <p style={{ margin: '10px 0 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+                  {t('recipes.free_left', { n: restanti })}
+                </p>
+              )}
+            </>
+          )}
         </div>
       )}
 

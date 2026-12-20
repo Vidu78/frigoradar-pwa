@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useAuthStore } from '../store/authStore';
-import { nascondiPro } from '../lib/nativeApp';
 import { useDialog } from '../lib/useDialog';
 
 interface GuidedTourProps {
@@ -73,9 +71,7 @@ export default function WelcomeTutorialModal({ onComplete }: GuidedTourProps) {
   const [animating, setAnimating] = useState(false);
   const dialogo = useDialog(onComplete);
 
-  const { isPro } = useAuthStore();
-  // nell'app iOS senza PRO quelle schede non ci sono: niente passi del tour a vuoto
-  const steps = nascondiPro(isPro) ? TOUR_STEPS.filter((s) => s.id !== 'recipes') : TOUR_STEPS;
+  const steps = TOUR_STEPS;
   const current = steps[step];
 
   // Trova il rect dell'elemento target

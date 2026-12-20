@@ -227,7 +227,6 @@
     "subtitle": "Tailored zero-waste recipes",
     "generate": "Generate magic recipe",
     "generating": "The Chef is thinking...",
-    "premium_sub": "Unlock FrigoRadar PRO to use the AI Chef and generate unlimited recipes.",
     "settings": "Settings",
     "people": "People",
     "priority": "Ingredient priority",
@@ -245,7 +244,11 @@
     "enjoy_sub": "The recipe is saved as pending. When you reopen the app we'll ask you to confirm the ingredients used so we can deduct them from the fridge.",
     "another": "Make another recipe",
     "product": "Product",
-    "ai_image": "AI-generated image, for illustration only"
+    "ai_image": "AI-generated image, for illustration only",
+    "free_left": "Free recipes left this week: {{n}}",
+    "free_used": "You've used this week's free recipe",
+    "free_used_sub": "Your next one is available from Monday.",
+    "free_pro": "Unlimited recipes with PRO"
   },
   "common": {
     "save": "Save",
@@ -272,8 +275,6 @@
     "server_error_msg": "Server error: {{status}}. {{error}} {{details}}",
     "connection_error": "Connection error",
     "connection_error_msg": "Check your connection and try again.",
-    "premium_feature": "Premium feature",
-    "discover_pro": "Discover FrigoRadar PRO",
     "coming_soon": "COMING SOON",
     "ai_busy": "AI service busy",
     "ai_busy_msg": "The AI assistant is receiving too many requests. Try again in a few minutes: you have not lost your credit."

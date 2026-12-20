@@ -227,7 +227,6 @@
     "subtitle": "Maßgeschneiderte Rezepte gegen Verschwendung",
     "generate": "Zauberrezept erstellen",
     "generating": "Der Koch überlegt...",
-    "premium_sub": "Schalte FrigoRadar PRO frei, um den KI-Koch zu nutzen und unbegrenzt Rezepte zu erstellen.",
     "settings": "Einstellungen",
     "people": "Personen",
     "priority": "Priorität der Lebensmittel",
@@ -245,7 +244,11 @@
     "enjoy_sub": "Das Rezept ist als offen gespeichert. Beim nächsten Öffnen fragen wir dich, welche Zutaten du verwendet hast, um sie abzuziehen.",
     "another": "Ein weiteres Rezept",
     "product": "Produkt",
-    "ai_image": "KI-generiertes Bild, nur zur Veranschaulichung"
+    "ai_image": "KI-generiertes Bild, nur zur Veranschaulichung",
+    "free_left": "Kostenlose Rezepte diese Woche übrig: {{n}}",
+    "free_used": "Du hast das kostenlose Rezept dieser Woche genutzt",
+    "free_used_sub": "Das nächste gibt es ab Montag.",
+    "free_pro": "Unbegrenzte Rezepte mit PRO"
   },
   "common": {
     "save": "Speichern",
@@ -272,8 +275,6 @@
     "server_error_msg": "Serverfehler: {{status}}. {{error}} {{details}}",
     "connection_error": "Verbindungsfehler",
     "connection_error_msg": "Prüfe deine Verbindung und versuche es erneut.",
-    "premium_feature": "Premium-Funktion",
-    "discover_pro": "FrigoRadar PRO entdecken",
     "coming_soon": "BALD",
     "ai_busy": "KI-Dienst ausgelastet",
     "ai_busy_msg": "Der KI-Assistent erhält zu viele Anfragen. Versuche es in ein paar Minuten erneut: Dein Guthaben ist nicht verloren."

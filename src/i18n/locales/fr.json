@@ -227,7 +227,6 @@
     "subtitle": "Recettes anti-gaspi sur mesure",
     "generate": "Générer une recette magique",
     "generating": "Le Chef réfléchit...",
-    "premium_sub": "Débloquez FrigoRadar PRO pour utiliser le Chef IA et générer des recettes illimitées.",
     "settings": "Réglages",
     "people": "Personnes",
     "priority": "Priorité des aliments",
@@ -245,7 +244,11 @@
     "enjoy_sub": "La recette est enregistrée en attente. À la prochaine ouverture nous vous demanderons de confirmer les ingrédients utilisés pour les déduire du frigo.",
     "another": "Préparer une autre recette",
     "product": "Produit",
-    "ai_image": "Image générée par IA, à titre indicatif"
+    "ai_image": "Image générée par IA, à titre indicatif",
+    "free_left": "Recettes gratuites restantes cette semaine : {{n}}",
+    "free_used": "Vous avez utilisé la recette gratuite de la semaine",
+    "free_used_sub": "La prochaine sera disponible dès lundi.",
+    "free_pro": "Recettes illimitées avec PRO"
   },
   "common": {
     "save": "Sauvegarder",
@@ -272,8 +275,6 @@
     "server_error_msg": "Erreur serveur : {{status}}. {{error}} {{details}}",
     "connection_error": "Erreur de connexion",
     "connection_error_msg": "Vérifiez votre connexion et réessayez.",
-    "premium_feature": "Fonction Premium",
-    "discover_pro": "Découvrir FrigoRadar PRO",
     "coming_soon": "BIENTÔT",
     "ai_busy": "Service IA occupé",
     "ai_busy_msg": "L'assistant IA reçoit trop de demandes. Réessayez dans quelques minutes : votre crédit n'a pas été perdu."

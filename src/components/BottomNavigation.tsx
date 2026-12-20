@@ -1,7 +1,5 @@
 import { Refrigerator, User, ChefHat, ShoppingCart, CreditCard, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useAuthStore } from '../store/authStore';
-import { nascondiPro, TAB_SOLO_PRO } from '../lib/nativeApp';
 
 export type TabType = 'fridge' | 'shopping' | 'recipes' | 'profile' | 'family' | 'loyalty';
 
@@ -28,9 +26,8 @@ const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string; color
 
 export default function BottomNavigation({ activeTab, onTabChange, onAddClick }: BottomNavigationProps) {
   const { t } = useTranslation();
-  const { isPro } = useAuthStore();
-  const voci = nascondiPro(isPro) ? VOCI.filter((v) => !TAB_SOLO_PRO.includes(v.tab)) : VOCI;
-  // ponytail: con 5 voci (iOS senza PRO) tre a sinistra e due a destra
+  // Ricette AI ora ha la ricetta gratis settimanale: la scheda c'e' per tutti, anche su iOS
+  const voci = VOCI;
   const META = Math.ceil(voci.length / 2);
 
   const voce = ({ tab, icona: Icona, etichetta, colore, tour }: typeof VOCI[number]) => {

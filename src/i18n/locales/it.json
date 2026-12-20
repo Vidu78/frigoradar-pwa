@@ -227,7 +227,6 @@
     "subtitle": "Ricette anti-spreco su misura",
     "generate": "Genera ricetta magica",
     "generating": "Lo Chef sta pensando...",
-    "premium_sub": "Sblocca FrigoRadar PRO per usare lo Chef AI e generare ricette illimitate.",
     "settings": "Impostazioni",
     "people": "Persone",
     "priority": "Priorità alimenti",
@@ -245,7 +244,11 @@
     "enjoy_sub": "La ricetta è salvata in sospeso. Quando riaprirai l'app ti chiederemo di confermare gli ingredienti usati per scalarli dal frigo.",
     "another": "Prepara un'altra ricetta",
     "product": "Prodotto",
-    "ai_image": "Immagine generata con IA, solo indicativa"
+    "ai_image": "Immagine generata con IA, solo indicativa",
+    "free_left": "Ricette gratis rimaste questa settimana: {{n}}",
+    "free_used": "Hai usato la ricetta gratis di questa settimana",
+    "free_used_sub": "La prossima è disponibile da lunedì.",
+    "free_pro": "Ricette illimitate con PRO"
   },
   "common": {
     "save": "Salva",
@@ -272,8 +275,6 @@
     "server_error_msg": "Errore del server: {{status}}. {{error}} {{details}}",
     "connection_error": "Errore di connessione",
     "connection_error_msg": "Controlla la rete e riprova.",
-    "premium_feature": "Funzione Premium",
-    "discover_pro": "Scopri FrigoRadar PRO",
     "coming_soon": "IN ARRIVO",
     "ai_busy": "Servizio AI occupato",
     "ai_busy_msg": "L'assistente AI sta ricevendo troppe richieste. Riprova tra qualche minuto: non hai perso il credito."
