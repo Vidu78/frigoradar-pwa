@@ -53,7 +53,11 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
 
   // Finito: esce dal frigo come consumato e finisce nella lista della spesa
   const handleFinished = async () => {
-    await addToShopping(item.custom_name || t('product.restock'), 1, item.unit || null);
+    try {
+      await addToShopping(item.custom_name || t('product.restock'), 1, item.unit || null);
+    } catch {
+      return showToast(t('common.save_error'), 'error');
+    }
     onClose();
     onDelete(item.id, item.custom_name);
     showToast(t('product.restock_done'), 'success');

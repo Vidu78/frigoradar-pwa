@@ -87,7 +87,9 @@ export const useInventoryStore = create<InventoryState>((set, get) => {
           if (newQty <= 0) {
             await get().deleteItem(item.id);
           } else {
-            await supabase.from('inventory_items').update({ quantity: newQty }).eq('id', item.id);
+            // Offline o errore DB: si ferma qui, chi chiama non deve dire "fatto".
+            const { error } = await supabase.from('inventory_items').update({ quantity: newQty }).eq('id', item.id);
+            if (error) throw error;
           }
 
             const familyId = session.user.user_metadata?.family_id || session.user.id;
@@ -155,19 +157,15 @@ export const useInventoryStore = create<InventoryState>((set, get) => {
     }
   },
 
+  // Rilancia l'errore: offline il SW serve la lista dalla cache e chi chiama
+  // mostrava "Consumato" (e contava le statistiche) senza che nulla cambiasse.
   deleteItem: async (id) => {
-    try {
-      const { error } = await supabase
-        .from('inventory_items')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
-
-      set({ items: get().items.filter((i) => i.id !== id) });
-    } catch (err: any) {
-      set({ error: err.message });
+    const { error } = await supabase.from('inventory_items').delete().eq('id', id);
+    if (error) {
+      set({ error: error.message });
+      throw error;
     }
+    set({ items: get().items.filter((i) => i.id !== id) });
   },
 
   setPendingRecipe: (recipe) => {

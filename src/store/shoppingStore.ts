@@ -59,7 +59,8 @@ export const useShoppingStore = create<ShoppingState>((set) => ({
 
     if (error) {
       console.error("Error adding shopping item:", error);
-      return;
+      // Chi chiama avvisa: prima la voce spariva senza dire nulla.
+      throw error;
     }
 
     set(state => ({ items: [data as ShoppingItem, ...state.items] }));

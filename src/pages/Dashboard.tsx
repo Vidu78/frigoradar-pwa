@@ -83,8 +83,13 @@ export default function Dashboard() {
   // Consumato o buttato si sceglie nella scheda (niente popup): le statistiche di spreco ora sono vere
   const handleDeleteWithStats = async (id: string, wasted = false) => {
     const price = items.find((i) => i.id === id)?.price;
+    try {
+      await deleteItem(id);
+    } catch {
+      showToast(t('common.save_error'), 'error');
+      return;
+    }
     updateStats(wasted ? 'WASTED' : 'SAVED', price || 2.5);
-    await deleteItem(id);
     showToast(t(wasted ? 'dashboard.wasted' : 'dashboard.consumed'), wasted ? 'info' : 'success');
   };
 

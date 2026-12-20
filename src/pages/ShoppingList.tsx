@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useShoppingStore } from '../store/shoppingStore';
 import { useInventoryStore } from '../store/inventoryStore';
+import { useToastStore } from '../store/toastStore';
 import { ShoppingCart, CheckCircle2, Circle, Plus, Trash2, ArrowRight } from 'lucide-react';
 import AddItemModal from '../components/AddItemModal';
 import { LoyaltyWalletModal } from './LoyaltyWallet';
@@ -50,8 +51,12 @@ export default function ShoppingList() {
   const handleAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newItemName.trim()) return;
-    await addItem(newItemName.trim());
-    setNewItemName('');
+    try {
+      await addItem(newItemName.trim());
+      setNewItemName('');
+    } catch {
+      useToastStore.getState().showToast(t('common.save_error'), 'error');
+    }
   };
 
   const handleTransferSubmit = async (data: any) => {
@@ -209,7 +214,7 @@ export default function ShoppingList() {
       </div>
 
       {catene.length > 0 && (
-        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(nome) => addItem(nome)} />
+        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(nome) => addItem(nome).catch((e) => { useToastStore.getState().showToast(t('common.save_error'), 'error'); throw e; })} />
       )}
       <NegoziVicini scelte={catene} prima={prima} />
 

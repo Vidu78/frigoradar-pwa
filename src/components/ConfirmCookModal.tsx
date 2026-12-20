@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useInventoryStore, type PendingRecipe } from '../store/inventoryStore';
+import { useToastStore } from '../store/toastStore';
 import { X, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -32,7 +33,14 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
     // Filter out items that were set to 0
     const finalIngredients = ingredients.filter(i => i.quantity_deducted > 0);
     
-    await consumeRecipeIngredients(finalIngredients);
+    try {
+      await consumeRecipeIngredients(finalIngredients);
+    } catch {
+      // Offline o errore DB: la ricetta resta in sospeso, si riprova dopo.
+      setSaving(false);
+      useToastStore.getState().showToast(t('common.save_error'), 'error');
+      return;
+    }
     setPendingRecipe(null);
     setSuccess(true);
     
