@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Html5Qrcode } from 'html5-qrcode';
-import { X, FlipHorizontal2, ScanBarcode, Zap } from 'lucide-react';
+import { X, FlipHorizontal2, ScanBarcode, Zap, Check, Circle, CircleDot } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface BarcodeScannerProps {
@@ -192,16 +192,15 @@ export default function BarcodeScanner({ onScan, onClose }: BarcodeScannerProps)
 
           {/* Cornice premium 270×180 centrata */}
           <div style={{ position: 'absolute', left: 'calc(50% - 135px)', top: 'calc(50% - 90px)', width: 270, height: 180 }}>
-            {/* angoli neon verde con glow */}
+            {/* angoli pesca, tinta unita */}
             {[
-              { top: 0, left: 0, borderTop: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderLeft: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderRadius: '6px 0 0 0' },
-              { top: 0, right: 0, borderTop: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderRight: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderRadius: '0 6px 0 0' },
-              { bottom: 0, left: 0, borderBottom: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderLeft: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderRadius: '0 0 0 6px' },
-              { bottom: 0, right: 0, borderBottom: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderRight: `3px solid ${detected ? 'var(--c-accent)' : 'var(--c-accent)'}`, borderRadius: '0 0 6px 0' },
+              { top: 0, left: 0, borderTop: '3px solid var(--c-accent)', borderLeft: '3px solid var(--c-accent)', borderRadius: '6px 0 0 0' },
+              { top: 0, right: 0, borderTop: '3px solid var(--c-accent)', borderRight: '3px solid var(--c-accent)', borderRadius: '0 6px 0 0' },
+              { bottom: 0, left: 0, borderBottom: '3px solid var(--c-accent)', borderLeft: '3px solid var(--c-accent)', borderRadius: '0 0 0 6px' },
+              { bottom: 0, right: 0, borderBottom: '3px solid var(--c-accent)', borderRight: '3px solid var(--c-accent)', borderRadius: '0 0 6px 0' },
             ].map((style, i) => (
               <div key={i} style={{
                 position: 'absolute', width: 36, height: 36,
-                boxShadow: detected ? 'none' : '0 0 8px #00FFAA88',
                 ...style
               }} />
             ))}
@@ -212,8 +211,7 @@ export default function BarcodeScanner({ onScan, onClose }: BarcodeScannerProps)
                 position: 'absolute', left: 12, right: 12, height: 2,
                 background: 'var(--c-accent)',
                 borderRadius: 2,
-                boxShadow: 'none',
-                animation: 'scanLine 2s ease-in-out infinite',
+                animation: 'scanLine 2s linear infinite',
               }} />
             )}
 
@@ -221,12 +219,12 @@ export default function BarcodeScanner({ onScan, onClose }: BarcodeScannerProps)
             {detected && (
               <div style={{
                 position: 'absolute', inset: 0,
-                background: 'var(--c-surface)',
-                borderRadius: '4px',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                animation: 'fadeIn 0.2s ease'
+                animation: 'fadeIn 0.2s ease-out'
               }}>
-                <div style={{ color: 'var(--c-accent)', fontSize: '2rem' }}>✓</div>
+                <div style={{ width: 64, height: 64, borderRadius: '50%', background: 'var(--c-accent)', color: 'var(--c-accent-ink)', display: 'grid', placeItems: 'center' }}>
+                  <Check size={36} strokeWidth={3} aria-hidden="true" />
+                </div>
               </div>
             )}
           </div>
@@ -242,7 +240,7 @@ export default function BarcodeScanner({ onScan, onClose }: BarcodeScannerProps)
             <span style={{ color: 'var(--c-text)', fontWeight: 600, fontSize: '0.95rem', textAlign: 'center' }}>
               {t('scanner.tip', 'Posiziona il codice a barre all\'interno della cornice')}
             </span>
-            <span style={{ color: 'var(--c-muted)', fontSize: '0.78rem', textAlign: 'center' }}>
+            <span style={{ color: 'var(--c-muted)', fontSize: '0.8125rem', textAlign: 'center' }}>
               {t('scanner.tip_sub', 'Assicurati che l\'immagine sia nitida e ben illuminata')}
             </span>
           </div>
@@ -259,51 +257,55 @@ export default function BarcodeScanner({ onScan, onClose }: BarcodeScannerProps)
           <button aria-label={t('common.close')}
             onClick={onClose}
             style={{
-              background: 'var(--c-scrim)', border: '1px solid var(--c-rule)',
+              background: 'var(--c-bar)', border: '1px solid var(--c-field)',
               color: 'var(--c-text)', width: 44, height: 44, borderRadius: '50%',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer', backdropFilter: 'blur(10px)',
+              cursor: 'pointer',
             }}
           >
-            <X size={22} />
+            <X size={22} aria-hidden="true" />
           </button>
 
           {/* Titolo + Badge */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <ScanBarcode size={18} color="var(--c-accent)" />
-              <span style={{ color: 'var(--c-text)', fontWeight: 700, fontSize: '1rem' }}>
+              <ScanBarcode size={18} color="var(--c-accent)" aria-hidden="true" />
+              <span style={{ color: 'var(--c-text)', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.1rem' }}>
                 {t('scanner.title', 'Scansiona Barcode')}
               </span>
             </div>
             <div style={{
-              background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
-              borderRadius: '20px', padding: '2px 10px',
-              color: 'var(--c-accent)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '1px'
+              background: 'var(--c-bar)', border: '1px solid var(--c-rule)',
+              borderRadius: 'var(--radius-pill)', padding: '2px 10px',
+              color: ready ? 'var(--c-accent)' : 'var(--c-muted)', fontSize: '0.8125rem', fontWeight: 700, letterSpacing: '0.5px',
+              display: 'inline-flex', alignItems: 'center', gap: 6
             }}>
-              {ready ? (detected ? `✓ ${t('scanner.state_read')}` : `● ${t('scanner.state_active')}`) : `○ ${t('scanner.state_starting')}`}
+              {ready
+                ? (detected ? <Check size={13} strokeWidth={3} aria-hidden="true" /> : <CircleDot size={13} aria-hidden="true" />)
+                : <Circle size={13} aria-hidden="true" />}
+              {ready ? (detected ? t('scanner.state_read') : t('scanner.state_active')) : t('scanner.state_starting')}
             </div>
           </div>
 
           {/* Pulsante flip */}
           <button
+            aria-label={t('scanner.flip')}
             onClick={handleFlip}
             style={{
-              background: 'var(--c-scrim)', border: '1px solid var(--c-rule)',
+              background: 'var(--c-bar)', border: '1px solid var(--c-field)',
               color: 'var(--c-text)', width: 44, height: 44, borderRadius: '50%',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              cursor: 'pointer', backdropFilter: 'blur(10px)',
+              cursor: 'pointer',
             }}
           >
-            <FlipHorizontal2 size={22} />
+            <FlipHorizontal2 size={22} aria-hidden="true" />
           </button>
         </div>
 
-        {/* PANNELLO INFERIORE GLASS */}
+        {/* PANNELLO INFERIORE */}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 10,
           background: 'var(--c-scrim)',
-          backdropFilter: 'blur(2px)',
           padding: '24px 24px calc(32px + env(safe-area-inset-bottom, 0px))',
           display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16
         }}>
@@ -311,19 +313,21 @@ export default function BarcodeScanner({ onScan, onClose }: BarcodeScannerProps)
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
             {['EAN-13', 'EAN-8', 'CODE-128', 'QR', 'UPC'].map(fmt => (
               <span key={fmt} style={{
-                background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
-                borderRadius: '6px', padding: '3px 8px',
-                color: 'var(--c-muted)', fontSize: '0.7rem', fontWeight: 600
+                background: 'var(--c-bar)', border: '1px solid var(--c-rule)',
+                borderRadius: 'var(--radius-pill)', padding: '3px 10px',
+                color: 'var(--c-muted)', fontSize: '0.8125rem', fontWeight: 600
               }}>{fmt}</span>
             ))}
           </div>
 
           {/* Stato scanner */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <Zap size={16} color={ready ? 'var(--c-accent)' : 'var(--c-muted)'} />
-            <span style={{ color: ready ? 'var(--c-accent)' : 'var(--c-muted)', fontSize: '0.85rem', fontWeight: 600 }}>
+            {detected
+              ? <Check size={16} strokeWidth={3} color="var(--c-accent)" aria-hidden="true" />
+              : <Zap size={16} color={ready ? 'var(--c-accent)' : 'var(--c-muted)'} aria-hidden="true" />}
+            <span style={{ color: ready ? 'var(--c-accent)' : 'var(--c-muted)', fontSize: '0.875rem', fontWeight: 600 }}>
               {detected
-                ? `✓ ${t('scanner.detected')}`
+                ? t('scanner.detected')
                 : ready
                   ? t('scanner.frame_hint')
                   : t('scanner.starting_camera')}

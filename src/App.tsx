@@ -93,16 +93,18 @@ const AppContainer = () => {
 
       {/* PWA Install Banner */}
       {deferredPrompt && (
-        <div style={{ background: 'var(--primary)', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 1000, position: 'relative', flexShrink: 0 }}>
-          <button type="button" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--c-accent-ink)', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'left', cursor: 'pointer' }} onClick={handleInstallApp}>
-            <Download size={20} />
+        <div style={{ background: 'var(--c-bar)', borderBottom: '1px solid var(--c-rule)', padding: '8px 12px 8px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', zIndex: 1000, position: 'relative', flexShrink: 0 }}>
+          <button type="button" style={{ display: 'flex', alignItems: 'center', gap: '12px', minHeight: '44px', color: 'var(--c-text)', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'left', cursor: 'pointer' }} onClick={handleInstallApp}>
+            <span style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--c-accent)', color: 'var(--c-accent-ink)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+              <Download size={20} aria-hidden="true" />
+            </span>
             <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('app.install_title')}</span>
-              <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>{t('app.install_sub')}</span>
+              <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>{t('app.install_title')}</span>
+              <span style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('app.install_sub')}</span>
             </div>
           </button>
-          <button aria-label={t('common.close')} onClick={() => setDeferredPrompt(null)} style={{ background: 'var(--c-bar)', border: 'none', color: 'var(--c-accent-ink)', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
-            <X size={16} />
+          <button aria-label={t('common.close')} onClick={() => setDeferredPrompt(null)} className="icon-button">
+            <X size={18} aria-hidden="true" />
           </button>
         </div>
       )}
@@ -125,47 +127,48 @@ const AppContainer = () => {
       {showActionSheet && (
         <Dialogo onClose={() => setShowActionSheet(false)} labelledBy="titolo-aggiunta" style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'var(--c-scrim)', backdropFilter: 'blur(4px)',
+          background: 'var(--c-scrim)',
           zIndex: 1000, display: 'flex', alignItems: 'flex-end'
         }} onClick={() => setShowActionSheet(false)}>
           <div style={{
-            background: 'var(--bg-panel-solid)', width: '100%',
+            background: 'var(--c-bg)', width: '100%',
             padding: '24px 16px calc(24px + env(safe-area-inset-bottom)) 16px',
-            borderTopLeftRadius: '24px', borderTopRightRadius: '24px',
-            animation: 'slideUp 0.3s ease-out', display: 'flex', flexDirection: 'column', gap: '12px'
+            borderTopLeftRadius: 'var(--radius-card)', borderTopRightRadius: 'var(--radius-card)',
+            borderTop: '1px solid var(--c-rule)',
+            animation: 'slideUp 0.25s ease-out', display: 'flex', flexDirection: 'column', gap: '10px'
           }} onClick={e => e.stopPropagation()}>
-            <h3 id="titolo-aggiunta" style={{ margin: '0 0 16px 0', textAlign: 'center', fontSize: '1.1rem' }}>{t('app.add_mode_title')}</h3>
-            
+            <h3 id="titolo-aggiunta" style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '1.3rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>{t('app.add_mode_title')}</h3>
+
             <button onClick={() => { setShowActionSheet(false); setShowReceiptScanner(true); }} style={{
-              background: 'var(--c-surface)', border: '1px solid var(--primary)', color: 'var(--c-text)',
-              padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
+              background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
+              padding: '14px 16px', minHeight: '72px', borderRadius: 'var(--radius-card)', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
-              <div style={{ background: 'var(--primary)', padding: '10px', borderRadius: '50%', color: 'var(--c-accent-ink)' }}><Receipt size={24} /></div>
+              <div style={{ background: 'var(--c-bar)', width: '48px', height: '48px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><Receipt size={24} aria-hidden="true" /></div>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_receipt')}</div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('app.mode_receipt_sub')}</div>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('app.mode_receipt_sub')}</div>
               </div>
             </button>
-            
+
             <button onClick={() => { setShowActionSheet(false); setAddMode('photo'); setShowAddModal(true); }} style={{
               background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
-              padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
+              padding: '14px 16px', minHeight: '72px', borderRadius: 'var(--radius-card)', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
-              <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '50%', color: 'var(--c-brand)' }}><Camera size={24} /></div>
+              <div style={{ background: 'var(--c-bar)', width: '48px', height: '48px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><Camera size={24} aria-hidden="true" /></div>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_photo')}</div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('app.mode_photo_sub')}</div>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('app.mode_photo_sub')}</div>
               </div>
             </button>
 
             <button onClick={() => { setShowActionSheet(false); setAddMode('manual'); setShowAddModal(true); }} style={{
               background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
-              padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
+              padding: '14px 16px', minHeight: '72px', borderRadius: 'var(--radius-card)', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
-              <div style={{ background: 'var(--c-bar)', padding: '10px', borderRadius: '50%', color: 'var(--accent)' }}><PlusIcon size={24} /></div>
+              <div style={{ background: 'var(--c-bar)', width: '48px', height: '48px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><PlusIcon size={24} aria-hidden="true" /></div>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_manual')}</div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('app.mode_manual_sub')}</div>
+                <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('app.mode_manual_sub')}</div>
               </div>
             </button>
           </div>

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useDialog } from '../lib/useDialog';
 import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
-import { X, Calendar, Refrigerator, Box, Camera, Loader2, Weight, Search, AlertTriangle } from 'lucide-react';
+import { X, Calendar, Refrigerator, Box, Camera, Loader2, Weight, Search, AlertTriangle, Snowflake, PenLine, Broccoli, Apple, Banana, Carrot, Cherry, Citrus, Grape, Salad, LeafyGreen, Sprout } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { addDays, format } from 'date-fns';
 import { useToastStore } from '../store/toastStore';
 import { supabase } from '../lib/supabase';
@@ -72,6 +73,22 @@ const PRODUCE_ITEMS = [
   { id: 'kiwi', name: 'Kiwi', emoji: '🥝', days: 14 },
   { id: 'bananas', name: 'Banane', emoji: '🍌', days: 5 },
 ];
+
+// Icona SVG per prodotto (l'emoji resta nei dati: finisce nel nome salvato).
+// Chi non ha un'icona propria in lucide usa il germoglio generico.
+const PRODUCE_ICONS: Record<string, LucideIcon> = {
+  lettuce: Salad,
+  spinach: LeafyGreen,
+  broccoli: Broccoli,
+  carrots: Carrot,
+  grapes: Grape,
+  cherries: Cherry,
+  oranges: Citrus,
+  lemons: Citrus,
+  apples: Apple,
+  bananas: Banana,
+};
+const produceIcon = (id: string): LucideIcon => PRODUCE_ICONS[id] || Sprout;
 
 export default function AddItemModal({ initialData, initialInputMode, onSave, onClose }: AddItemModalProps) {
   const dialogo = useDialog(onClose);
@@ -354,30 +371,29 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-aggiungi" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'var(--c-scrim)', zIndex: 1000,
-      display: 'flex', alignItems: 'flex-end',
-      backdropFilter: 'blur(5px)'
+      display: 'flex', alignItems: 'flex-end'
     }}>
       <div style={{
-        background: 'var(--bg-panel-solid)',
-        width: '100%', 
+        background: 'var(--c-bg)',
+        width: '100%',
         maxHeight: '90dvh',
         display: 'flex',
         flexDirection: 'column',
-        borderTopLeftRadius: '24px', borderTopRightRadius: '24px',
+        borderTopLeftRadius: 'var(--radius-card)', borderTopRightRadius: 'var(--radius-card)',
         paddingTop: '24px',
-        borderTop: '1px solid var(--border)',
+        borderTop: '1px solid var(--c-rule)',
         boxShadow: 'var(--shadow-card)',
-        animation: 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
+        animation: 'slideUp 0.25s ease-out'
       }}>
-        
+
         {/* Header fisso (non scrolla) */}
         <div style={{ padding: '0 24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 id="titolo-aggiungi" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600 }}>
+            <h3 id="titolo-aggiungi" style={{ margin: 0, fontSize: '1.4rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>
               {initialData?.barcode ? t('add_item.title_confirm', 'Conferma Prodotto') : t('add_item.title_add', 'Aggiungi Prodotto')}
             </h3>
-            <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
-              <X size={20} />
+            <button aria-label={t('common.close')} onClick={onClose} className="icon-button">
+              <X size={20} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -388,14 +404,14 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
 
         {initialData?.category && (
           <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-            <div style={{ background: 'var(--c-surface)', padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+            <div style={{ background: 'var(--c-bar)', padding: '4px 12px', borderRadius: 'var(--radius-pill)', fontSize: '0.8125rem', fontWeight: 600, color: 'var(--c-muted)' }}>
               {categoryLabel(initialData.category, t)}
             </div>
             {initialData.health_score && initialData.health_score !== 'Sconosciuto' && (
-              <div style={{ 
+              <div style={{
                 background: 'var(--c-bar)',
                 color: initialData.health_score === 'Sano' ? 'var(--c-brand)' : (initialData.health_score === 'Moderato' ? 'var(--c-muted)' : 'var(--c-text)'),
-                padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600 
+                padding: '4px 12px', borderRadius: 'var(--radius-pill)', fontSize: '0.8125rem', fontWeight: 700
               }}>
                 {healthLabel(initialData.health_score, t)}
               </div>
@@ -407,42 +423,48 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
           
           {/* Toggle Modalità: Manuale / Foto AI / Prodotti a Peso */}
           <div>
-            <div style={{ display: 'flex', gap: '6px', background: 'var(--c-surface)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '12px' }}>
-              <button 
-                type="button" 
+            <div style={{ display: 'flex', gap: '4px', background: 'var(--c-bar)', padding: '4px', borderRadius: 'var(--radius-control)', marginBottom: '12px' }}>
+              <button
+                type="button"
+                aria-pressed={inputMode === 'manual'}
                 onClick={() => setInputMode('manual')}
                 style={{
-                  flex: 1, padding: '8px 4px', borderRadius: '8px', border: 'none',
-                  background: inputMode === 'manual' ? 'var(--c-surface)' : 'transparent',
-                  color: 'var(--c-text)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
-                  transition: 'all 0.2s'
+                  flex: 1, minHeight: '44px', padding: '8px 4px', borderRadius: '12px', border: 'none',
+                  background: inputMode === 'manual' ? 'var(--c-accent)' : 'transparent',
+                  color: inputMode === 'manual' ? 'var(--c-accent-ink)' : 'var(--c-muted)', fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                  transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                ✍️ {t('add_item.mode_manual', 'Manuale')}
+                <PenLine size={16} aria-hidden="true" /> {t('add_item.mode_manual', 'Manuale')}
               </button>
-              <button 
-                type="button" 
+              <button
+                type="button"
+                aria-pressed={inputMode === 'photo'}
                 onClick={() => setInputMode('photo')}
                 style={{
-                  flex: 1, padding: '8px 4px', borderRadius: '8px', border: 'none',
-                  background: inputMode === 'photo' ? 'var(--c-surface)' : 'transparent',
-                  color: inputMode === 'photo' ? 'var(--c-brand)' : 'var(--c-muted)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
-                  transition: 'all 0.2s'
+                  flex: 1, minHeight: '44px', padding: '8px 4px', borderRadius: '12px', border: 'none',
+                  background: inputMode === 'photo' ? 'var(--c-accent)' : 'transparent',
+                  color: inputMode === 'photo' ? 'var(--c-accent-ink)' : 'var(--c-muted)', fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                  transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                📸 {t('add_item.mode_photo', 'Foto AI')}
+                <Camera size={16} aria-hidden="true" /> {t('add_item.mode_photo', 'Foto AI')}
               </button>
-              <button 
-                type="button" 
+              <button
+                type="button"
+                aria-pressed={inputMode === 'produce'}
                 onClick={() => setInputMode('produce')}
                 style={{
-                  flex: 1, padding: '8px 4px', borderRadius: '8px', border: 'none',
-                  background: inputMode === 'produce' ? 'var(--c-surface)' : 'transparent',
-                  color: inputMode === 'produce' ? 'var(--c-brand)' : 'var(--c-muted)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
-                  transition: 'all 0.2s'
+                  flex: 1, minHeight: '44px', padding: '8px 4px', borderRadius: '12px', border: 'none',
+                  background: inputMode === 'produce' ? 'var(--c-accent)' : 'transparent',
+                  color: inputMode === 'produce' ? 'var(--c-accent-ink)' : 'var(--c-muted)', fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                  transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                🥦 {t('add_item.mode_produce', 'A Peso')}
+                <Broccoli size={16} aria-hidden="true" /> {t('add_item.mode_produce', 'A Peso')}
               </button>
             </div>
           </div>
@@ -453,10 +475,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               className="glass-panel"
               style={{
                 padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px',
-                cursor: 'pointer', transition: 'all 0.3s',
+                cursor: 'pointer',
                 background: 'var(--c-surface)',
-                border: '1px solid var(--c-rule)',
-                borderRadius: '16px',
+                border: '1px dashed var(--c-field)',
+                borderRadius: 'var(--radius-card)',
               }}
             >
               <input 
@@ -468,13 +490,13 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 style={{ display: 'none' }}
                 disabled={scanning}
               />
-              <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '50%', color: 'var(--c-brand)' }}>
-                {scanning ? <Loader2 size={24} className="animate-spin" /> : <Camera size={24} />}
+              <div style={{ background: 'var(--c-bar)', padding: '12px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center' }}>
+                {scanning ? <Loader2 size={24} className="animate-spin" aria-hidden="true" /> : <Camera size={24} aria-hidden="true" />}
               </div>
-              <span style={{ fontWeight: 600, color: 'var(--c-brand)', fontSize: '0.9rem' }}>
+              <span style={{ fontWeight: 700, color: 'var(--c-text)', fontSize: '0.95rem' }}>
                 {scanning ? t('add_item.scanning', 'Lettura immagine in corso...') : t('add_item.photo_prompt', 'Scatta Foto alla Scadenza')}
               </span>
-              <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textAlign: 'center' }}>
+              <span style={{ color: 'var(--c-muted)', fontSize: '0.8125rem', textAlign: 'center' }}>
                 {t('add_item.photo_sub', "L'AI estrarrà automaticamente la scadenza e compilerà i dati.")}
               </span>
             </label>
@@ -486,45 +508,45 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               
               {/* Search bar prodotti */}
               <div style={{
-                background: 'var(--c-surface)', border: '1.5px solid var(--c-rule)',
-                borderRadius: '14px', padding: '6px 14px',
+                background: 'var(--c-bar)', border: '1px solid var(--c-field)',
+                borderRadius: 'var(--radius-control)', padding: '2px 14px',
                 display: 'flex', alignItems: 'center', gap: '10px'
               }}>
-                <Search size={18} color="var(--c-muted)" />
+                <Search size={18} color="var(--c-muted)" aria-hidden="true" />
                 <input
                   type="text"
                   aria-label={t('add_item.produce_search', 'Cerca frutto o verdura...')}
                   placeholder={t('add_item.produce_search', 'Cerca frutto o verdura...')}
                   value={produceSearch}
                   onChange={e => setProduceSearch(e.target.value)}
-                  style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--c-text)', fontSize: '0.95rem', padding: '10px 0', outline: 'none' }}
+                  style={{ flex: 1, minHeight: '44px', background: 'transparent', border: 'none', color: 'var(--c-text)', fontSize: '1rem', padding: '10px 0' }}
                 />
               </div>
 
               {/* Griglia prodotti */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '8px', maxHeight: '220px', overflowY: 'auto' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', maxHeight: '260px', overflowY: 'auto' }}>
                 {PRODUCE_ITEMS.filter(p =>
                   !produceSearch || p.name.toLowerCase().includes(produceSearch.toLowerCase()) || t(`produce.${p.id}`).toLowerCase().includes(produceSearch.toLowerCase())
                 ).map(item => {
                   const isSel = produceItem?.name === item.name;
+                  const Icona = produceIcon(item.id);
                   return (
                     <button
                       key={item.name}
                       type="button"
+                      aria-pressed={isSel}
                       onClick={() => { setProduceItem(item); setProduceSearch(''); }}
                       style={{
-                        padding: '10px 4px', borderRadius: '12px',
-                        border: `1.5px solid ${isSel ? 'var(--c-brand)' : 'var(--c-rule)'}`,
-                        background: isSel ? 'var(--c-surface)' : 'var(--c-surface)',
+                        minHeight: '72px', padding: '10px 4px', borderRadius: 'var(--radius-control)',
+                        border: `1px solid ${isSel ? 'var(--c-accent)' : 'var(--c-rule)'}`,
+                        background: isSel ? 'var(--c-accent)' : 'var(--c-surface)',
                         cursor: 'pointer', display: 'flex', flexDirection: 'column',
-                        alignItems: 'center', gap: '4px',
-                        transform: isSel ? 'scale(1.05)' : 'scale(1)',
-                        transition: 'all 0.2s',
-                        boxShadow: isSel ? 'none' : 'none'
+                        alignItems: 'center', justifyContent: 'center', gap: '6px',
+                        transition: 'background-color var(--dur-micro) ease-out'
                       }}
                     >
-                      <span style={{ fontSize: '1.5rem' }}>{item.emoji}</span>
-                      <span style={{ color: isSel ? 'var(--c-brand)' : 'var(--c-muted)', fontSize: '0.65rem', fontWeight: 600, textAlign: 'center', lineHeight: 1.2 }}>
+                      <Icona size={24} color={isSel ? 'var(--c-accent-ink)' : 'var(--c-text)'} aria-hidden="true" />
+                      <span style={{ color: isSel ? 'var(--c-accent-ink)' : 'var(--c-text)', fontSize: '0.8125rem', fontWeight: 600, textAlign: 'center', lineHeight: 1.2, overflowWrap: 'anywhere' }}>
                         {t(`produce.${item.id}`)}
                       </span>
                     </button>
@@ -533,35 +555,39 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               </div>
 
               {/* Peso selezionato */}
-              {produceItem && (
+              {produceItem && (() => {
+                const IconaSel = produceIcon(produceItem.id);
+                return (
                 <div style={{
-                  background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
-                  borderRadius: '16px', padding: '16px'
+                  background: 'var(--c-surface)',
+                  borderRadius: 'var(--radius-card)', padding: '16px'
                 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                    <span style={{ fontSize: '1.4rem' }}>{produceItem.emoji}</span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+                    <div style={{ background: 'var(--c-bar)', width: '44px', height: '44px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                      <IconaSel size={22} aria-hidden="true" />
+                    </div>
                     <div>
-                      <div style={{ fontWeight: 700, color: 'var(--c-text)', fontSize: '1rem' }}>{t(`produce.${produceItem.id}`)}</div>
-                      <div style={{ color: 'var(--c-muted)', fontSize: '0.75rem' }}>{t('add_item.estimated_expiry', { count: produceItem.days })}</div>
+                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: 'var(--c-text)', fontSize: '1.1rem' }}>{t(`produce.${produceItem.id}`)}</div>
+                      <div style={{ color: 'var(--c-muted)', fontSize: '0.8125rem' }}>{t('add_item.estimated_expiry', { count: produceItem.days })}</div>
                     </div>
                   </div>
 
                   {/* Scan etichetta peso AI */}
                   <label htmlFor="produce-weight-scan" style={{
                     display: 'flex', alignItems: 'center', gap: '10px',
-                    background: 'var(--c-surface)', border: '1.5px dashed var(--c-brand)',
-                    borderRadius: '12px', padding: '12px', cursor: 'pointer', marginBottom: '10px'
+                    background: 'var(--c-bar)', border: '1px dashed var(--c-field)',
+                    borderRadius: 'var(--radius-control)', padding: '12px', cursor: 'pointer', marginBottom: '10px'
                   }}>
                     <input type="file" accept="image/*" capture="environment" id="produce-weight-scan"
                       onChange={handleProduceWeightScan} style={{ display: 'none' }} disabled={produceWeightScanning} />
-                    <div style={{ background: 'var(--c-surface)', padding: '8px', borderRadius: '50%', color: 'var(--c-brand)' }}>
-                      {produceWeightScanning ? <Loader2 size={18} className="animate-spin" /> : <Camera size={18} />}
+                    <div style={{ background: 'var(--c-surface)', width: '40px', height: '40px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                      {produceWeightScanning ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
                     </div>
                     <div>
-                      <div style={{ color: 'var(--c-brand)', fontWeight: 700, fontSize: '0.85rem' }}>
+                      <div style={{ color: 'var(--c-text)', fontWeight: 700, fontSize: '0.875rem' }}>
                         {produceWeightScanning ? t('add_item.scanning', 'Lettura...') : t('add_item.produce_scan_label', 'Fotografa etichetta del banco')}
                       </div>
-                      <div style={{ color: 'var(--c-muted)', fontSize: '0.72rem' }}>
+                      <div style={{ color: 'var(--c-muted)', fontSize: '0.8125rem' }}>
                         {t('add_item.produce_scan_sub', "L'AI leggerà il peso automaticamente")}
                       </div>
                     </div>
@@ -570,10 +596,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   {/* Input peso manuale */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{
-                      flex: 1, background: 'var(--c-surface)', border: `1.5px solid ${produceWeight ? 'var(--c-brand)' : 'var(--c-rule)'}`,
-                      borderRadius: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px'
+                      flex: 1, background: 'var(--c-bar)', border: `1px solid ${produceWeight ? 'var(--c-accent)' : 'var(--c-field)'}`,
+                      borderRadius: 'var(--radius-control)', padding: '2px 14px', display: 'flex', alignItems: 'center', gap: '8px'
                     }}>
-                      <Weight size={18} color={produceWeight ? 'var(--c-brand)' : 'var(--c-muted)'} />
+                      <Weight size={18} color={produceWeight ? 'var(--c-accent)' : 'var(--c-muted)'} aria-hidden="true" />
                       <input
                         type="number"
                         step="0.01"
@@ -581,31 +607,25 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                         placeholder={t('add_item.produce_weight_placeholder', 'es. 0.550')}
                         value={produceWeight}
                         onChange={e => setProduceWeight(e.target.value)}
-                        style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--c-text)', fontSize: '1.1rem', fontWeight: 700, outline: 'none', padding: '8px 0' }}
+                        className="num"
+                        style={{ flex: 1, minHeight: '44px', background: 'transparent', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', padding: '8px 0' }}
                       />
                     </div>
-                    <div style={{ color: 'var(--c-muted)', fontWeight: 700, fontSize: '1rem' }}>kg</div>
+                    <div className="num" style={{ color: 'var(--c-muted)', fontSize: '1rem' }}>kg</div>
                   </div>
                 </div>
-              )}
+                );
+              })()}
 
               {/* Pulsante salva produce */}
               <button
                 type="button"
+                className="btn-primary"
                 onClick={handleProduceSave}
                 disabled={!produceItem || !produceWeight}
-                style={{
-                  width: '100%', padding: '16px',
-                  background: (produceItem && produceWeight) ? 'var(--c-brand)' : 'var(--c-surface)',
-                  border: 'none', borderRadius: '16px',
-                  color: (produceItem && produceWeight) ? 'var(--c-accent-ink)' : 'var(--c-muted)',
-                  fontWeight: 800, fontSize: '1rem',
-                  cursor: (produceItem && produceWeight) ? 'pointer' : 'not-allowed',
-                  boxShadow: (produceItem && produceWeight) ? 'none' : 'none',
-                  transition: 'all 0.3s'
-                }}
+                style={{ width: '100%', fontWeight: 800 }}
               >
-                🥦 {t('add_item.produce_save', 'Aggiungi al Frigo')}
+                <Broccoli size={18} aria-hidden="true" /> {t('add_item.produce_save', 'Aggiungi al Frigo')}
               </button>
             </div>
           )}
@@ -632,7 +652,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="input-field"
-              style={{ background: 'var(--bg-panel)', color: 'var(--c-text)', border: '1px solid var(--border)', width: '100%', height: '45px', borderRadius: '12px', padding: '0 12px' }}
+              style={{ width: '100%', height: '48px', padding: '0 12px' }}
             >
               {CATEGORIES.map(cat => (
                 <option key={cat} value={cat} style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{categoryLabel(cat, t)}</option>
@@ -677,8 +697,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   />
                 </div>
                 {isExpiryEstimated && (
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginTop: '6px', fontSize: '0.75rem', color: 'var(--c-accent)', lineHeight: 1.35 }}>
-                    <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: '1px' }} />
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginTop: '6px', fontSize: '0.8125rem', color: 'var(--c-accent)', lineHeight: 1.35 }}>
+                    <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: '1px' }} aria-hidden="true" />
                     <span>{t('add_item.estimated_date_warning')}</span>
                   </div>
                 )}
@@ -687,11 +707,12 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 <label 
                   htmlFor="modal-photo-input"
                   style={{
-                    background: 'var(--c-surface)',
-                    border: '1px solid var(--c-rule)',
-                    color: 'var(--c-brand)',
-                    borderRadius: '12px',
-                    width: '42px',
+                    background: 'var(--c-bar)',
+                    border: '1px solid var(--c-field)',
+                    color: 'var(--c-accent)',
+                    borderRadius: 'var(--radius-control)',
+                    width: '48px',
+                    minHeight: '48px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -708,7 +729,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                     style={{ display: 'none' }}
                     disabled={scanning}
                   />
-                  {scanning ? <Loader2 size={18} className="animate-spin" /> : <Camera size={18} />}
+                  {scanning ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
                 </label>
               </div>
             </div>
@@ -720,13 +741,13 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               background: 'var(--c-surface)',
               borderLeft: '4px solid var(--c-accent)',
               padding: '12px 16px',
-              borderRadius: '0 12px 12px 0',
+              borderRadius: '0 var(--radius-control) var(--radius-control) 0',
               marginTop: '-4px',
               display: 'flex',
               gap: '12px',
               alignItems: 'flex-start'
             }}>
-              <div style={{ color: 'var(--c-accent)', marginTop: '2px' }}><Calendar size={20} /></div>
+              <div style={{ color: 'var(--c-accent)', marginTop: '2px' }}><Calendar size={20} aria-hidden="true" /></div>
               <div style={{ fontSize: '0.85rem', color: 'var(--c-text)', lineHeight: '1.4' }}>
                 <strong style={{ color: 'var(--c-accent)', display: 'block', marginBottom: '2px' }}>{t('add_item.verify_expiry', 'Verifica la Scadenza')}</strong>
                 {t('add_item.verify_expiry_desc', 'I codici a barre non contengono la data di scadenza esatta. Controllala sulla confezione.')}
@@ -739,10 +760,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
             <div>
               <label htmlFor="campo-quantity" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.quantity', 'Quantità')}</label>
               {unit === 'pz' ? (
-                <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-panel)', borderRadius: '12px', padding: '4px', border: '1px solid var(--border)' }}>
-                  <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', cursor: 'pointer' }}>-</button>
-                  <span style={{ fontWeight: 600, fontSize: '1.1rem', padding: '0 10px', minWidth: '30px', textAlign: 'center' }}>{quantity}</span>
-                  <button type="button" onClick={() => setQuantity(quantity + 1)} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', cursor: 'pointer' }}>+</button>
+                <div style={{ display: 'flex', alignItems: 'center', background: 'var(--c-bar)', borderRadius: 'var(--radius-control)', padding: '2px', border: '1px solid var(--c-field)' }}>
+                  <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} style={{ flex: 1, minHeight: '44px', padding: '10px', background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', fontWeight: 700, cursor: 'pointer' }}>-</button>
+                  <span className="num" style={{ fontSize: '1.2rem', padding: '0 10px', minWidth: '30px', textAlign: 'center' }}>{quantity}</span>
+                  <button type="button" onClick={() => setQuantity(quantity + 1)} style={{ flex: 1, minHeight: '44px', padding: '10px', background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', fontWeight: 700, cursor: 'pointer' }}>+</button>
                 </div>
               ) : (
                 <input id="campo-quantity" 
@@ -752,7 +773,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   onChange={(e) => setQuantity(parseFloat(e.target.value) || 0)}
                   className="input-field"
                   placeholder="1.5"
-                  style={{ textAlign: 'center', fontWeight: 600, height: '48px' }}
+                  style={{ textAlign: 'center', fontWeight: 700, height: '48px', width: '100%' }}
                   required
                 />
               )}
@@ -769,7 +790,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   else if (newUnit === 'kg' && quantity === 1) setQuantity(0.5);
                 }}
                 className="input-field"
-                style={{ background: 'var(--bg-panel)', color: 'var(--c-text)', border: '1px solid var(--border)', width: '100%', height: '48px', borderRadius: '12px', padding: '0 12px' }}
+                style={{ width: '100%', height: '48px', padding: '0 12px' }}
               >
                 <option value="pz" style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{t('add_item.unit_pz', 'Pezzi (pz)')}</option>
                 <option value="kg" style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{t('add_item.unit_kg', 'Chili (kg)')}</option>
@@ -782,54 +803,57 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
           {inputMode !== 'produce' && <div>
             <label style={{ display: 'block', marginBottom: '12px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.location', 'Dove lo conservi?')}</label>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
-              <button 
-                type="button" 
+              <button
+                type="button"
+                aria-pressed={location === 'FRIDGE'}
                 onClick={() => setLocation('FRIDGE')}
-                style={{ 
-                  padding: '12px 8px', borderRadius: '12px', border: '1px solid',
-                  background: location === 'FRIDGE' ? 'var(--c-surface)' : 'var(--bg-panel)',
-                  borderColor: location === 'FRIDGE' ? 'var(--primary)' : 'var(--border)',
-                  color: location === 'FRIDGE' ? 'var(--primary)' : 'var(--text-muted)',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'all 0.2s'
+                style={{
+                  minHeight: '72px', padding: '12px 8px', borderRadius: 'var(--radius-control)', border: '1px solid', cursor: 'pointer',
+                  background: location === 'FRIDGE' ? 'var(--c-accent)' : 'var(--c-surface)',
+                  borderColor: location === 'FRIDGE' ? 'var(--c-accent)' : 'var(--c-rule)',
+                  color: location === 'FRIDGE' ? 'var(--c-accent-ink)' : 'var(--c-text)',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                <Refrigerator size={24} />
-                <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{t('add_item.loc_fridge', 'Frigo')}</span>
+                <Refrigerator size={24} aria-hidden="true" />
+                <span style={{ fontSize: '0.8125rem', fontWeight: 700 }}>{t('add_item.loc_fridge', 'Frigo')}</span>
               </button>
 
-              <button 
-                type="button" 
+              <button
+                type="button"
+                aria-pressed={location === 'FREEZER'}
                 onClick={() => setLocation('FREEZER')}
-                style={{ 
-                  padding: '12px 8px', borderRadius: '12px', border: '1px solid',
-                  background: location === 'FREEZER' ? 'var(--c-surface)' : 'var(--bg-panel)',
-                  borderColor: location === 'FREEZER' ? 'var(--c-rule)' : 'var(--border)',
-                  color: location === 'FREEZER' ? 'var(--c-muted)' : 'var(--text-muted)',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'all 0.2s'
+                style={{
+                  minHeight: '72px', padding: '12px 8px', borderRadius: 'var(--radius-control)', border: '1px solid', cursor: 'pointer',
+                  background: location === 'FREEZER' ? 'var(--c-accent)' : 'var(--c-surface)',
+                  borderColor: location === 'FREEZER' ? 'var(--c-accent)' : 'var(--c-rule)',
+                  color: location === 'FREEZER' ? 'var(--c-accent-ink)' : 'var(--c-text)',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                <Box size={24} />
-                <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{t('add_item.loc_freezer', 'Freezer')}</span>
+                <Snowflake size={24} aria-hidden="true" />
+                <span style={{ fontSize: '0.8125rem', fontWeight: 700 }}>{t('add_item.loc_freezer', 'Freezer')}</span>
               </button>
-              
-              <button 
-                type="button" 
+
+              <button
+                type="button"
+                aria-pressed={location === 'PANTRY'}
                 onClick={() => setLocation('PANTRY')}
-                style={{ 
-                  padding: '12px 8px', borderRadius: '12px', border: '1px solid',
-                  background: location === 'PANTRY' ? 'var(--c-surface)' : 'var(--bg-panel)',
-                  borderColor: location === 'PANTRY' ? 'var(--c-accent)' : 'var(--border)',
-                  color: location === 'PANTRY' ? 'var(--c-accent)' : 'var(--text-muted)',
-                  display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'all 0.2s'
+                style={{
+                  minHeight: '72px', padding: '12px 8px', borderRadius: 'var(--radius-control)', border: '1px solid', cursor: 'pointer',
+                  background: location === 'PANTRY' ? 'var(--c-accent)' : 'var(--c-surface)',
+                  borderColor: location === 'PANTRY' ? 'var(--c-accent)' : 'var(--c-rule)',
+                  color: location === 'PANTRY' ? 'var(--c-accent-ink)' : 'var(--c-text)',
+                  display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '8px', transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                <Box size={24} />
-                <span style={{ fontSize: '0.8rem', fontWeight: 600 }}>{t('add_item.loc_pantry', 'Dispensa')}</span>
+                <Box size={24} aria-hidden="true" />
+                <span style={{ fontSize: '0.8125rem', fontWeight: 700 }}>{t('add_item.loc_pantry', 'Dispensa')}</span>
               </button>
             </div>
           </div>}
 
-          {inputMode !== 'produce' && <button type="submit" className="btn-primary" style={{ marginTop: '10px' }}>
+          {inputMode !== 'produce' && <button type="submit" className="btn-primary" style={{ marginTop: '10px', width: '100%', fontWeight: 800 }}>
             {t('add_item.save', 'Salva Prodotto')}
           </button>}
         </form>

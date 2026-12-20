@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useDialog } from '../lib/useDialog';
 import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
-import { X, Camera, Loader2, Check, Receipt, AlertTriangle } from 'lucide-react';
+import { X, Camera, Loader2, Check, Receipt, AlertTriangle, CircleCheck } from 'lucide-react';
 import { useToastStore } from '../store/toastStore';
 import { addDays, format } from 'date-fns';
 import AddItemModal from './AddItemModal';
@@ -247,12 +247,11 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-scontrino" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'var(--c-scrim)', zIndex: 1200,
-      display: 'flex', alignItems: 'flex-end',
-      backdropFilter: 'blur(5px)'
+      display: 'flex', alignItems: 'flex-end'
     }}>
       <div style={{
-        background: 'var(--bg-panel-solid)', width: '100%', height: '90vh',
-        borderTopLeftRadius: '24px', borderTopRightRadius: '24px',
+        background: 'var(--c-bg)', width: '100%', height: '90vh',
+        borderTopLeftRadius: 'var(--radius-card)', borderTopRightRadius: 'var(--radius-card)',
         padding: '24px', paddingBottom: 'calc(24px + env(safe-area-inset-bottom))',
         display: 'flex', flexDirection: 'column',
         boxShadow: 'var(--shadow-card)',
@@ -260,18 +259,18 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
       }}>
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3 id="titolo-scontrino" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Receipt size={24} color="var(--primary)" />
+          <h3 id="titolo-scontrino" style={{ margin: 0, fontSize: '1.4rem', fontFamily: 'var(--font-display)', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Receipt size={24} color="var(--c-accent)" aria-hidden="true" />
             {step === 'camera' ? t('receipt.title') : t('receipt.cart_title')}
           </h3>
-          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
-            <X size={20} />
+          <button aria-label={t('common.close')} onClick={onClose} className="icon-button">
+            <X size={20} aria-hidden="true" />
           </button>
         </div>
 
         {step === 'camera' && (
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '20px' }}>
-            <div style={{ textAlign: 'center', color: 'var(--text-muted)' }}>
+            <div style={{ textAlign: 'center', color: 'var(--c-muted)' }}>
               <p>{t('receipt.intro')}</p>
               <p>{t('receipt.intro_sub')}</p>
             </div>
@@ -280,9 +279,9 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
               style={{
                 width: '100%', maxWidth: '300px', height: '200px',
                 background: 'var(--c-surface)',
-                border: '2px dashed var(--primary)', borderRadius: '24px',
+                border: '2px dashed var(--c-accent)', borderRadius: 'var(--radius-card)',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '16px',
-                cursor: 'pointer', transition: 'all 0.2s', color: 'var(--primary)'
+                cursor: 'pointer', color: 'var(--c-accent)'
               }}
             >
               <input 
@@ -291,13 +290,13 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
               />
               {scanning ? (
                 <>
-                  <Loader2 size={48} className="animate-spin" />
+                  <Loader2 size={48} className="animate-spin" aria-hidden="true" />
                   <span style={{ fontWeight: 600 }}>{t('receipt.reading')}</span>
                 </>
               ) : (
                 <>
-                  <Camera size={48} />
-                  <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>{t('receipt.take_photo')}</span>
+                  <Camera size={48} aria-hidden="true" />
+                  <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '1.15rem' }}>{t('receipt.take_photo')}</span>
                 </>
               )}
             </label>
@@ -307,42 +306,34 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
         {step === 'review' && (
           <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {allSaved && (
-              <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-brand)', color: 'var(--c-brand)', padding: '16px', borderRadius: '16px', textAlign: 'center', marginBottom: '10px' }}>
-                <h4 style={{ margin: '0 0 8px 0', fontSize: '1.1rem' }}>🎉 {t('receipt.all_saved')}</h4>
-                <p style={{ margin: 0, fontSize: '0.9rem' }}>{t('receipt.all_saved_sub')}</p>
-                <button onClick={onClose} style={{ marginTop: '12px', background: 'var(--c-brand)', color: 'var(--c-accent-ink)', border: 'none', padding: '8px 16px', borderRadius: '20px', fontWeight: 700, cursor: 'pointer' }}>{t('common.close')}</button>
+              <div style={{ background: 'var(--c-bar)', color: 'var(--c-text)', padding: '20px 16px', borderRadius: 'var(--radius-card)', textAlign: 'center', marginBottom: '10px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <CircleCheck size={36} color="var(--c-brand)" aria-hidden="true" style={{ marginBottom: '8px' }} />
+                <h4 style={{ margin: '0 0 8px 0', fontSize: '1.2rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>{t('receipt.all_saved')}</h4>
+                <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--c-muted)' }}>{t('receipt.all_saved_sub')}</p>
+                <button onClick={onClose} className="btn-primary" style={{ marginTop: '16px', minWidth: '160px' }}>{t('common.close')}</button>
               </div>
             )}
 
             {!allSaved && (
                <>
-                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--c-surface)', color: 'var(--c-accent)', padding: '12px', borderRadius: '12px', marginBottom: '8px' }}>
-                   <AlertTriangle size={20} />
+                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--c-surface)', color: 'var(--c-accent)', padding: '12px', borderRadius: 'var(--radius-control)', marginBottom: '8px' }}>
+                   <AlertTriangle size={20} style={{ flexShrink: 0 }} aria-hidden="true" />
                    <span style={{ fontSize: '0.85rem', lineHeight: '1.3' }}>{t('receipt.approve_hint')}</span>
                  </div>
                  
                  <button 
                    onClick={handleImportAll}
                    disabled={scanning}
+                   className="btn-primary"
                    style={{
                      width: '100%',
-                     background: 'var(--primary)',
-                     color: 'var(--c-accent-ink)',
-                     border: 'none',
-                     padding: '16px',
-                     borderRadius: '16px',
                      fontWeight: 800,
-                     fontSize: '1.1rem',
-                     display: 'flex',
-                     alignItems: 'center',
-                     justifyContent: 'center',
+                     fontSize: '1.05rem',
                      gap: '10px',
-                     cursor: scanning ? 'not-allowed' : 'pointer',
-                     marginBottom: '16px',
-                     boxShadow: 'none'
+                     marginBottom: '16px'
                    }}
                  >
-                   {scanning ? <Loader2 size={24} className="animate-spin" /> : <Check size={24} />}
+                   {scanning ? <Loader2 size={22} className="animate-spin" aria-hidden="true" /> : <Check size={22} aria-hidden="true" />}
                    Importa Tutto Rapidamente
                  </button>
                </>
@@ -350,23 +341,23 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
 
             {items.map((item, index) => (
               <div key={index} style={{ 
-                background: item.status === 'saved' ? 'var(--c-surface)' : 'var(--c-surface)', 
-                border: item.status === 'saved' ? '1px solid var(--c-rule)' : '1px solid var(--c-rule)',
-                padding: '16px', borderRadius: '16px', opacity: item.status === 'saved' ? 0.6 : 1,
+                background: item.status === 'saved' ? 'var(--c-bar)' : 'var(--c-surface)', 
+                border: item.status === 'saved' ? '1px solid var(--c-bar)' : '1px solid var(--c-rule)',
+                padding: '16px', borderRadius: 'var(--radius-card)',
                 display: 'flex', flexDirection: 'column', gap: '12px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div style={{ flex: 1, paddingRight: '12px' }}>
                     <h4 style={{ margin: '0 0 4px 0', fontSize: '1rem', color: 'var(--c-text)' }}>{item.name || item.raw_name}</h4>
-                    <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
+                    <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--c-muted)' }}>
                       {categoryLabel(item.category, t)} • {item.storage_type === 'FRIDGE' ? t('dashboard.fridge') : item.storage_type === 'FREEZER' ? t('dashboard.freezer') : t('dashboard.pantry')}
                     </p>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <span style={{ display: 'block', fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary)' }}>
+                    <span className="num" style={{ display: 'block', fontSize: '1.2rem', color: 'var(--c-accent)' }}>
                       {item.price ? `€${item.price.toFixed(2)}` : '--'}
                     </span>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>x{item.quantity} {item.unit}</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>x{item.quantity} {item.unit}</span>
                   </div>
                 </div>
 
@@ -374,21 +365,21 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' }}>
                     <button 
                       onClick={() => handleQuickSave(index)}
-                      style={{ background: 'var(--c-surface)', color: 'var(--c-brand)', border: '1px solid var(--c-rule)', padding: '10px', borderRadius: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}
+                      style={{ background: 'transparent', color: 'var(--c-text)', border: '1px solid var(--c-field)', minHeight: '44px', padding: '10px', borderRadius: 'var(--radius-control)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}
                     >
-                      <Check size={18} /> {t('receipt.quick_save')}
+                      <Check size={18} aria-hidden="true" /> {t('receipt.quick_save')}
                     </button>
                     <button 
                       onClick={() => setEnrichingItemIndex(index)}
-                      style={{ background: 'var(--primary-glow)', color: 'var(--primary)', border: '1px solid var(--primary)', padding: '10px', borderRadius: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}
+                      style={{ background: 'var(--c-bar)', color: 'var(--c-accent)', border: '1px solid var(--c-accent)', minHeight: '44px', padding: '10px', borderRadius: 'var(--radius-control)', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}
                     >
-                      <Camera size={18} /> {t('receipt.expiry_photo')}
+                      <Camera size={18} aria-hidden="true" /> {t('receipt.expiry_photo')}
                     </button>
                   </div>
                 )}
                 {item.status === 'saved' && (
-                  <div style={{ textAlign: 'center', color: 'var(--c-brand)', fontSize: '0.9rem', fontWeight: 600 }}>
-                    {t('receipt.saved_in_fridge')}
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', color: 'var(--c-brand)', fontSize: '0.9rem', fontWeight: 700 }}>
+                    <CircleCheck size={16} aria-hidden="true" /> {t('receipt.saved_in_fridge')}
                   </div>
                 )}
               </div>
