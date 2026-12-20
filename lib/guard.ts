@@ -13,10 +13,11 @@ const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || process.env.VITE_SUPA
 // per piano, il posto giusto e' households.plan.
 const MAX_BODY_BYTES = 4_000_000;
 
-type Credito = 'scan' | 'recipe' | 'nessuno';
+// scan = foto prodotto o scontrino, recipe = Chef AI, lookup = analyzeProduct
+type Credito = 'scan' | 'recipe' | 'lookup';
 
 // Gli ospiti (utenti anonimi) usano l'app ma non cio' che costa o identifica:
-// AI e acquisto PRO chiedono un account gratuito. Solo deleteAccount li ammette.
+// AI e acquisto PRO chiedono un account. Solo deleteAccount li ammette.
 export async function guard(req: VercelRequest, res: VercelResponse, ospiteAmmesso = false) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method Not Allowed' });
@@ -61,20 +62,26 @@ export async function guard(req: VercelRequest, res: VercelResponse, ospiteAmmes
   return data.user;
 }
 
+// L'AI costa token a ogni chiamata: dal 20/12/2026 e' solo per chi ha il PRO
+// pagato (households.plan = 'pro', lo scrive solo il webhook Stripe). Lo decide
+// consume_ai_credit nel database (supabase/migrations/20261221_ai_solo_pro.sql),
+// che tiene anche il tetto giornaliero anti-abuso.
 // Va chiamata DOPO aver validato il corpo della richiesta: una foto mancante
-// o un JSON storto non deve costare un credito all'utente.
+// o un JSON storto non deve contare nel tetto.
 export async function consumaCredito(
   req: VercelRequest,
   res: VercelResponse,
-  credito: Exclude<Credito, 'nessuno'>
+  credito: Credito
 ): Promise<boolean> {
   const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
 
-  // Il conteggio sta nel database, non nel client: e' l'unico posto che
-  // l'utente non puo' riscrivere. La funzione azzera da sola a inizio settimana.
+  // Piano e conteggio stanno nel database, non nel client: e' l'unico posto
+  // che l'utente non puo' riscrivere.
+  // ponytail: se il codice arriva prima dello SQL 20261221 vale ancora la regola
+  // vecchia (crediti settimanali, 'lookup' contato come 'scan'): niente si rompe.
   const { data: esito, error: erroreCredito } = await supabase.rpc('consume_ai_credit', {
     kind: credito,
   });
@@ -86,12 +93,12 @@ export async function consumaCredito(
   }
 
   if (!esito?.allowed) {
-    // 402 = serve il piano PRO. Il client mostra il paywall, non un errore.
+    // 402 = serve il piano PRO. Il client mostra l'invito al PRO, non un errore.
+    // 'quota' (SQL vecchio) e 'no_household' contano come "serve il PRO".
+    const tetto = esito?.reason === 'daily_cap';
     res.status(402).json({
-      error: credito === 'recipe'
-        ? 'Hai usato la ricetta AI di questa settimana.'
-        : 'Hai usato le scansioni AI di questa settimana.',
-      reason: esito?.reason ?? 'quota',
+      error: tetto ? 'Limite giornaliero AI raggiunto.' : 'Le funzioni AI sono incluse in FrigoRadar PRO.',
+      reason: tetto ? 'daily_cap' : 'pro_required',
       limit: esito?.limit ?? null,
       resets_at: esito?.resets_at ?? null,
     });
@@ -108,7 +115,7 @@ export async function consumaCredito(
 // la chiamerebbero a mano e avrebbero AI illimitata.
 export async function rimborsaCredito(
   utente: { id: string; user_metadata?: Record<string, any> },
-  credito: Exclude<Credito, 'nessuno'>
+  credito: Exclude<Credito, 'lookup'>
 ) {
   const chiave = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
   if (!chiave) return console.error('refund_ai_credit: manca SUPABASE_SERVICE_ROLE_KEY');
@@ -119,22 +126,4 @@ export async function rimborsaCredito(
     kind: credito,
   });
   if (error) console.error('refund_ai_credit:', error);
-}
-
-// analyzeProduct non usa i crediti settimanali (e' solo testo), ma ha un tetto
-// giornaliero: senza, un account gratuito chiama Gemini all'infinito.
-export async function consumaRicerca(req: VercelRequest, res: VercelResponse): Promise<boolean> {
-  const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-    global: { headers: { Authorization: `Bearer ${token}` } },
-  });
-  const { data: permesso, error } = await supabase.rpc('consume_ai_lookup');
-  // PGRST202 = funzione non ancora creata (SQL 20261220 non lanciato): passa come prima.
-  if (error?.code === 'PGRST202') return true;
-  if (error || !permesso) {
-    if (error) console.error('consume_ai_lookup:', error);
-    res.status(429).json({ error: 'Troppe ricerche oggi, riprova domani.', reason: 'daily_cap' });
-    return false;
-  }
-  return true;
 }

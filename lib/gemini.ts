@@ -1,5 +1,12 @@
 import { GoogleGenerativeAI, type GenerateContentRequest } from '@google/generative-ai';
 import { segnala } from './segnala.js';
+import { senzaCredito } from './geminiCredito.js';
+
+// ponytail: variabile di modulo, vive quanto l'istanza della function. Con piu'
+// istanze calde possono partire piu' avvisi nella stessa ora; il cruscotto ne
+// manda comunque al massimo un'email all'ora. Niente tabella apposta.
+let ultimoAvvisoCredito = 0;
+const UN_ORA = 3_600_000;
 
 // Ordine di preferenza: vince il primo che risponde, gli altri sono la rete.
 // Verificato il 22/09/2026: sul piano gratuito gemini-3.6-flash ha una manciata
@@ -15,7 +22,8 @@ const MODELLI = (process.env.GEMINI_MODELLI || [
 ].join(',')).split(',').map(m => m.trim()).filter(Boolean);
 
 // Errori che passano da soli: il primo modello riprova una volta, poi si cambia.
-const TRANSITORI = new Set([429, 500, 502, 503, 504]);
+// Il 429 non c'e': e' quota o credito finito, lo gestisce senzaCredito().
+const TRANSITORI = new Set([500, 502, 503, 504]);
 const ATTESA_MS = 1500;
 
 export async function generaTesto(
@@ -49,8 +57,20 @@ export async function generaTesto(
       } catch (e: any) {
         const status: number | undefined = e?.status;
         esiti.push(`${nome}=${status ?? 'rete'}`);
+        // Chiave senza credito: gli altri modelli usano la stessa chiave, inutile
+        // provarli. Al titolare un avviso esplicito, all'utente "riprova piu' tardi".
+        if (senzaCredito(e)) {
+          const dettaglio = `${nome} ${status ?? 'rete'}: ${String(e?.message ?? '').slice(0, 200)}`;
+          console.error(`Gemini senza credito: ${dettaglio}`);
+          if (Date.now() - ultimoAvvisoCredito > UN_ORA) {
+            ultimoAvvisoCredito = Date.now();
+            await segnala({ tipo: 'errore', dove: 'gemini', messaggio: `GEMINI SENZA CREDITO: ricaricare la chiave (${dettaglio})` });
+          }
+          const err = new Error('Gemini senza credito') as Error & { aiOccupata?: boolean };
+          err.aiOccupata = true;
+          throw err;
+        }
         // Chiave errata, prompt rifiutato, ecc.: insistere non serve.
-        // 402 = credito prepagato finito, 403 = fatturazione sospesa: qui arriva l'email.
         if (status !== undefined && status !== 404 && !TRANSITORI.has(status)) {
           await segnala({ tipo: 'errore', dove: 'gemini', messaggio: `${nome} ${status}: ${String(e?.message ?? '').slice(0, 300)}` });
           throw e;
