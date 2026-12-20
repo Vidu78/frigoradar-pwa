@@ -122,37 +122,34 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-prodotto" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'var(--c-scrim)', zIndex: 1100,
-      display: 'flex', alignItems: 'flex-end',
-      backdropFilter: 'blur(8px)'
+      display: 'flex', alignItems: 'flex-end'
     }}>
       <div style={{
-        background: 'var(--bg-panel-solid)',
-        width: '100%', height: '85vh', borderTopLeftRadius: '32px', borderTopRightRadius: '32px',
+        background: 'var(--c-bg)',
+        width: '100%', height: '85vh', borderTopLeftRadius: 'var(--radius-card)', borderTopRightRadius: 'var(--radius-card)',
         padding: '0', display: 'flex', flexDirection: 'column',
-        boxShadow: 'var(--shadow-card)',
-        animation: 'slideUpModal 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)'
+        animation: 'slideUpModal 0.25s ease-out'
       }}>
         
         {/* Header con Immagine Sfocata */}
-        <div style={{ position: 'relative', height: '220px', width: '100%', overflow: 'hidden', borderTopLeftRadius: '32px', borderTopRightRadius: '32px' }}>
+        <div style={{ position: 'relative', height: '220px', width: '100%', overflow: 'hidden', borderTopLeftRadius: 'var(--radius-card)', borderTopRightRadius: 'var(--radius-card)', background: 'var(--c-surface)' }}>
           {imageUrl ? (
             <>
-              <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(20px)', opacity: 0.5, transform: 'scale(1.1)' }} />
               <img src={imageUrl} alt={item.custom_name} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', zIndex: 1 }} />
             </>
           ) : (
             <div style={{ width: '100%', height: '100%', background: 'var(--c-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Box size={64} opacity={0.3} color="var(--c-text)" />
+              <Box size={64} color="var(--c-muted)" aria-hidden="true" />
             </div>
           )}
           
-          <button aria-label={t('common.close')} onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, background: 'var(--c-scrim)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '10px', cursor: 'pointer', backdropFilter: 'blur(5px)' }}>
+          <button aria-label={t('common.close')} onClick={onClose} className="icon-button" style={{ position: 'absolute', top: '16px', right: '16px', zIndex: 10, background: 'var(--c-bar)' }}>
             <X size={24} />
           </button>
 
           {item.brand && (
-            <div style={{ position: 'absolute', bottom: '16px', left: '16px', zIndex: 10, background: 'var(--c-scrim)', padding: '6px 12px', borderRadius: '12px', backdropFilter: 'blur(10px)', border: '1px solid var(--c-rule)' }}>
-              <span style={{ color: 'var(--c-text)', fontWeight: 700, fontSize: '0.85rem' }}>{item.brand.toUpperCase()}</span>
+            <div style={{ position: 'absolute', bottom: '16px', left: '16px', zIndex: 10, background: 'var(--c-bar)', padding: '6px 12px', borderRadius: 'var(--radius-pill)' }}>
+              <span style={{ color: 'var(--c-text)', fontWeight: 700, fontSize: '0.8125rem' }}>{item.brand.toUpperCase()}</span>
             </div>
           )}
         </div>
@@ -162,30 +159,30 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
           
           {/* Titolo e Scadenza */}
           <div>
-            <h2 id="titolo-prodotto" style={{ margin: '0 0 8px 0', fontSize: '1.6rem', fontWeight: 800, color: 'var(--c-text)', lineHeight: '1.2' }}>{item.custom_name}</h2>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <div style={{ background: expInfo.color + '22', color: expInfo.color, padding: '6px 12px', borderRadius: '12px', fontSize: '0.85rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                <div style={{ width: 8, height: 8, borderRadius: '50%', background: expInfo.color, boxShadow: `0 0 8px ${expInfo.color}` }} />
+            <h2 id="titolo-prodotto" style={{ margin: '0 0 8px 0', fontSize: '1.75rem', color: 'var(--c-text)', lineHeight: '1.1' }}>{item.custom_name}</h2>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              {/* rosso pieno solo per oggi e scaduto; altrimenti il colore della scadenza su fondo scuro */}
+              <div style={{ background: expInfo.color === 'var(--c-late)' ? 'var(--c-late)' : 'var(--c-bar)', color: expInfo.color === 'var(--c-late)' ? 'var(--c-text)' : expInfo.color, padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: '0.875rem', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 {expInfo.text}
               </div>
-              <div style={{ background: 'var(--c-surface)', color: 'var(--c-muted)', padding: '6px 12px', borderRadius: '12px', fontSize: '0.85rem', fontWeight: 600 }}>
+              <div style={{ background: 'var(--c-surface)', color: 'var(--c-muted)', padding: '6px 12px', borderRadius: 'var(--radius-pill)', fontSize: '0.875rem', fontWeight: 600 }}>
                 {locationLabel[item.location] || item.location}
               </div>
             </div>
           </div>
 
           {/* Quick Actions (Quantità) */}
-          <div style={{ background: 'var(--bg-panel)', borderRadius: '24px', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1px solid var(--border)' }}>
+          <div style={{ background: 'var(--c-surface)', borderRadius: 'var(--radius-card)', padding: '12px 12px 12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <span style={{ color: 'var(--text-muted)', fontWeight: 600, fontSize: '1rem' }}>{t('product.quantity')}</span>
             <div style={{ display: 'flex', alignItems: 'center', background: 'var(--c-bar)', borderRadius: '20px', padding: '4px' }}>
-              <button onClick={handleDecrement} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '40px', height: '40px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+              <button onClick={handleDecrement} style={{ background: 'transparent', border: 'none', color: 'var(--c-text)', width: '44px', height: '44px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
                 <Minus size={20} />
               </button>
-              <span style={{ fontSize: '1.2rem', minWidth: '60px', textAlign: 'center', fontWeight: 800, color: 'var(--c-text)' }}>
+              <span className="num" style={{ fontSize: '1.4rem', minWidth: '60px', textAlign: 'center', color: 'var(--c-text)' }}>
                 {item.unit === 'kg' || item.unit === 'l' ? Number(item.quantity).toFixed(1) : item.quantity}
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginLeft: '2px', fontWeight: 600 }}>{item.unit || 'pz'}</span>
+                <span style={{ fontSize: '0.8125rem', color: 'var(--c-muted)', marginLeft: '2px', fontWeight: 600, fontFamily: 'var(--font-body)' }}>{item.unit || 'pz'}</span>
               </span>
-              <button onClick={handleIncrement} style={{ background: 'var(--primary-glow)', border: 'none', color: 'var(--primary)', width: '40px', height: '40px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+              <button onClick={handleIncrement} style={{ background: 'var(--c-accent)', border: 'none', color: 'var(--c-accent-ink)', width: '44px', height: '44px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
                 <Plus size={20} />
               </button>
             </div>
@@ -194,20 +191,20 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
           {/* Azioni anti-spreco */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(90px, 1fr))', gap: '8px' }}>
             {[
-              { icon: <PackageOpen size={20} />, label: t('product.opened'), onClick: handleOpened, color: 'var(--c-accent)', hide: item.location === 'FREEZER' },
-              { icon: <Snowflake size={20} />, label: t('product.freeze'), onClick: handleFreeze, color: 'var(--c-muted)', hide: item.location === 'FREEZER' },
-              { icon: <ShoppingCart size={20} />, label: t('product.restock'), onClick: handleFinished, color: 'var(--primary)', hide: !isPro },
+              { icon: <PackageOpen size={20} />, label: t('product.opened'), onClick: handleOpened, hide: item.location === 'FREEZER' },
+              { icon: <Snowflake size={20} />, label: t('product.freeze'), onClick: handleFreeze, hide: item.location === 'FREEZER' },
+              { icon: <ShoppingCart size={20} />, label: t('product.restock'), onClick: handleFinished, hide: !isPro },
             ].filter((a) => !a.hide).map((a) => (
-              <button key={a.label} onClick={a.onClick} style={{ background: 'var(--c-surface)', border: '1px solid var(--border)', color: a.color, padding: '12px 6px', borderRadius: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '0.78rem', cursor: 'pointer', lineHeight: 1.2 }}>
+              <button key={a.label} onClick={a.onClick} style={{ background: 'var(--c-surface)', border: '1px solid var(--c-field)', color: 'var(--c-text)', padding: '12px 6px', minHeight: '64px', borderRadius: 'var(--radius-control)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer', lineHeight: 1.2 }}>
                 {a.icon}{a.label}
               </button>
             ))}
           </div>
 
           {/* Consigli di conservazione */}
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: '16px', padding: '12px 14px' }}>
-            <Lightbulb size={18} color="var(--primary)" style={{ flexShrink: 0, marginTop: '2px' }} />
-            <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--c-text)', lineHeight: 1.45 }}>
+          <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', background: 'var(--c-surface)', borderRadius: 'var(--radius-control)', padding: '12px 14px' }}>
+            <Lightbulb size={18} color="var(--c-muted)" aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
+            <p style={{ margin: 0, fontSize: '0.875rem', color: 'var(--c-text)', lineHeight: 1.45 }}>
               {t('product.tip_opened', { count: conserva.apertoGiorni })}{' '}
               {conserva.freezerMesi === null ? t('product.tip_no_freeze') : t('product.tip_freezer', { count: conserva.freezerMesi })}
             </p>
@@ -215,30 +212,30 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
 
           {/* Scheda Nutrizionale */}
           <div>
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '0 0 16px 0', color: 'var(--c-text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <ShieldCheck size={20} color="var(--primary)" /> {t('product.specs')}
+            <h3 style={{ fontSize: '1.2rem', margin: '0 0 12px 0', color: 'var(--c-text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <ShieldCheck size={20} color="var(--c-muted)" aria-hidden="true" /> {t('product.specs')}
             </h3>
             
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
               {/* Nutriscore / Health Score */}
-              <div style={{ background: 'var(--c-surface)', padding: '16px', borderRadius: '20px', border: '1px solid var(--c-rule)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <Heart size={24} color={item.health_score === 'Sano' ? 'var(--c-brand)' : (item.health_score === 'Moderato' ? 'var(--c-muted)' : 'var(--c-text)')} />
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>{t('product.health')}</span>
-                <span style={{ color: 'var(--c-text)', fontSize: '1.1rem', fontWeight: 800 }}>{item.nutriscore ? `NutriScore ${item.nutriscore}` : healthLabel(item.health_score, t)}</span>
+              <div style={{ background: 'var(--c-surface)', padding: '16px', borderRadius: 'var(--radius-control)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <Heart size={24} aria-hidden="true" color={item.health_score === 'Sano' ? 'var(--c-brand)' : (item.health_score === 'Moderato' ? 'var(--c-muted)' : 'var(--c-text)')} />
+                <span style={{ color: 'var(--c-muted)', fontSize: '0.8125rem', fontWeight: 600 }}>{t('product.health')}</span>
+                <span style={{ color: 'var(--c-text)', fontSize: '1.15rem', fontWeight: 800, fontFamily: 'var(--font-display)' }}>{item.nutriscore ? `NutriScore ${item.nutriscore}` : healthLabel(item.health_score, t)}</span>
               </div>
 
               {/* Calorie */}
-              <div style={{ background: 'var(--c-surface)', padding: '16px', borderRadius: '20px', border: '1px solid var(--c-rule)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <Flame size={24} color="var(--c-accent)" />
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem', fontWeight: 600 }}>{t('product.calories')}</span>
-                <span style={{ color: 'var(--c-text)', fontSize: '1.1rem', fontWeight: 800 }}>{calories ? `${calories} kcal` : 'N.D.'}</span>
+              <div style={{ background: 'var(--c-surface)', padding: '16px', borderRadius: 'var(--radius-control)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                <Flame size={24} color="var(--c-muted)" aria-hidden="true" />
+                <span style={{ color: 'var(--c-muted)', fontSize: '0.8125rem', fontWeight: 600 }}>{t('product.calories')}</span>
+                <span style={{ color: 'var(--c-text)', fontSize: '1.15rem', fontWeight: 800, fontFamily: 'var(--font-display)' }}>{calories ? `${calories} kcal` : 'N.D.'}</span>
               </div>
             </div>
 
             {/* Ingredienti */}
             {item.ingredients && (
               <div style={{ marginTop: '16px', background: 'var(--c-surface)', padding: '16px', borderRadius: '20px', border: '1px solid var(--c-rule)' }}>
-                <span style={{ color: 'var(--text-muted)', fontSize: '0.85rem', fontWeight: 600, display: 'block', marginBottom: '8px' }}>{t('product.ingredients')}</span>
+                <span style={{ color: 'var(--c-muted)', fontSize: '0.875rem', fontWeight: 600, display: 'block', marginBottom: '8px' }}>{t('product.ingredients')}</span>
                 <p style={{ color: 'var(--c-text)', fontSize: '0.9rem', lineHeight: '1.5', margin: 0 }}>
                   {item.ingredients}
                 </p>
@@ -246,11 +243,11 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
             )}
             
             {(!item.brand && !item.ingredients && !calories) && (
-              <div style={{ marginTop: '16px', background: 'var(--c-surface)', padding: '16px', borderRadius: '20px', border: '1px solid var(--c-rule)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ marginTop: '16px', background: 'var(--c-surface)', padding: '16px', borderRadius: 'var(--radius-control)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <AlertTriangle size={20} color="var(--c-accent)" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <AlertTriangle size={20} color="var(--c-muted)" aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <div>
-                    <h4 style={{ color: 'var(--c-accent)', margin: '0 0 4px 0', fontSize: '0.95rem', fontWeight: 700 }}>{t('product.no_data_title')}</h4>
+                    <h4 style={{ color: 'var(--c-text)', margin: '0 0 4px 0', fontSize: '0.95rem', fontWeight: 700 }}>{t('product.no_data_title')}</h4>
                     <p style={{ color: 'var(--c-muted)', margin: 0, fontSize: '0.85rem', lineHeight: '1.4' }}>
                       {t('product.no_data_sub')}
                     </p>
@@ -258,7 +255,7 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
                 </div>
                 <button 
                   onClick={() => setShowScanner(true)}
-                  style={{ width: '100%', padding: '12px', borderRadius: '12px', background: 'var(--c-accent)', color: 'var(--c-accent-ink)', fontWeight: 700, border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                  className="btn-primary" style={{ width: '100%' }}
                 >
                   <ScanBarcode size={20} />
                   {t('product.scan_barcode')}
@@ -270,15 +267,15 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
           <div style={{ marginTop: 'auto', paddingTop: '20px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             <button
               onClick={() => { onClose(); onDelete(item.id, item.custom_name); }}
-              style={{ background: 'var(--c-surface)', border: '1px solid var(--c-rule)', color: 'var(--c-brand)', padding: '16px', borderRadius: '20px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+              className="btn-primary" style={{ padding: '14px 8px', fontSize: '0.95rem', gap: '6px' }}
             >
-              <Check size={18} /> {t('product.consumed')}
+              <Check size={18} aria-hidden="true" /> {t('product.consumed')}
             </button>
             <button
               onClick={() => { onClose(); onDelete(item.id, item.custom_name, true); }}
-              style={{ background: 'var(--c-bar)', border: '1px solid var(--c-field)', color: 'var(--c-text)', padding: '16px', borderRadius: '20px', fontWeight: 700, fontSize: '0.95rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+              className="btn-secondary" style={{ padding: '14px 8px', fontSize: '0.95rem', gap: '6px' }}
             >
-              <Trash2 size={18} /> {t('product.wasted')}
+              <Trash2 size={18} aria-hidden="true" /> {t('product.wasted')}
             </button>
           </div>
 
