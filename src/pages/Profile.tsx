@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
 import { StorageImage } from '../components/StorageImage';
-import { useAuthStore } from '../store/authStore';
+import { useAuthStore, statoPiano } from '../store/authStore';
 import { supabase } from '../lib/supabase';
-import { User, CheckCircle2, Loader2, LogOut, ChevronRight, Settings, Users, Bell, Palette, LifeBuoy, Globe, X, Receipt } from 'lucide-react';
+import { User, CheckCircle2, Loader2, LogOut, ChevronRight, Settings, Users, Bell, Palette, LifeBuoy, Globe, X, Receipt, Star } from 'lucide-react';
 import Dialogo from '../components/Dialogo';
 import SavingsStats from '../components/SavingsStats';
 import { useTranslation } from 'react-i18next';
@@ -11,12 +11,13 @@ import { useToastStore } from '../store/toastStore';
 import { useInventoryStore } from '../store/inventoryStore';
 import { authHeaders } from '../lib/api';
 import { categoryLabel } from '../utils/labels';
-import { inNativeApp } from '../lib/nativeApp';
+import { inNativeApp, nienteAcquisto } from '../lib/nativeApp';
 import { attivaPush } from '../lib/push';
 import { useNavigate } from 'react-router-dom';
 
 export default function Profile() {
-  const { session, signOut } = useAuthStore();
+  const { session, signOut, isPro, trialUntil, planLoaded } = useAuthStore();
+  const { inProva, giorniProva } = statoPiano({ isPro, trialUntil, planLoaded });
   const navigate = useNavigate();
   const { showToast } = useToastStore();
   const [loading, setLoading] = useState(false);
@@ -247,6 +248,22 @@ export default function Profile() {
       )}
 
       <SavingsStats />
+
+      {/* Abbonamento: solo sul web, nelle app degli store il PRO non si vende */}
+      {!nienteAcquisto() && (
+        <button onClick={() => navigate('/pro')} className="glass-panel" style={{ width: '100%', border: 'none', padding: '12px 20px', minHeight: '64px', marginBottom: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', font: 'inherit', textAlign: 'left' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            <div style={{ background: 'var(--c-bar)', padding: '10px', borderRadius: '12px', display: 'grid' }}><Star size={20} color="var(--c-accent)" aria-hidden="true" /></div>
+            <div>
+              <div style={{ fontSize: '1.05rem', fontWeight: 600 }}>{t('pro.title')}</div>
+              <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>
+                {isPro ? t('pro.status_active') : inProva ? t('pro.trial_left', { count: giorniProva }) : t('pro.status_off')}
+              </div>
+            </div>
+          </div>
+          <ChevronRight size={20} color="var(--c-muted)" aria-hidden="true" />
+        </button>
+      )}
 
       {/* MENU PERSONALE */}
       <div className="glass-panel" style={{ padding: '4px 8px', marginBottom: '24px' }}>

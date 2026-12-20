@@ -65,7 +65,7 @@ Prove: `tsc` app e api, `npm run build`, `node test/offerte.test.ts`, `npm run l
 13. Rosso `#FF453A` sotto 4,5:1 sui pannelli (4,23 / 3,53): 15 usi da controllare caso per caso (correzione proposta `#FF7A70` sui pannelli).
 14. **European Accessibility Act** (D.Lgs. 82/2022): servizio B2C con pagamento; esenzione microimprese per i servizi da verificare; se si applica serve la dichiarazione di accessibilità.
 15. Conservazione degli account ospite e inattivi: definire un termine e scriverlo.
-16. Testi delle schede Play e App Store (non nel repo): niente promesse non dimostrabili. Crediti del piano Free e prova PRO di 7 giorni non descritti nei Termini.
+16. Testi delle schede Play e App Store (non nel repo): niente promesse non dimostrabili. Dal 20/12/2026 non esiste piu' il piano Free con crediti AI: vedi punto 17.
 
 ## 4. Requisiti di legge da segnalare (da verificare con un legale)
 
@@ -97,3 +97,18 @@ GDPR e Codice privacy · Codice del consumo (recesso, informazioni precontrattua
 **Moduli**: accesso/registrazione (email e password, Google, Apple, passkey, ospite), prodotto, scontrino, carte fedeltà, lista spesa, frigo condiviso, profilo/preferenze, feedback (email facoltativa), scelta supermercati.
 **Permessi**: fotocamera, posizione e notifiche, tutti solo al tocco.
 **Pagine legali**: privacy e termini sulla landing, ora linkate dall'app; nessuna dichiarazione di accessibilità.
+
+## 7. Prova gratuita e abbonamento (20/12/2026, branch `ai-solo-pro`)
+
+**Condizioni nell'app (web app.frigoradar.it)**
+- Nuovo account: 7 giorni di prova gratuita di tutta l'app **senza AI**, senza carta e senza addebito automatico a fine prova. Chi c'era gia' e non e' PRO: prova fino al 28/12/2026 (data fissa nello SQL).
+- Le funzioni AI (foto prodotto, scontrino, lettura peso, ricerca prodotto, Chef AI) solo con PRO pagato: 4,99 €/mese o 39,99 €/anno, rinnovo automatico allo stesso prezzo, disdetta quando vuoi da "Gestisci abbonamento" (portale Stripe).
+- Detto prima: nel benvenuto (ultima schermata, solo web) "7 giorni di prova gratuita, poi 4,99 €/mese o 39,99 €/anno, AI inclusa, nessun addebito automatico a fine prova"; durante la prova un promemoria "Prova gratuita: mancano N giorni"; nel Profilo lo stato dell'abbonamento.
+- A prova finita senza PRO: schermata "La prova gratuita è finita" con cosa include, prezzi, rinnovo e disdetta, Termini e Privacy, "i tuoi dati restano salvati". **Nessun dato cancellato.** Restano raggiungibili Profilo (esportazione CSV, eliminazione account, lingua, notifiche) ed Esci; `/elimina-account` resta pubblica.
+- App iOS e Android: nessun blocco e nessun invito all'acquisto (il PRO li' non si vende); AI nascosta a chi non e' PRO.
+- Testi "gratis" riferiti all'AI tolti in 10 lingue.
+
+**DA VERIFICARE / da fare**
+17. **Termini e Privacy della landing** (`landing-page/pages/termini.js` e privacy, non toccati): oggi citano "piano Free con crediti AI settimanali e prova PRO di 7 giorni". Vanno riscritti: prova gratuita di 7 giorni dell'app web, senza AI e senza addebito; dopo la prova l'uso dell'app web richiede PRO; AI solo PRO; prezzi, rinnovo automatico, disdetta, recesso `[DA VERIFICARE CON UN LEGALE]`; cosa succede ai dati a prova finita (restano, si possono esportare o cancellare); nelle app iOS/Android l'app resta utilizzabile senza AI.
+18. **Recesso e prova**: con prova senza carta il contratto a pagamento nasce al checkout; testo del recesso (14 giorni, avvio immediato del servizio) da validare. Valutare la conservazione degli account con prova scaduta e mai convertiti (termine da scrivere in privacy, vedi punto 15).
+19. Schede App Store e Play: se citano AI o "gratis", allinearle (AI solo PRO, PRO acquistabile solo sul web finche' non c'e' l'acquisto in-app).

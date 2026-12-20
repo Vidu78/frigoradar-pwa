@@ -33,7 +33,8 @@
     "show_all": "すべて",
     "no_results": "商品が見つかりません。",
     "zone_empty": "この場所には何もありません。",
-    "none_urgent": "期限が近いものはありません。すべて順調です。"
+    "none_urgent": "期限が近いものはありません。すべて順調です。",
+    "empty_hint_free": "まずはここから：商品の<strong>バーコードをスキャン</strong>するか、+ から手入力で追加しましょう。"
   },
   "profile": {
     "title": "プロフィール",
@@ -41,13 +42,11 @@
     "biometric_desc": "指紋またはFace IDで素早く安全にアクセス。",
     "notifications": "期限切れアラート",
     "family": "家族の冷蔵庫",
-    "family_pro": "PRO近日公開",
     "preferences": "マイ設定",
     "support": "ヘルプ＆サポート",
     "settings": "アプリ設定",
     "language": "Lingua / Language",
     "logout": "ログアウト",
-    "pro_badge": "PROユーザー",
     "family_sub": "家族と共有",
     "receipts": "レシート履歴",
     "guide": "使い方ガイド",
@@ -216,7 +215,6 @@
     "clear_done": "完了を削除",
     "items": "アイテム",
     "done": "完了",
-    "premium_sub": "FrigoRadar PRO でスマート買い物リストを使いましょう。",
     "to_fridge": "冷蔵庫へ",
     "already_have": "家にすでに{{count}}個あります"
   },
@@ -243,10 +241,8 @@
     "another": "別のレシピを作る",
     "product": "商品",
     "ai_image": "AI生成画像（イメージです）",
-    "free_left": "今週の無料レシピの残り: {{n}}",
-    "free_used": "今週の無料レシピは使用済みです",
-    "free_used_sub": "次の無料レシピは月曜日から使えます。",
-    "free_pro": "PRO ならレシピ無制限"
+    "locked_title": "AI シェフは PRO に含まれます",
+    "locked_sub": "冷蔵庫にあるもので、期限の近いものから使うレシピを提案します。"
   },
   "common": {
     "save": "保存",
@@ -273,9 +269,8 @@
     "server_error_msg": "サーバーエラー: {{status}}。{{error}} {{details}}",
     "connection_error": "接続エラー",
     "connection_error_msg": "接続を確認してもう一度お試しください。",
-    "coming_soon": "近日公開",
-    "ai_busy": "AIサービスが混雑しています",
-    "ai_busy_msg": "AIアシスタントへのリクエストが集中しています。数分後にもう一度お試しください。クレジットは消費されていません。"
+    "ai_busy": "AI は利用できません",
+    "ai_busy_msg": "AI 機能は一時的に利用できません。しばらくしてからもう一度お試しください。"
   },
   "app": {
     "install_title": "FrigoRadar をインストール",
@@ -290,7 +285,7 @@
   },
   "auth": {
     "welcome_back": "おかえりなさい！ログインして続けましょう。",
-    "create_account": "無料アカウントを作成しましょう。",
+    "create_account": "アカウントを作成しましょう。",
     "email": "メール",
     "email_placeholder": "例: mario@email.com",
     "password": "パスワード",
@@ -313,8 +308,8 @@
     "guest_name": "ゲスト",
     "guest_signin": "ログインまたはアカウント作成",
     "guest_hint": "アカウントなしでFrigoRadarを使用中です。データを残して他の端末でも使うにはアカウントを作成してください。",
-    "account_needed": "無料アカウントが必要です",
-    "account_needed_msg": "AI機能と共有冷蔵庫はアカウントに紐づいています。数秒で無料作成できます。追加済みの食品はそのまま残ります。",
+    "account_needed": "アカウントが必要です",
+    "account_needed_msg": "PRO サブスクリプションと共有冷蔵庫はアカウントに紐づいています。数秒で作成できます。登録済みの商品はそのまま残ります。",
     "legal_pre": "続行すると",
     "terms": "利用規約",
     "legal_mid": "に同意したものとみなされます。個人情報の取り扱い：",
@@ -332,14 +327,14 @@
     "intro_desc": "FrigoRadar は家にある食品と賞味期限を覚えておき、捨てる前に使い切れるようにします。",
     "add_badge": "最初の食品",
     "add_title": "最初の食品を追加しよう",
-    "add_desc": "下の＋をタップ：バーコードを読み取る、商品やレシートを撮影する、または手入力。",
+    "add_desc": "下の + をタップ：バーコードをスキャンするか、商品を手入力します。",
     "alerts_badge": "期限",
     "alerts_title": "期限が切れる前にお知らせ",
     "alerts_desc": "通知をオンにすると、期限前にスマホでお知らせします。メールでは2日後に期限が切れる食品と、毎週月曜日にその週の食品をお届けします。いつでも停止できます。",
-    "demo_photo": "写真",
     "demo_manual": "手入力",
     "demo_alert": "牛乳：あと2日で期限",
-    "demo_weekly": "毎週月曜日：今週期限の食品"
+    "demo_weekly": "毎週月曜日：今週期限の食品",
+    "trial_note": "7 日間の無料体験があります。その後 FrigoRadar PRO は月額 4.99 € または年額 39.99 € で、AI 機能が含まれます。体験終了時に自動で課金されることはありません。"
   },
   "categories": {
     "meat": "肉・加工肉",
@@ -494,15 +489,11 @@
   },
   "pro": {
     "title": "FrigoRadar PRO",
-    "subtitle": "すべての機能を解放",
+    "subtitle": "アプリのすべてを、AI と一緒に",
     "headline": "無駄も、ストレスも減らす",
-    "headline_sub": "FrigoRadar PRO にアップグレードして、AI にキッチンを任せましょう。",
+    "headline_sub": "FrigoRadar PRO にはアプリのすべてと AI 機能が含まれます：商品の写真、レシート、冷蔵庫にあるものでつくるレシピ。",
     "feat_chef": "AI シェフ（冷蔵庫を空に）",
     "feat_chef_sub": "期限間近の食材からすぐにレシピを作成。",
-    "feat_shopping": "スマート買い物",
-    "feat_shopping_sub": "買い物リストを自動作成し、ワンタップで商品を冷蔵庫へ。",
-    "feat_family": "ファミリー共有",
-    "feat_family_sub": "パートナーやルームメイトと冷蔵庫をリアルタイム同期。",
     "activating": "支払いを確認しました。PRO を有効化しています…",
     "already_pro": "すでに PRO ユーザーです！",
     "already_pro_sub": "「サブスクリプション管理」から月額/年額の切替、カード変更、解約ができます。",
@@ -515,14 +506,28 @@
     "checkout_error": "決済を開けません。後でもう一度お試しください。",
     "almost_ready": "もう少しで完了",
     "legal_note": "月額 4.99 € または年額 39.99 €。解約するまで同じ価格で自動更新されます。「{{manage}}」からいつでも解約できます。",
-    "terms_link": "利用規約"
+    "terms_link": "利用規約",
+    "feat_app": "アプリのすべて",
+    "feat_app_sub": "通知つきの冷蔵庫と期限管理、バーコード、特売つきの買い物リスト、ポイントカード、家族との冷蔵庫共有。",
+    "feat_scan": "AI で写真とレシート",
+    "feat_scan_sub": "商品や買い物のレシートを撮るだけで、AI が名前と期限を読み取ります。",
+    "ended_title": "無料体験期間が終了しました",
+    "ended_sub": "FrigoRadar を続けて使うには PRO にしてください。データは保存されたままです。登録するとすぐに商品・リスト・カードが戻ります。",
+    "ended_account": "アカウントとデータ",
+    "ended_logout": "ログアウト",
+    "trial_left": "無料体験：残り {{count}} 日",
+    "trial_left_one": "無料体験：残り 1 日",
+    "trial_left_other": "無料体験：残り {{count}} 日",
+    "trial_cta": "PRO にする",
+    "discover": "PRO を見る",
+    "ai_title": "PRO の機能",
+    "ai_msg": "AI 写真、レシート、AI シェフのレシピは FrigoRadar PRO に含まれます：月額 4.99 € または年額 39.99 €、いつでも解約できます。",
+    "ai_store": "このバージョンのアプリでは AI 機能は利用できません。",
+    "status_active": "サブスクリプション有効",
+    "status_off": "無効"
   },
   "credits": {
-    "title": "AI クレジットを使い切りました",
-    "exhausted": "今週の AI クレジットを使い切りました。",
-    "body": "バーコードや手動での追加は無制限に使えます。PRO ならスキャンもレシピも無制限です。",
-    "discover_pro": "PRO を見る",
-    "continue_free": "無料で続ける",
+    "title": "1 日の上限に達しました",
     "daily_cap": "本日のAI利用上限に達しました。明日もう一度お試しください。バーコードと手入力は引き続き無制限です。"
   },
   "feedback": {

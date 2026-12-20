@@ -10,7 +10,6 @@ import { useTranslation } from 'react-i18next';
 import { healthLabel } from '../utils/labels';
 import { durate, scadenzaDopoApertura, scadenzaInFreezer } from '../utils/conservazione';
 import { useShoppingStore } from '../store/shoppingStore';
-import { useAuthStore } from '../store/authStore';
 
 interface ProductDetailModalProps {
   item: any;
@@ -30,7 +29,6 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
   const expInfo = getExpirationStatus(item.expiration_date);
   const conserva = durate(item.category);
   const addToShopping = useShoppingStore((s) => s.addItem);
-  const isPro = useAuthStore((s) => s.isPro);
   const locationLabel: Record<string, string> = { FRIDGE: t('dashboard.fridge'), FREEZER: t('dashboard.freezer'), PANTRY: t('dashboard.pantry') };
 
   const aggiorna = async (updates: Record<string, unknown>, msg: string) => {
@@ -193,7 +191,7 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
             {[
               { icon: <PackageOpen size={20} />, label: t('product.opened'), onClick: handleOpened, hide: item.location === 'FREEZER' },
               { icon: <Snowflake size={20} />, label: t('product.freeze'), onClick: handleFreeze, hide: item.location === 'FREEZER' },
-              { icon: <ShoppingCart size={20} />, label: t('product.restock'), onClick: handleFinished, hide: !isPro },
+              { icon: <ShoppingCart size={20} />, label: t('product.restock'), onClick: handleFinished, hide: false },
             ].filter((a) => !a.hide).map((a) => (
               <button key={a.label} onClick={a.onClick} style={{ background: 'var(--c-surface)', border: '1px solid var(--c-field)', color: 'var(--c-text)', padding: '12px 6px', minHeight: '64px', borderRadius: 'var(--radius-control)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', fontWeight: 700, fontSize: '0.8125rem', cursor: 'pointer', lineHeight: 1.2 }}>
                 {a.icon}{a.label}

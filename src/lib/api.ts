@@ -1,5 +1,6 @@
 import { supabase } from './supabase';
 import i18n from '../i18n/config';
+import { nienteAcquisto } from './nativeApp';
 
 // Gli endpoint /api/* ora richiedono la sessione Supabase.
 export async function authHeaders(): Promise<Record<string, string>> {
@@ -10,15 +11,40 @@ export async function authHeaders(): Promise<Record<string, string>> {
   };
 }
 
-// Quando i crediti AI della settimana sono finiti la function risponde 402:
-// non e' un errore da mostrare come tale, e' il momento del paywall.
+// Le funzioni AI (foto, scontrino, ricette) sono solo PRO. Sul web si invita al
+// PRO; nelle app degli store il PRO non si compra, quindi solo un avviso neutro
+// (di norma li' le voci AI per chi non e' PRO non si vedono proprio).
+export async function invitoPro(): Promise<void> {
+  const { useDialogStore } = await import('../store/dialogStore');
+  if (nienteAcquisto()) {
+    await useDialogStore.getState().showDialog({
+      title: i18n.t('pro.ai_title'),
+      message: i18n.t('pro.ai_store'),
+      type: 'info',
+      isAlert: true,
+      confirmText: 'Ok',
+    });
+    return;
+  }
+  const vuolePro = await useDialogStore.getState().showDialog({
+    title: i18n.t('pro.ai_title'),
+    message: i18n.t('pro.ai_msg'),
+    type: 'info',
+    confirmText: i18n.t('pro.discover'),
+    cancelText: i18n.t('common.cancel'),
+  });
+  if (vuolePro) window.location.assign('/pro');
+}
+
+// La function risponde 402 quando l'AI non e' concessa (serve il PRO, account
+// mancante o tetto giornaliero): non e' un errore da mostrare come tale.
 export async function limiteRaggiunto(res: Response): Promise<boolean> {
   if (res.status !== 402) return false;
 
   const dati = await res.json().catch(() => ({} as any));
   const { useDialogStore } = await import('../store/dialogStore');
 
-  // Ospite: la funzione e' legata all'account, si invita a crearne uno gratuito
+  // Ospite: la funzione e' legata all'account, si invita a crearne uno
   if (dati.reason === 'account') {
     const vuoleAccount = await useDialogStore.getState().showDialog({
       title: i18n.t('auth.account_needed'),
@@ -43,27 +69,11 @@ export async function limiteRaggiunto(res: Response): Promise<boolean> {
     return true;
   }
 
-  // App iOS: il PRO li' non si vende, quindi solo l'avviso, senza invito all'acquisto
-  if (navigator.userAgent.includes('FrigoRadarApp')) {
-    await useDialogStore.getState().showDialog({
-      title: i18n.t('credits.title'),
-      message: `${dati.error ?? i18n.t('credits.exhausted')} ${i18n.t('credits.body_free', 'Puoi continuare ad aggiungere prodotti col barcode o a mano: quelli non hanno limiti. I crediti si ricaricano ogni settimana.')}`,
-      type: 'info',
-      isAlert: true,
-      confirmText: i18n.t('credits.continue_free'),
-    });
-    return true;
-  }
-
-  const vuolePro = await useDialogStore.getState().showDialog({
-    title: i18n.t('credits.title'),
-    message: `${dati.error ?? i18n.t('credits.exhausted')} ${i18n.t('credits.body')}`,
-    type: 'info',
-    confirmText: i18n.t('credits.discover_pro'),
-    cancelText: i18n.t('credits.continue_free'),
-  });
-
-  if (vuolePro) window.location.assign('/pro');
+  // pro_required (e 'quota' dello SQL vecchio): serve il PRO
+  await invitoPro();
+  // il piano potrebbe essere cambiato (abbonamento scaduto): lo si rilegge
+  const { useAuthStore } = await import('../store/authStore');
+  void useAuthStore.getState().refreshPlan();
   return true;
 }
 

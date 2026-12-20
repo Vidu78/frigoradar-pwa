@@ -33,7 +33,8 @@
     "show_all": "Alle",
     "no_results": "Keine Produkte gefunden.",
     "zone_empty": "Nichts in diesem Bereich.",
-    "none_urgent": "Nichts läuft bald ab: alles im Griff."
+    "none_urgent": "Nichts läuft bald ab: alles im Griff.",
+    "empty_hint_free": "Fang hier an: <strong>scanne den Barcode</strong> eines Produkts oder füge es mit dem + von Hand hinzu."
   },
   "profile": {
     "title": "Profil",
@@ -41,13 +42,11 @@
     "biometric_desc": "Nutze Fingerabdruck oder Face ID für schnellen und sicheren Zugang.",
     "notifications": "Ablaufwarnungen",
     "family": "Familien-Kühlschrank",
-    "family_pro": "PRO IN KÜRZE",
     "preferences": "Meine Einstellungen",
     "support": "Hilfe & Support",
     "settings": "App-Einstellungen",
     "language": "Lingua / Language",
     "logout": "Abmelden",
-    "pro_badge": "PRO-NUTZER",
     "family_sub": "Mit der Familie teilen",
     "receipts": "Bon-Verlauf",
     "guide": "Anleitung",
@@ -216,7 +215,6 @@
     "clear_done": "Erledigte entfernen",
     "items": "Artikel",
     "done": "erledigt",
-    "premium_sub": "Schalte FrigoRadar PRO frei, um die intelligente Einkaufsliste zu nutzen.",
     "to_fridge": "In den Kühlschrank",
     "already_have": "Du hast schon {{count}} zu Hause",
     "already_have_one": "Du hast schon eins zu Hause"
@@ -244,10 +242,8 @@
     "another": "Ein weiteres Rezept",
     "product": "Produkt",
     "ai_image": "KI-generiertes Bild, nur zur Veranschaulichung",
-    "free_left": "Kostenlose Rezepte diese Woche übrig: {{n}}",
-    "free_used": "Du hast das kostenlose Rezept dieser Woche genutzt",
-    "free_used_sub": "Das nächste gibt es ab Montag.",
-    "free_pro": "Unbegrenzte Rezepte mit PRO"
+    "locked_title": "Der KI-Koch ist in PRO enthalten",
+    "locked_sub": "Er schlägt Rezepte mit dem vor, was in deinem Kühlschrank ist, zuerst mit dem, was bald abläuft."
   },
   "common": {
     "save": "Speichern",
@@ -274,9 +270,8 @@
     "server_error_msg": "Serverfehler: {{status}}. {{error}} {{details}}",
     "connection_error": "Verbindungsfehler",
     "connection_error_msg": "Prüfe deine Verbindung und versuche es erneut.",
-    "coming_soon": "BALD",
-    "ai_busy": "KI-Dienst ausgelastet",
-    "ai_busy_msg": "Der KI-Assistent erhält zu viele Anfragen. Versuche es in ein paar Minuten erneut: Dein Guthaben ist nicht verloren."
+    "ai_busy": "KI nicht verfügbar",
+    "ai_busy_msg": "Die KI-Funktionen sind vorübergehend nicht verfügbar, bitte versuche es später erneut."
   },
   "app": {
     "install_title": "FrigoRadar installieren",
@@ -291,7 +286,7 @@
   },
   "auth": {
     "welcome_back": "Willkommen zurück! Melde dich an, um fortzufahren.",
-    "create_account": "Erstelle dein kostenloses Konto.",
+    "create_account": "Erstelle dein Konto.",
     "email": "E-Mail",
     "email_placeholder": "z. B. maria@email.com",
     "password": "Passwort",
@@ -314,8 +309,8 @@
     "guest_name": "Gast",
     "guest_signin": "Anmelden oder Konto erstellen",
     "guest_hint": "Du nutzt FrigoRadar ohne Konto. Erstelle eines, um deine Daten zu behalten und auf anderen Geräten zu nutzen.",
-    "account_needed": "Ein kostenloses Konto ist nötig",
-    "account_needed_msg": "KI-Funktionen und der geteilte Kühlschrank sind an dein Konto gebunden. Erstelle es in wenigen Sekunden kostenlos: bereits hinzugefügte Produkte bleiben erhalten.",
+    "account_needed": "Ein Konto ist nötig",
+    "account_needed_msg": "Das PRO-Abo und der geteilte Kühlschrank sind an dein Konto gebunden. Erstelle es in wenigen Sekunden: die bereits eingetragenen Produkte bleiben erhalten.",
     "legal_pre": "Wenn du fortfährst, akzeptierst du die",
     "terms": "Nutzungsbedingungen",
     "legal_mid": "– Infos zum Datenschutz in der",
@@ -333,14 +328,14 @@
     "intro_desc": "FrigoRadar merkt sich, was du zu Hause hast und wann es abläuft, damit du es verbrauchst, bevor es im Müll landet.",
     "add_badge": "Erstes Produkt",
     "add_title": "Füge dein erstes Produkt hinzu",
-    "add_desc": "Tippe unten auf +: Barcode scannen, Produkt oder Kassenbon fotografieren oder von Hand eingeben.",
+    "add_desc": "Tippe unten auf das +: scanne den Barcode oder gib das Produkt von Hand ein.",
     "alerts_badge": "Ablaufdaten",
     "alerts_title": "Wir erinnern dich, bevor etwas abläuft",
     "alerts_desc": "Aktiviere die Benachrichtigungen, um vor dem Ablauf eine Erinnerung auf dem Handy zu bekommen. Per E-Mail erhältst du die Produkte, die in 2 Tagen ablaufen, und jeden Montag die der Woche. Du kannst sie jederzeit abbestellen.",
-    "demo_photo": "FOTO",
     "demo_manual": "VON HAND",
     "demo_alert": "Milch: läuft in 2 Tagen ab",
-    "demo_weekly": "Jeden Montag: was diese Woche abläuft"
+    "demo_weekly": "Jeden Montag: was diese Woche abläuft",
+    "trial_note": "Du kannst die App 7 Tage kostenlos testen. Danach kostet FrigoRadar PRO 4,99 €/Monat oder 39,99 €/Jahr und enthält die KI-Funktionen. Am Ende der Testphase wird nichts automatisch abgebucht."
   },
   "categories": {
     "meat": "Fleisch & Wurst",
@@ -499,15 +494,11 @@
   },
   "pro": {
     "title": "FrigoRadar PRO",
-    "subtitle": "Das volle Potenzial freischalten",
+    "subtitle": "Die ganze App, mit KI",
     "headline": "Weniger Verschwendung, weniger Stress",
-    "headline_sub": "Wechsle zu FrigoRadar PRO und lass die KI deine Küche managen.",
+    "headline_sub": "FrigoRadar PRO umfasst die ganze App und die KI-Funktionen: Produktfotos, Kassenbons und Rezepte aus dem, was in deinem Kühlschrank ist.",
     "feat_chef": "KI-Koch (Kühlschrank leeren)",
     "feat_chef_sub": "Sofortrezepte aus den Zutaten, die bald ablaufen.",
-    "feat_shopping": "Smart Shopping",
-    "feat_shopping_sub": "Füllt die Einkaufsliste automatisch und legt Produkte mit einem Tipp in den Kühlschrank.",
-    "feat_family": "Familienfreigabe",
-    "feat_family_sub": "Synchronisiere den Kühlschrank in Echtzeit mit Partner oder Mitbewohnern.",
     "activating": "Zahlung erhalten, dein PRO wird aktiviert...",
     "already_pro": "Du bist schon PRO-Nutzer!",
     "already_pro_sub": "Unter „Abo verwalten“ kannst du zwischen monatlich und jährlich wechseln, die Karte ändern oder kündigen.",
@@ -520,14 +511,28 @@
     "checkout_error": "Zahlung kann nicht geöffnet werden. Bitte später erneut versuchen.",
     "almost_ready": "Fast fertig",
     "legal_note": "4,99 €/Monat oder 39,99 €/Jahr. Das Abo verlängert sich automatisch zum gleichen Preis, bis du es kündigst; kündigen kannst du jederzeit unter „{{manage}}“.",
-    "terms_link": "Nutzungsbedingungen"
+    "terms_link": "Nutzungsbedingungen",
+    "feat_app": "Die ganze App",
+    "feat_app_sub": "Kühlschrank und Ablaufdaten mit Benachrichtigungen, Barcode, Einkaufsliste mit Angeboten, Kundenkarten und ein mit der Familie geteilter Kühlschrank.",
+    "feat_scan": "Fotos und Kassenbons mit KI",
+    "feat_scan_sub": "Fotografiere ein Produkt oder deinen Kassenbon: Namen und Ablaufdaten liest die KI.",
+    "ended_title": "Deine kostenlose Testphase ist beendet",
+    "ended_sub": "Um FrigoRadar weiter zu nutzen, wechsle zu PRO. Deine Daten bleiben gespeichert: Produkte, Listen und Karten sind wieder da, sobald du das Abo abschließt.",
+    "ended_account": "Konto und Daten",
+    "ended_logout": "Abmelden",
+    "trial_left": "Kostenlose Testphase: noch {{count}} Tage",
+    "trial_left_one": "Kostenlose Testphase: noch 1 Tag",
+    "trial_left_other": "Kostenlose Testphase: noch {{count}} Tage",
+    "trial_cta": "Zu PRO wechseln",
+    "discover": "PRO entdecken",
+    "ai_title": "PRO-Funktion",
+    "ai_msg": "KI-Fotos, Kassenbons und Rezepte vom KI-Koch sind in FrigoRadar PRO enthalten: 4,99 €/Monat oder 39,99 €/Jahr, jederzeit kündbar.",
+    "ai_store": "KI-Funktionen sind in dieser Version der App nicht verfügbar.",
+    "status_active": "Abo aktiv",
+    "status_off": "Nicht aktiv"
   },
   "credits": {
-    "title": "KI-Guthaben aufgebraucht",
-    "exhausted": "Du hast dein KI-Guthaben für diese Woche aufgebraucht.",
-    "body": "Du kannst weiter Produkte per Barcode oder manuell hinzufügen: ohne Limit. Mit PRO sind Scans und Rezepte unbegrenzt.",
-    "discover_pro": "PRO entdecken",
-    "continue_free": "Kostenlos weiter",
+    "title": "Tageslimit erreicht",
     "daily_cap": "Du hast das heutige KI-Limit erreicht. Versuche es morgen erneut: Barcode und manuelle Eingabe funktionieren weiterhin ohne Limit."
   },
   "feedback": {

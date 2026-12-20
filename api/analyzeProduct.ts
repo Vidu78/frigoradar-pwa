@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { guard, consumaRicerca } from '../lib/guard.js';
+import { guard, consumaCredito } from '../lib/guard.js';
 import { generaTesto } from '../lib/gemini.js';
 import { istruzioneLingua } from '../lib/lingua.js';
 
@@ -14,7 +14,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'Devi fornire una query di testo o un barcode.' });
   }
 
-  if (!(await consumaRicerca(req, res))) return;
+  // Solo PRO, con tetto di 200 ricerche al giorno: deciso nel database.
+  if (!(await consumaCredito(req, res, 'lookup'))) return;
 
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -62,7 +63,7 @@ ${istruzioneLingua(language)}
     console.error('Gemini Error:', error);
     // 503 = Google occupato, riprovabile: il client dice "riprova", non "errore".
     if (error?.aiOccupata) {
-      return res.status(503).json({ error: 'Servizio AI momentaneamente occupato.', reason: 'ai_busy' });
+      return res.status(503).json({ error: 'Le funzioni AI sono momentaneamente non disponibili, riprova più tardi.', reason: 'ai_busy' });
     }
     return res.status(500).json({ error: 'Errore AI' });
   }

@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useDialogStore } from '../store/dialogStore';
 import { useTranslation } from 'react-i18next';
-import { inNativeApp, askNativeApp } from '../lib/nativeApp';
+import { inNativeApp, askNativeApp, nienteAcquisto } from '../lib/nativeApp';
 
 export default function AuthPage() {
   const { t } = useTranslation();
@@ -215,9 +215,14 @@ export default function AuthPage() {
             </button>
           )}
 
-          <button type="button" onClick={handleGuest} className="btn-secondary" disabled={loading} style={{ width: '100%', padding: '12px', marginTop: '12px', fontSize: '0.95rem' }}>
-            {t('auth.guest')}
-          </button>
+          {/* Ospite solo nelle app degli store (Apple 5.1.1(v)): sul web si entra con
+              un account, cosi' la prova di 7 giorni e' una per persona e non si
+              ricomincia a ogni nuovo ospite. */}
+          {nienteAcquisto() && (
+            <button type="button" onClick={handleGuest} className="btn-secondary" disabled={loading} style={{ width: '100%', padding: '12px', marginTop: '12px', fontSize: '0.95rem' }}>
+              {t('auth.guest')}
+            </button>
+          )}
 
           <p style={{ fontSize: '0.8125rem', color: 'var(--c-muted)', textAlign: 'center', margin: '14px 0 0', lineHeight: 1.45 }}>
             {t('auth.legal_pre')} <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--c-accent)', fontWeight: 600 }}>{t('auth.terms')}</a>

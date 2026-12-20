@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { StorageImage } from '../components/StorageImage';
-import { authHeaders } from '../lib/api';
+import { authHeaders, invitoPro } from '../lib/api';
+import { nienteAcquisto } from '../lib/nativeApp';
+import ProTag from '../components/ProTag';
 import { useAuthStore } from '../store/authStore';
 import { useInventoryStore } from '../store/inventoryStore';
 import { LogOut, ScanBarcode, Refrigerator, Search, Plus, Minus, Loader2, AlertCircle, Box, Camera, Receipt, Snowflake, Package, Beef, Carrot, Milk, Fish, Wheat, CookingPot, Cookie, CupSoda } from 'lucide-react';
@@ -31,7 +33,7 @@ const categoryIcons: Record<string, typeof Package> = {
 
 export default function Dashboard() {
   const { t, i18n } = useTranslation();
-  const { session, signOut, updateStats } = useAuthStore();
+  const { session, signOut, updateStats, isPro } = useAuthStore();
   const { items, loading, fetchItems, addItem, deleteItem, updateItemQuantity } = useInventoryStore();
   const { showToast } = useToastStore();
   
@@ -121,7 +123,9 @@ export default function Dashboard() {
         console.warn("OpenFoodFacts offline o lento:", e);
       }
 
-      try {
+      // Arricchimento AI (scadenza tipica, categoria) solo per i PRO: per gli
+      // altri bastano Open Food Facts e i valori di partenza, senza chiamare il server.
+      if (isPro) { try {
         const aiRes = await fetchWithTimeout('/api/analyzeProduct', {
           method: 'POST',
           headers: await authHeaders(),
@@ -145,7 +149,7 @@ export default function Dashboard() {
         }
       } catch (aiError) {
         console.error("Errore Gemini API o timeout:", aiError);
-      }
+      } }
 
     } catch (error) {
       console.error("Errore generale durante la scansione:", error);
@@ -263,11 +267,13 @@ export default function Dashboard() {
     { id: 'FREEZER' as const, Icona: Snowflake, etichetta: t('dashboard.freezer') },
     { id: 'PANTRY' as const, Icona: Box, etichetta: t('dashboard.pantry') },
   ];
+  // Foto AI e scontrino sono solo PRO: sul web con l'etichetta PRO e l'invito,
+  // nelle app degli store (dove il PRO non si compra) per chi non e' PRO non ci sono.
   const azioni = [
-    { Icona: ScanBarcode, etichetta: isProcessingBarcode ? 'Cerco...' : 'Barcode', onClick: () => setShowScanner(true) },
-    { Icona: Camera, etichetta: t('add_item.mode_photo'), onClick: () => { setAiProductData(null); setInitialInputMode('photo'); setShowAddModal(true); } },
-    { Icona: Receipt, etichetta: t('dashboard.receipt'), onClick: () => { document.dispatchEvent(new CustomEvent('openReceiptScanner')); } },
-  ];
+    { Icona: ScanBarcode, etichetta: isProcessingBarcode ? 'Cerco...' : 'Barcode', ai: false, onClick: () => setShowScanner(true) },
+    { Icona: Camera, etichetta: t('add_item.mode_photo'), ai: true, onClick: () => { if (!isPro) { void invitoPro(); return; } setAiProductData(null); setInitialInputMode('photo'); setShowAddModal(true); } },
+    { Icona: Receipt, etichetta: t('dashboard.receipt'), ai: true, onClick: () => { document.dispatchEvent(new CustomEvent('openReceiptScanner')); } },
+  ].filter((a) => isPro || !a.ai || !nienteAcquisto());
 
   return (
     <div style={{ padding: '16px 16px', paddingBottom: 'var(--fab-space)', maxWidth: '800px', margin: '0 auto', color: 'var(--c-text)' }}>
@@ -286,15 +292,15 @@ export default function Dashboard() {
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '16px' }}>
-        {azioni.map(({ Icona, etichetta, onClick }, i) => (
+      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${azioni.length}, 1fr)`, gap: '8px', marginBottom: '16px' }}>
+        {azioni.map(({ Icona, etichetta, ai, onClick }, i) => (
           <button key={i} type="button" className="glass-panel" onClick={onClick}
             style={{ padding: '14px 6px 12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none', font: 'inherit', color: 'var(--c-text)', minHeight: '104px' }}
           >
             <span style={{ display: 'grid', placeItems: 'center', width: '48px', height: '48px', borderRadius: 'var(--radius-pill)', background: 'var(--c-bar)', color: 'var(--c-accent)' }}>
               {i === 0 && isProcessingBarcode ? <Loader2 size={24} className="animate-spin" aria-hidden="true" /> : <Icona size={24} aria-hidden="true" />}
             </span>
-            <span style={{ fontWeight: 700, fontSize: '0.875rem', textAlign: 'center', lineHeight: 1.2 }}>{etichetta}</span>
+            <span style={{ fontWeight: 700, fontSize: '0.875rem', textAlign: 'center', lineHeight: 1.2 }}>{etichetta}{ai && !isPro && <ProTag />}</span>
           </button>
         ))}
       </div>
@@ -363,21 +369,22 @@ export default function Dashboard() {
         ) : filteredItems.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '32px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ width: '80px', height: '80px', background: 'var(--c-surface)', borderRadius: 'var(--radius-pill)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px auto', color: 'var(--c-accent)' }}>
-              <Receipt size={40} aria-hidden="true" />
+              {isPro ? <Receipt size={40} aria-hidden="true" /> : <ScanBarcode size={40} aria-hidden="true" />}
             </div>
             <h3 style={{ fontSize: '1.5rem', margin: '0 0 12px 0', color: 'var(--c-text)' }}>{t('dashboard.empty')}</h3>
             <p style={{ fontSize: '1rem', color: 'var(--c-muted)', margin: '0 0 28px 0', lineHeight: '1.5', maxWidth: '300px' }}>
-              <Trans i18nKey="dashboard.empty_hint" components={{ strong: <strong style={{ color: 'var(--c-text)' }} /> }} />
+              <Trans i18nKey={isPro ? 'dashboard.empty_hint' : 'dashboard.empty_hint_free'} components={{ strong: <strong style={{ color: 'var(--c-text)' }} /> }} />
             </p>
             <button
               className="btn-primary"
               onClick={() => {
-                document.dispatchEvent(new CustomEvent('openReceiptScanner'));
+                if (isPro) document.dispatchEvent(new CustomEvent('openReceiptScanner'));
+                else setShowScanner(true);
               }}
               style={{ fontSize: '1.05rem' }}
             >
-              <Camera size={22} aria-hidden="true" />
-              {t('receipt.title')}
+              {isPro ? <Camera size={22} aria-hidden="true" /> : <ScanBarcode size={22} aria-hidden="true" />}
+              {isPro ? t('receipt.title') : t('dashboard.scan_barcode')}
             </button>
           </div>
         ) : (
