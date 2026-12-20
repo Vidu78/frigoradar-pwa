@@ -1,16 +1,20 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { guard } from '../lib/guard.js';
+import { guard, consumaRicerca } from '../lib/guard.js';
 import { generaTesto } from '../lib/gemini.js';
 import { istruzioneLingua } from '../lib/lingua.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!(await guard(req, res))) return;
 
-  const { query, barcode, language } = req.body;
-  
-  if (!query && !barcode) {
+  const { query, barcode, language } = req.body ?? {};
+  // Un nome o un barcode non supera mai 200 caratteri: oltre e' solo costo.
+  const input = String(query || barcode || '').slice(0, 200).replace(/"/g, "'").trim();
+
+  if (!input) {
     return res.status(400).json({ error: 'Devi fornire una query di testo o un barcode.' });
   }
+
+  if (!(await consumaRicerca(req, res))) return;
 
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -30,7 +34,7 @@ REGOLE ANTI-ALLUCINAZIONE E SALUTE:
 4. HEALTH SCORE: Valuta l'impatto sulla salute in base alla tipologia di prodotto. Valori ammessi: "Sano", "Moderato", "Poco Sano", "Sconosciuto".
 5. NO MARKDOWN: Solo JSON puro.
 
-INPUT REALE: "${query || barcode}"
+INPUT REALE: "${input}"
 
 SCHEMA DI OUTPUT JSON OBBLIGATORIO:
 {

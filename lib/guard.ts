@@ -104,11 +104,37 @@ export async function consumaCredito(
 // Da chiamare quando Gemini fallisce DOPO il consumo: il credito non deve
 // bruciarsi per un 503 di Google. Se la RPC manca o fallisce, lo si logga e
 // basta: meglio un credito perso che un 500 in piu'.
-export async function rimborsaCredito(req: VercelRequest, credito: Exclude<Credito, 'nessuno'>) {
+// Solo il server rimborsa (service role): se la RPC fosse aperta agli utenti,
+// la chiamerebbero a mano e avrebbero AI illimitata.
+export async function rimborsaCredito(
+  utente: { id: string; user_metadata?: Record<string, any> },
+  credito: Exclude<Credito, 'nessuno'>
+) {
+  const chiave = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+  if (!chiave) return console.error('refund_ai_credit: manca SUPABASE_SERVICE_ROLE_KEY');
+  const admin = createClient(SUPABASE_URL, chiave, { auth: { persistSession: false } });
+  const { error } = await admin.rpc('refund_ai_credit_server', {
+    p_user: utente.id,
+    p_family: utente.user_metadata?.family_id ?? null,
+    kind: credito,
+  });
+  if (error) console.error('refund_ai_credit:', error);
+}
+
+// analyzeProduct non usa i crediti settimanali (e' solo testo), ma ha un tetto
+// giornaliero: senza, un account gratuito chiama Gemini all'infinito.
+export async function consumaRicerca(req: VercelRequest, res: VercelResponse): Promise<boolean> {
   const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     global: { headers: { Authorization: `Bearer ${token}` } },
   });
-  const { error } = await supabase.rpc('refund_ai_credit', { kind: credito });
-  if (error) console.error('refund_ai_credit:', error);
+  const { data: permesso, error } = await supabase.rpc('consume_ai_lookup');
+  // PGRST202 = funzione non ancora creata (SQL 20261220 non lanciato): passa come prima.
+  if (error?.code === 'PGRST202') return true;
+  if (error || !permesso) {
+    if (error) console.error('consume_ai_lookup:', error);
+    res.status(429).json({ error: 'Troppe ricerche oggi, riprova domani.', reason: 'daily_cap' });
+    return false;
+  }
+  return true;
 }

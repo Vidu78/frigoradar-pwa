@@ -4,7 +4,8 @@ import { generaTesto } from '../lib/gemini.js';
 import { istruzioneLingua } from '../lib/lingua.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (!(await guard(req, res))) return;
+  const utente = await guard(req, res);
+  if (!utente) return;
 
   const { image, language, mode } = req.body; // base64 string
   
@@ -94,7 +95,7 @@ ${istruzioneLingua(language)}
     return res.status(200).json(parsedData);
 
   } catch (error: any) {
-    await rimborsaCredito(req, 'scan');
+    await rimborsaCredito(utente, 'scan');
     console.error('Gemini Image Error:', error);
     // 503 = Google occupato, riprovabile: il client dice "riprova", non "errore".
     if (error?.aiOccupata) {

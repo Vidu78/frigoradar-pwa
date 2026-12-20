@@ -4,7 +4,8 @@ import { generaTesto } from '../lib/gemini.js';
 import { istruzioneLingua } from '../lib/lingua.js';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
-  if (!(await guard(req, res))) return;
+  const utente = await guard(req, res);
+  if (!utente) return;
 
   const { items, peopleCount, difficulty, priority, language } = req.body;
 
@@ -74,7 +75,7 @@ ${istruzioneLingua(language)}
     return res.status(200).json(parsedData);
 
   } catch (error: any) {
-    await rimborsaCredito(req, 'recipe');
+    await rimborsaCredito(utente, 'recipe');
     console.error('Gemini Recipe Error:', error);
     // 503 = Google occupato, riprovabile: il client dice "riprova", non "errore".
     if (error?.aiOccupata) {
