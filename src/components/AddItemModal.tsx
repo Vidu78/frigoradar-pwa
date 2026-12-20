@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useDialog } from '../lib/useDialog';
-import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
+import { authHeaders, limiteRaggiunto, aiOccupata, invitoPro } from '../lib/api';
+import { nienteAcquisto } from '../lib/nativeApp';
+import ProTag from './ProTag';
 import { X, Calendar, Refrigerator, Box, Camera, Loader2, Weight, Search, AlertTriangle, Snowflake, PenLine, Broccoli, Apple, Banana, Carrot, Cherry, Citrus, Grape, Salad, LeafyGreen, Sprout } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { addDays, format } from 'date-fns';
@@ -94,7 +96,13 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
   const dialogo = useDialog(onClose);
   const { t, i18n } = useTranslation();
   const { showToast } = useToastStore();
-  const [inputMode, setInputMode] = useState<'manual' | 'photo' | 'produce'>(initialInputMode || 'manual');
+  // Foto AI e lettura del peso sono solo PRO: sul web con l'invito al PRO,
+  // nelle app degli store per chi non e' PRO non compaiono.
+  const isPro = useAuthStore((st) => st.isPro);
+  const aiNascosta = !isPro && nienteAcquisto();
+  const [inputMode, setInputMode] = useState<'manual' | 'photo' | 'produce'>(
+    initialInputMode === 'photo' && !useAuthStore.getState().isPro ? 'manual' : initialInputMode || 'manual'
+  );
   
   // Produce mode state
   const [produceItem, setProduceItem] = useState<{ id: string; name: string; emoji: string; days: number } | null>(null);
@@ -438,10 +446,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               >
                 <PenLine size={16} aria-hidden="true" /> {t('add_item.mode_manual', 'Manuale')}
               </button>
-              <button
+              {!aiNascosta && <button
                 type="button"
                 aria-pressed={inputMode === 'photo'}
-                onClick={() => setInputMode('photo')}
+                onClick={() => { if (isPro) setInputMode('photo'); else void invitoPro(); }}
                 style={{
                   flex: 1, minHeight: '44px', padding: '8px 4px', borderRadius: '12px', border: 'none',
                   background: inputMode === 'photo' ? 'var(--c-accent)' : 'transparent',
@@ -450,8 +458,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   transition: 'background-color var(--dur-micro) ease-out'
                 }}
               >
-                <Camera size={16} aria-hidden="true" /> {t('add_item.mode_photo', 'Foto AI')}
-              </button>
+                <Camera size={16} aria-hidden="true" /> {t('add_item.mode_photo', 'Foto AI')}{!isPro && <ProTag />}
+              </button>}
               <button
                 type="button"
                 aria-pressed={inputMode === 'produce'}
@@ -572,26 +580,41 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                     </div>
                   </div>
 
-                  {/* Scan etichetta peso AI */}
-                  <label htmlFor="produce-weight-scan" style={{
-                    display: 'flex', alignItems: 'center', gap: '10px',
-                    background: 'var(--c-bar)', border: '1px dashed var(--c-field)',
-                    borderRadius: 'var(--radius-control)', padding: '12px', cursor: 'pointer', marginBottom: '10px'
-                  }}>
-                    <input type="file" accept="image/*" capture="environment" id="produce-weight-scan"
-                      onChange={handleProduceWeightScan} style={{ display: 'none' }} disabled={produceWeightScanning} />
-                    <div style={{ background: 'var(--c-surface)', width: '40px', height: '40px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                      {produceWeightScanning ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
-                    </div>
-                    <div>
+                  {/* Scan etichetta peso AI: solo PRO */}
+                  {isPro ? (
+                    <label htmlFor="produce-weight-scan" style={{
+                      display: 'flex', alignItems: 'center', gap: '10px',
+                      background: 'var(--c-bar)', border: '1px dashed var(--c-field)',
+                      borderRadius: 'var(--radius-control)', padding: '12px', cursor: 'pointer', marginBottom: '10px'
+                    }}>
+                      <input type="file" accept="image/*" capture="environment" id="produce-weight-scan"
+                        onChange={handleProduceWeightScan} style={{ display: 'none' }} disabled={produceWeightScanning} />
+                      <div style={{ background: 'var(--c-surface)', width: '40px', height: '40px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                        {produceWeightScanning ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
+                      </div>
+                      <div>
+                        <div style={{ color: 'var(--c-text)', fontWeight: 700, fontSize: '0.875rem' }}>
+                          {produceWeightScanning ? t('add_item.scanning', 'Lettura...') : t('add_item.produce_scan_label', 'Fotografa etichetta del banco')}
+                        </div>
+                        <div style={{ color: 'var(--c-muted)', fontSize: '0.8125rem' }}>
+                          {t('add_item.produce_scan_sub', "L'AI leggerà il peso automaticamente")}
+                        </div>
+                      </div>
+                    </label>
+                  ) : !aiNascosta && (
+                    <button type="button" onClick={() => void invitoPro()} style={{
+                      width: '100%', display: 'flex', alignItems: 'center', gap: '10px', font: 'inherit', textAlign: 'left',
+                      background: 'var(--c-bar)', border: '1px dashed var(--c-field)',
+                      borderRadius: 'var(--radius-control)', padding: '12px', cursor: 'pointer', marginBottom: '10px'
+                    }}>
+                      <div style={{ background: 'var(--c-surface)', width: '40px', height: '40px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                        <Camera size={18} aria-hidden="true" />
+                      </div>
                       <div style={{ color: 'var(--c-text)', fontWeight: 700, fontSize: '0.875rem' }}>
-                        {produceWeightScanning ? t('add_item.scanning', 'Lettura...') : t('add_item.produce_scan_label', 'Fotografa etichetta del banco')}
+                        {t('add_item.produce_scan_label', 'Fotografa etichetta del banco')}<ProTag />
                       </div>
-                      <div style={{ color: 'var(--c-muted)', fontSize: '0.8125rem' }}>
-                        {t('add_item.produce_scan_sub', "L'AI leggerà il peso automaticamente")}
-                      </div>
-                    </div>
-                  </label>
+                    </button>
+                  )}
 
                   {/* Input peso manuale */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -703,34 +726,44 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   </div>
                 )}
                 
-                {/* Pulsante Fotocamera per data AI */}
-                <label 
-                  htmlFor="modal-photo-input"
-                  style={{
-                    background: 'var(--c-bar)',
-                    border: '1px solid var(--c-field)',
-                    color: 'var(--c-accent)',
-                    borderRadius: 'var(--radius-control)',
-                    width: '48px',
-                    minHeight: '48px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    flexShrink: 0
-                  }}
-                >
-                  <input 
-                    type="file" 
-                    accept="image/*" 
-                    capture="environment" 
-                    id="modal-photo-input" 
-                    onChange={handlePhotoScanInModal}
-                    style={{ display: 'none' }}
-                    disabled={scanning}
-                  />
-                  {scanning ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
-                </label>
+                {/* Pulsante Fotocamera per data AI: solo PRO */}
+                {isPro ? (
+                  <label 
+                    htmlFor="modal-photo-input"
+                    style={{
+                      background: 'var(--c-bar)',
+                      border: '1px solid var(--c-field)',
+                      color: 'var(--c-accent)',
+                      borderRadius: 'var(--radius-control)',
+                      width: '48px',
+                      minHeight: '48px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      cursor: 'pointer',
+                      flexShrink: 0
+                    }}
+                  >
+                    <input 
+                      type="file" 
+                      accept="image/*" 
+                      capture="environment" 
+                      id="modal-photo-input" 
+                      onChange={handlePhotoScanInModal}
+                      style={{ display: 'none' }}
+                      disabled={scanning}
+                    />
+                    {scanning ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : <Camera size={18} aria-hidden="true" />}
+                  </label>
+                ) : !aiNascosta && (
+                  <button type="button" onClick={() => void invitoPro()} aria-label={`${t('add_item.mode_photo', 'Foto AI')} (PRO)`} style={{
+                    background: 'var(--c-bar)', border: '1px solid var(--c-field)', color: 'var(--c-muted)',
+                    borderRadius: 'var(--radius-control)', width: '48px', minHeight: '48px',
+                    display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', flexShrink: 0
+                  }}>
+                    <Camera size={18} aria-hidden="true" />
+                  </button>
+                )}
               </div>
             </div>
           </div>}

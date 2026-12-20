@@ -1,5 +1,7 @@
 import { Refrigerator, User, ChefHat, ShoppingCart, CreditCard, Users, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useAuthStore } from '../store/authStore';
+import { nascondiPro, TAB_SOLO_PRO } from '../lib/nativeApp';
 
 export type TabType = 'fridge' | 'shopping' | 'recipes' | 'profile' | 'family' | 'loyalty';
 
@@ -25,8 +27,10 @@ const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string }[] = 
 // e' il pulsante Aggiungi galleggiante sopra la barra, a destra.
 export default function BottomNavigation({ activeTab, onTabChange, onAddClick }: BottomNavigationProps) {
   const { t } = useTranslation();
-  // Ricette AI ora ha la ricetta gratis settimanale: la scheda c'e' per tutti, anche su iOS
-  const voci = VOCI;
+  const isPro = useAuthStore((st) => st.isPro);
+  // Chef AI e' solo PRO: nelle app degli store (dove il PRO non si compra) chi
+  // non e' PRO non vede la scheda. Sul web c'e', con l'invito al PRO.
+  const voci = nascondiPro(isPro) ? VOCI.filter((v) => !TAB_SOLO_PRO.includes(v.tab)) : VOCI;
 
   return (
     <>

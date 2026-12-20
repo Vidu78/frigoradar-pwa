@@ -1,51 +1,21 @@
-import { useState, useEffect, useCallback, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
-import { supabase } from '../lib/supabase';
 import { useInventoryStore } from '../store/inventoryStore';
 import { useAuthStore } from '../store/authStore';
 import { useDialogStore } from '../store/dialogStore';
 import { Users, Clock, Flame, CheckCircle2, ChevronRight, Utensils, ChefHat, Loader2, Minus, Plus, Refrigerator, AlarmClock, Salad, CookingPot, Star } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { inNativeApp } from '../lib/nativeApp';
-
-// Ricette gratis a settimana per chi non e' PRO. Serve SOLO a mostrare il
-// contatore: il limite vero lo applica consume_ai_credit nel database
-// (supabase/migrations/20260922_tetto_giornaliero_ai.sql), che azzera il
-// contatore il lunedi' (date_trunc('week') in UTC). Se cambia la', va cambiato qui.
-const RICETTE_GRATIS = 1;
-
-const lunediUTC = () => {
-  const d = new Date();
-  const indietro = (d.getUTCDay() + 6) % 7;
-  return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - indietro)).toISOString().slice(0, 10);
-};
+import { nienteAcquisto } from '../lib/nativeApp';
 
 export default function AiRecipes() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { items, setPendingRecipe } = useInventoryStore();
-  const { session } = useAuthStore();
+  // Lo Chef AI e' solo PRO: lo decide il server (consume_ai_credit), qui si
+  // mostra soltanto l'invito invece del pulsante.
+  const isPro = useAuthStore((st) => st.isPro);
   const { showDialog } = useDialogStore();
-  // null = PRO, prova attiva o dato non disponibile: niente contatore
-  const [restanti, setRestanti] = useState<number | null>(null);
-
-  const caricaRestanti = useCallback(async () => {
-    if (!session) return;
-    const householdId = session.user.user_metadata?.family_id || session.user.id;
-    const { data } = await supabase
-      .from('households')
-      .select('plan, trial_until, week_start, ai_recipes_week')
-      .eq('id', householdId)
-      .maybeSingle();
-    const illimitato = !data || data.plan === 'pro' || (data.trial_until && new Date(data.trial_until) > new Date());
-    setRestanti(illimitato ? null
-      : data.week_start === lunediUTC() ? Math.max(0, RICETTE_GRATIS - data.ai_recipes_week) : RICETTE_GRATIS);
-  }, [session]);
-
-  // lo stato cambia dopo la risposta del database, non in modo sincrono
-  // eslint-disable-next-line react/set-state-in-effect
-  useEffect(() => { void caricaRestanti(); }, [caricaRestanti]);
 
   const [peopleCount, setPeopleCount] = useState(2);
   const [difficulty, setDifficulty] = useState<'FACILE' | 'MEDIO' | 'STELLATO'>('FACILE');
@@ -103,7 +73,6 @@ export default function AiRecipes() {
       });
     } finally {
       setLoading(false);
-      void caricaRestanti();
     }
   };
 
@@ -209,35 +178,28 @@ export default function AiRecipes() {
             </div>
           </div>
 
-          {restanti === 0 ? (
-            // Credito della settimana finito: si spiega quando torna, il PRO e' solo un'opzione
+          {isPro ? (
+            <button
+              onClick={generateRecipe}
+              className="btn-primary"
+              style={{ width: '100%', padding: '16px', fontSize: '1.1rem' }}
+            >
+              <Utensils size={20} aria-hidden="true" /> {t('recipes.generate')}
+            </button>
+          ) : (
             <div role="status" className="card-paper" style={{ padding: '16px', textAlign: 'center' }}>
-              <p style={{ margin: '0 0 4px', fontWeight: 700 }}>{t('recipes.free_used')}</p>
-              <p style={{ margin: 0, color: 'var(--c-card-muted)', fontSize: '0.9rem' }}>{t('recipes.free_used_sub')}</p>
-              {!inNativeApp() && (
+              <p style={{ margin: '0 0 4px', fontWeight: 700 }}>{t('recipes.locked_title')}</p>
+              <p style={{ margin: 0, color: 'var(--c-card-muted)', fontSize: '0.9rem' }}>{t('recipes.locked_sub')}</p>
+              {/* nelle app degli store niente invito all'acquisto (la scheda li' e' nascosta) */}
+              {!nienteAcquisto() && (
                 <button
                   onClick={() => navigate('/pro')}
                   style={{ marginTop: '14px', minHeight: '44px', padding: '10px 18px', borderRadius: 'var(--radius-control)', border: '2px solid var(--c-card-ink)', background: 'transparent', color: 'var(--c-card-ink)', fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer' }}
                 >
-                  {t('recipes.free_pro')}
+                  {t('pro.discover')}
                 </button>
               )}
             </div>
-          ) : (
-            <>
-              <button
-                onClick={generateRecipe}
-                className="btn-primary"
-                style={{ width: '100%', padding: '16px', fontSize: '1.1rem' }}
-              >
-                <Utensils size={20} aria-hidden="true" /> {t('recipes.generate')}
-              </button>
-              {restanti !== null && (
-                <p style={{ margin: '10px 0 0', textAlign: 'center', color: 'var(--c-muted)', fontSize: '0.875rem' }}>
-                  {t('recipes.free_left', { n: restanti })}
-                </p>
-              )}
-            </>
           )}
         </div>
       )}
