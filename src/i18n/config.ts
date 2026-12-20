@@ -4,14 +4,12 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 import it from './locales/it.json';
 import en from './locales/en.json';
-import fr from './locales/fr.json';
-import es from './locales/es.json';
-import de from './locales/de.json';
-import zh from './locales/zh.json';
-import ja from './locales/ja.json';
-import ar from './locales/ar.json';
-import ka from './locales/ka.json';
-import hi from './locales/hi.json';
+
+// Solo it (fallback) ed en nel bundle: le altre 8 lingue arrivano a richiesta
+// come file separati; il service worker le precachea comunque per l'offline.
+const altre = import.meta.glob<{ default: Record<string, unknown> }>(
+  ['./locales/*.json', '!./locales/it.json', '!./locales/en.json']
+);
 
 i18n
   .use(LanguageDetector)
@@ -19,15 +17,7 @@ i18n
   .init({
     resources: {
       it: { translation: it },
-      en: { translation: en },
-      fr: { translation: fr },
-      es: { translation: es },
-      de: { translation: de },
-      zh: { translation: zh },
-      ja: { translation: ja },
-      ar: { translation: ar },
-      ka: { translation: ka },
-      hi: { translation: hi }
+      en: { translation: en }
     },
     fallbackLng: 'it',
     interpolation: {
@@ -43,5 +33,15 @@ const applicaLingua = (lng: string) => {
 
 applicaLingua(i18n.resolvedLanguage || 'it');
 i18n.on('languageChanged', applicaLingua);
+
+const caricaLingua = async (lng: string) => {
+  const base = lng.split('-')[0];
+  const file = altre[`./locales/${base}.json`];
+  if (!file || i18n.hasResourceBundle(base, 'translation')) return;
+  i18n.addResourceBundle(base, 'translation', (await file()).default);
+  await i18n.changeLanguage(lng); // ri-risolve: testi, lang e dir aggiornati
+};
+caricaLingua(i18n.language || 'it');
+i18n.on('languageChanged', caricaLingua);
 
 export default i18n;

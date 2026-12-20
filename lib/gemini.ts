@@ -26,7 +26,8 @@ export async function generaTesto(
   const esiti: string[] = [];
 
   for (const nome of MODELLI) {
-    const model = genAI.getGenerativeModel({ model: nome });
+    // Un modello appeso non deve tenere ferma la funzione: dopo 25 s si passa al prossimo
+    const model = genAI.getGenerativeModel({ model: nome }, { timeout: 25_000 });
     const tentativi = nome === MODELLI[0] ? 2 : 1;
     for (let tentativo = 1; tentativo <= tentativi; tentativo++) {
       try {

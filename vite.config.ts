@@ -30,6 +30,7 @@ export default defineConfig({
         name: 'FrigoRadar',
         short_name: 'FrigoRadar',
         description: 'Gestisci il tuo frigorifero in modo intelligente.',
+        lang: 'it',
         theme_color: '#051A18',
         background_color: '#051A18',
         display: 'standalone',
