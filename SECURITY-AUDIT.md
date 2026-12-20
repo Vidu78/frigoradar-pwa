@@ -117,3 +117,42 @@ Nessuna tabella, endpoint, bucket o dipendenza nuova; nessun SQL.
   del cron (resta nei log).
 - **Benvenuto a 3 schermate**: tolto il tour guidato (`WelcomeTutorialModal`), con esso
   l'unico `dangerouslySetInnerHTML` (maschera SVG statica) e il flag `tutorial_seen`.
+
+## 20/12/2026 — AI solo PRO e prova web (branch `ai-solo-pro`)
+
+Decisione del titolare: l'AI costa token, quindi solo a chi paga; sul web prova di 7 giorni,
+poi "Passa a PRO". SQL nuovo: `supabase/migrations/20261221_ai_solo_pro.sql` (da lanciare
+**prima** del deploy). Nessuna tabella nuova, nessuna dipendenza nuova.
+
+- **AI solo PRO, lato server** (punti 4, 9, 13): `consume_ai_credit(kind)` (security definer,
+  `search_path` fisso, execute solo `authenticated`, revocato per nome ad `anon`) concede solo se
+  `households.plan = 'pro'`; `plan` lo scrive solo il webhook Stripe con service role (policy
+  "Only service role updates household"). Niente crediti settimanali, niente AI durante la prova.
+  Restano i tetti giornalieri anche per i PRO (30 ricette, 100 scansioni, 200 ricerche).
+  `analyzeProduct` ora passa da `consumaCredito('lookup')`; `consume_ai_lookup` (codice vecchio)
+  delega alla stessa regola, cosi' lo SQL chiude il rubinetto anche prima del deploy.
+  Il PRO di famiglia vale per i membri come prima (household dal metadata solo se membro).
+- **Ordine SQL/codice**: codice prima dello SQL = regola vecchia (crediti settimanali; `lookup`
+  contato come `scan`), niente si rompe. SQL prima del codice = i client vecchi ricevono 402 con
+  `reason: pro_required` e mostrano il paywall vecchio.
+- **Blocco web a fine prova**: solo nel client (i dati sono dell'utente), ma `plan` e
+  `trial_until` si leggono dal DB via RLS (`households`, sola lettura per i membri), mai da
+  `localStorage`. `family_id` del metadata validato come UUID prima della query. Rete giu':
+  non si blocca (fail-open voluto; aggirarlo da devtools non da' AI, che resta sul server).
+- **Ospite solo nelle app degli store**: sul web niente piu' "Continua come ospite", altrimenti
+  ogni nuovo ospite ripartiva con 7 giorni. Gli ospiti web gia' esistenti restano: a prova
+  finita vedono il paywall e per pagare devono creare l'account (`guard` -> `reason: account`).
+- **Gemini senza credito** (punto 18): `lib/geminiCredito.ts` riconosce 402, 429, 400/403 con
+  billing/quota; si smette subito di provare altri modelli, all'utente 503 "momentaneamente non
+  disponibili" con rimborso, al cruscotto un evento `errore` "GEMINI SENZA CREDITO: ricaricare
+  la chiave" al massimo una volta l'ora per istanza (variabile di modulo, `ponytail:`).
+  Test: `node test/geminiCredito.test.ts`.
+- `handle_new_user` ridefinita uguale (7 giorni di prova) con execute revocato ad
+  anon/authenticated (gira solo come trigger).
+
+### Limiti noti
+- App iOS e Android senza blocco a fine prova: li' il PRO non si puo' comprare (Apple 3.1.1,
+  Play Billing). TODO legato alla 1.2.0 StoreKit (`lib/nativeApp.ts`, `nienteAcquisto`).
+- Il riconoscimento della TWA dipende da `sessionStorage 'twa'` (referrer all'avvio a freddo):
+  se manca, nella TWA comparirebbero paywall e checkout Stripe. Rischio gia' presente per `/pro`.
+- Avviso del cruscotto: un'email all'ora **per app**, non per tipo di errore (vedi report).
