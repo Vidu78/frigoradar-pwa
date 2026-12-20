@@ -3,7 +3,7 @@ import { StorageImage } from '../components/StorageImage';
 import { authHeaders } from '../lib/api';
 import { useAuthStore } from '../store/authStore';
 import { useInventoryStore } from '../store/inventoryStore';
-import { LogOut, ScanBarcode, Refrigerator, Search, Plus, Minus, Loader2, Info, Box, Camera, Receipt } from 'lucide-react';
+import { LogOut, ScanBarcode, Refrigerator, Search, Plus, Minus, Loader2, AlertCircle, Box, Camera, Receipt, Snowflake, Package, Beef, Carrot, Milk, Fish, Wheat, CookingPot, Cookie, CupSoda } from 'lucide-react';
 import BarcodeScannerModal from '../components/BarcodeScannerModal';
 import AddItemModal from '../components/AddItemModal';
 import ProductDetailModal from '../components/ProductDetailModal';
@@ -16,16 +16,17 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
 import { Link } from 'react-router-dom';
 
-const categoryEmojis: Record<string, string> = {
-  'Carni e Salumi': '🥩',
-  'Verdure e Frutta': '🥦',
-  'Latticini e Ovuova': '🥛',
-  'Pesce e Frutti di Mare': '🐟',
-  'Pane e Pasta': '🍞',
-  'Conserve e Sughi': '🥫',
-  'Dolci e Snack': '🍪',
-  'Bevande': '🥤',
-  'Altro': '📦'
+// Icone SVG al posto delle emoji delle categorie
+const categoryIcons: Record<string, typeof Package> = {
+  'Carni e Salumi': Beef,
+  'Verdure e Frutta': Carrot,
+  'Latticini e Ovuova': Milk,
+  'Pesce e Frutti di Mare': Fish,
+  'Pane e Pasta': Wheat,
+  'Conserve e Sughi': CookingPot,
+  'Dolci e Snack': Cookie,
+  'Bevande': CupSoda,
+  'Altro': Package
 };
 
 export default function Dashboard() {
@@ -255,176 +256,127 @@ export default function Dashboard() {
     PANTRY: items.filter(i => i.location === 'PANTRY').length,
   };
 
+  // Bancarella: data di scadenza in grande come un cartellino del mercato
+  const giornoDelMese = (data: string | null) => (data ? new Date(data).getDate() : null);
+  const zone = [
+    { id: 'FRIDGE' as const, Icona: Refrigerator, etichetta: t('dashboard.fridge') },
+    { id: 'FREEZER' as const, Icona: Snowflake, etichetta: t('dashboard.freezer') },
+    { id: 'PANTRY' as const, Icona: Box, etichetta: t('dashboard.pantry') },
+  ];
+  const azioni = [
+    { Icona: ScanBarcode, etichetta: isProcessingBarcode ? 'Cerco...' : 'Barcode', onClick: () => setShowScanner(true) },
+    { Icona: Camera, etichetta: t('add_item.mode_photo'), onClick: () => { setAiProductData(null); setInitialInputMode('photo'); setShowAddModal(true); } },
+    { Icona: Receipt, etichetta: t('dashboard.receipt'), onClick: () => { document.dispatchEvent(new CustomEvent('openReceiptScanner')); } },
+  ];
+
   return (
-    <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', maxWidth: '800px', margin: '0 auto', color: 'var(--c-text)' }}>
-      
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
-        <div>
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, margin: '0 0 8px 0', letterSpacing: '-0.5px' }}>{t('dashboard.title')}</h1>
-          <p style={{ color: 'var(--text-muted)', margin: 0, fontSize: '0.95rem' }}>
+    <div style={{ padding: '16px 16px', paddingBottom: 'var(--fab-space)', maxWidth: '800px', margin: '0 auto', color: 'var(--c-text)' }}>
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', marginBottom: '20px' }}>
+        <div style={{ minWidth: 0 }}>
+          <h1 style={{ fontSize: '2rem', lineHeight: 1.05, margin: '4px 0 6px 0' }}>{t('dashboard.title')}</h1>
+          <p style={{ color: 'var(--c-muted)', margin: 0, fontSize: '0.95rem' }}>
             {session?.user?.is_anonymous
-              ? <>{t('auth.guest_name')} · <Link to="/auth" style={{ color: 'var(--primary)' }}>{t('auth.guest_signin')}</Link></>
+              ? <>{t('auth.guest_name')} · <Link to="/auth" style={{ color: 'var(--c-accent)', fontWeight: 700 }}>{t('auth.guest_signin')}</Link></>
               : session?.user?.user_metadata?.display_name || session?.user?.email?.split('@')[0]}
           </p>
         </div>
-        <button onClick={signOut} className="btn-secondary" style={{ padding: '10px' }}>
-          <LogOut size={20} />
+        <button onClick={signOut} className="icon-button" aria-label={t('profile.logout')}>
+          <LogOut size={20} aria-hidden="true" />
         </button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px', marginBottom: '24px' }}>
-        <div 
-          className="glass-panel" 
-          onClick={() => setShowScanner(true)}
-          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s' }}
-        >
-          <div style={{ background: 'var(--primary-glow)', padding: '14px', borderRadius: '50%' }}>
-            {isProcessingBarcode ? <Loader2 size={28} color="var(--primary)" className="animate-spin" /> : <ScanBarcode size={28} color="var(--primary)" />}
-          </div>
-          <span style={{ fontWeight: 600, fontSize: '0.85rem' }}>{isProcessingBarcode ? 'Cerco...' : 'Barcode'}</span>
-        </div>
-        
-        <div 
-          className="glass-panel" 
-          onClick={() => {
-            setAiProductData(null);
-            setInitialInputMode('photo');
-            setShowAddModal(true);
-          }}
-          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s', border: '1px solid var(--c-rule)', background: 'var(--c-surface)' }}
-        >
-          <div style={{ background: 'var(--c-surface)', padding: '14px', borderRadius: '50%' }}>
-            <Camera size={28} color="var(--c-brand)" />
-          </div>
-          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--c-brand)' }}>{t('add_item.mode_photo')}</span>
-        </div>
-        
-        <div 
-          className="glass-panel" 
-          onClick={() => {
-            const event = new CustomEvent('openReceiptScanner');
-            document.dispatchEvent(event);
-          }}
-          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s', border: '1px solid var(--c-rule)', background: 'var(--c-surface)' }}
-        >
-          <div style={{ background: 'var(--c-surface)', padding: '14px', borderRadius: '50%' }}>
-            <Receipt size={28} color="var(--c-accent)" />
-          </div>
-          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--c-accent)' }}>{t('dashboard.receipt')}</span>
-        </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px', marginBottom: '16px' }}>
+        {azioni.map(({ Icona, etichetta, onClick }, i) => (
+          <button key={i} type="button" className="glass-panel" onClick={onClick}
+            style={{ padding: '14px 6px 12px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', cursor: 'pointer', border: 'none', font: 'inherit', color: 'var(--c-text)', minHeight: '104px' }}
+          >
+            <span style={{ display: 'grid', placeItems: 'center', width: '48px', height: '48px', borderRadius: 'var(--radius-pill)', background: 'var(--c-bar)', color: 'var(--c-accent)' }}>
+              {i === 0 && isProcessingBarcode ? <Loader2 size={24} className="animate-spin" aria-hidden="true" /> : <Icona size={24} aria-hidden="true" />}
+            </span>
+            <span style={{ fontWeight: 700, fontSize: '0.875rem', textAlign: 'center', lineHeight: 1.2 }}>{etichetta}</span>
+          </button>
+        ))}
       </div>
 
-      {/* Statistiche Urgenti */}
+      {/* Statistiche Urgenti: il rosso e' solo per oggi e scaduto */}
       {(urgentCount > 0 || soloUrgenti) && (
-        <button onClick={() => setSoloUrgenti(!soloUrgenti)} style={{ width: '100%', textAlign: 'left', cursor: 'pointer', font: 'inherit', background: 'rgba(255, 69, 58, 0.15)', border: '1px solid rgba(255, 69, 58, 0.4)', borderRadius: '12px', padding: '14px 16px', marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '12px' }}>
-          <Info size={24} color="#FF453A" style={{ flexShrink: 0 }} />
-          <div style={{ flex: 1 }}>
-            <div style={{ color: '#FF453A', fontWeight: 600, fontSize: '0.95rem' }}>{t('dashboard.expiry_alert')}</div>
-            <div style={{ color: 'var(--c-text)', fontSize: '0.85rem', marginTop: '2px' }}>{t('dashboard.expiry_alert_sub', { count: urgentCount })}</div>
+        <button onClick={() => setSoloUrgenti(!soloUrgenti)} aria-pressed={soloUrgenti} style={{ width: '100%', textAlign: 'left', cursor: 'pointer', font: 'inherit', background: 'var(--c-late)', color: 'var(--c-text)', border: 'none', borderRadius: 'var(--radius-control)', padding: '14px 16px', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <AlertCircle size={24} style={{ flexShrink: 0 }} aria-hidden="true" />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontWeight: 800, fontSize: '1rem' }}>{t('dashboard.expiry_alert')}</div>
+            <div style={{ fontSize: '0.875rem', marginTop: '2px' }}>{t('dashboard.expiry_alert_sub', { count: urgentCount })}</div>
           </div>
-          <span style={{ color: '#FF453A', fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{soloUrgenti ? t('dashboard.show_all') : t('dashboard.show_urgent')}</span>
+          <span style={{ fontWeight: 800, fontSize: '0.875rem', whiteSpace: 'nowrap', textDecoration: 'underline', textUnderlineOffset: '3px' }}>{soloUrgenti ? t('dashboard.show_all') : t('dashboard.show_urgent')}</span>
         </button>
       )}
 
       {/* Search Bar */}
-      <div className="input-group" style={{ marginBottom: '24px' }}>
-        <div style={{ position: 'relative' }}>
-          <Search size={20} color="var(--text-muted)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
-          <input 
-            type="text" 
-            aria-label={t('dashboard.search')}
-            placeholder={t('dashboard.search')}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ width: '100%', background: 'var(--c-bar)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px 16px 16px 48px', color: 'var(--c-text)', outline: 'none' }}
-          />
-        </div>
+      <div style={{ marginBottom: '16px', position: 'relative' }}>
+        <Search size={20} color="var(--c-muted)" aria-hidden="true" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
+        <input
+          type="text"
+          className="input-field"
+          aria-label={t('dashboard.search')}
+          placeholder={t('dashboard.search')}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          style={{ width: '100%', paddingLeft: '48px' }}
+        />
       </div>
 
-      {/* TABS Frigo / Freezer / Dispensa */}
-      <div style={{ display: 'flex', background: 'var(--bg-panel)', padding: '4px', borderRadius: '12px', marginBottom: '20px' }}>
-        <button 
-          onClick={() => { setActiveTab('FRIDGE'); setSoloUrgenti(false); }}
-          style={{
-            flex: 1, padding: '10px 4px', borderRadius: '8px', border: 'none',
-            background: activeTab === 'FRIDGE' ? 'var(--c-surface)' : 'transparent',
-            color: activeTab === 'FRIDGE' ? 'var(--c-text)' : 'var(--text-muted)',
-            fontWeight: activeTab === 'FRIDGE' ? 600 : 400,
-            transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
-          }}
-        >
-          <Refrigerator size={16} />
-          <span style={{ fontSize: '0.9rem' }}>{t('dashboard.fridge')}</span>
-          <span style={{ background: activeTab === 'FRIDGE' ? 'var(--primary)' : 'var(--c-surface)', color: activeTab === 'FRIDGE' ? 'var(--c-accent-ink)' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
-            {counts.FRIDGE}
-          </span>
-        </button>
-        <button 
-          onClick={() => { setActiveTab('FREEZER'); setSoloUrgenti(false); }}
-          style={{
-            flex: 1, padding: '10px 4px', borderRadius: '8px', border: 'none',
-            background: activeTab === 'FREEZER' ? 'var(--c-surface)' : 'transparent',
-            color: activeTab === 'FREEZER' ? 'var(--c-muted)' : 'var(--text-muted)',
-            fontWeight: activeTab === 'FREEZER' ? 600 : 400,
-            transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
-          }}
-        >
-          <Box size={16} />
-          <span style={{ fontSize: '0.9rem' }}>{t('dashboard.freezer')}</span>
-          <span style={{ background: activeTab === 'FREEZER' ? 'var(--c-surface)' : 'var(--c-surface)', color: activeTab === 'FREEZER' ? 'var(--c-accent-ink)' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
-            {counts.FREEZER}
-          </span>
-        </button>
-        <button 
-          onClick={() => { setActiveTab('PANTRY'); setSoloUrgenti(false); }}
-          style={{
-            flex: 1, padding: '10px 4px', borderRadius: '8px', border: 'none',
-            background: activeTab === 'PANTRY' ? 'var(--c-surface)' : 'transparent',
-            color: activeTab === 'PANTRY' ? 'var(--c-accent)' : 'var(--text-muted)',
-            fontWeight: activeTab === 'PANTRY' ? 600 : 400,
-            transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
-          }}
-        >
-          <Box size={16} />
-          <span style={{ fontSize: '0.9rem' }}>{t('dashboard.pantry')}</span>
-          <span style={{ background: activeTab === 'PANTRY' ? 'var(--c-accent)' : 'var(--c-surface)', color: activeTab === 'PANTRY' ? 'var(--c-accent-ink)' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
-            {counts.PANTRY}
-          </span>
-        </button>
+      {/* Zone Frigo / Freezer / Dispensa */}
+      <div style={{ display: 'flex', gap: '6px', marginBottom: '16px' }}>
+        {zone.map(({ id, Icona, etichetta }) => {
+          const attiva = activeTab === id && !soloUrgenti;
+          return (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={attiva}
+              onClick={() => { setActiveTab(id); setSoloUrgenti(false); }}
+              style={{
+                flex: '1 1 auto', minWidth: 0, height: '44px', padding: '0 12px 0 10px', borderRadius: 'var(--radius-pill)', border: 'none', cursor: 'pointer', font: 'inherit',
+                background: attiva ? 'var(--c-accent)' : 'var(--c-surface)',
+                color: attiva ? 'var(--c-accent-ink)' : 'var(--c-text)',
+                fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                transition: 'background-color var(--dur-micro) ease-out',
+              }}
+            >
+              <Icona size={17} aria-hidden="true" style={{ flexShrink: 0 }} />
+              <span style={{ fontSize: '0.875rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{etichetta}</span>
+              <span className="num" style={{ fontSize: '0.875rem', fontWeight: 600, color: attiva ? 'var(--c-accent-ink)' : 'var(--c-muted)' }}>{counts[id]}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Inventory List */}
       <div>
         {loading && items.length === 0 ? (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}><Loader2 className="animate-spin" /></div>
+          <div style={{ display: 'flex', justifyContent: 'center', padding: '40px', color: 'var(--c-accent)' }}><Loader2 className="animate-spin" /></div>
         ) : filteredItems.length === 0 && items.length > 0 ? (
           // "Il frigo e' vuoto" solo se lo e' davvero: qui e' vuota la zona, il filtro o la ricerca
-          <p style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '32px 16px', margin: 0 }}>
+          <p style={{ textAlign: 'center', color: 'var(--c-muted)', padding: '32px 16px', margin: 0 }}>
             {searchQuery ? t('dashboard.no_results') : soloUrgenti ? t('dashboard.none_urgent') : t('dashboard.zone_empty')}
           </p>
         ) : filteredItems.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '40px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ width: '80px', height: '80px', background: 'var(--c-surface)', borderRadius: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px auto', boxShadow: 'none' }}>
-              <Receipt size={40} color="var(--c-accent)" />
+          <div style={{ textAlign: 'center', padding: '32px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <div style={{ width: '80px', height: '80px', background: 'var(--c-surface)', borderRadius: 'var(--radius-pill)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px auto', color: 'var(--c-accent)' }}>
+              <Receipt size={40} aria-hidden="true" />
             </div>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 12px 0', color: 'var(--c-text)' }}>{t('dashboard.empty')}</h3>
-            <p style={{ fontSize: '1rem', color: 'var(--text-muted)', margin: '0 0 32px 0', lineHeight: '1.5', maxWidth: '300px' }}>
+            <h3 style={{ fontSize: '1.5rem', margin: '0 0 12px 0', color: 'var(--c-text)' }}>{t('dashboard.empty')}</h3>
+            <p style={{ fontSize: '1rem', color: 'var(--c-muted)', margin: '0 0 28px 0', lineHeight: '1.5', maxWidth: '300px' }}>
               <Trans i18nKey="dashboard.empty_hint" components={{ strong: <strong style={{ color: 'var(--c-text)' }} /> }} />
             </p>
-            <button 
+            <button
+              className="btn-primary"
               onClick={() => {
                 document.dispatchEvent(new CustomEvent('openReceiptScanner'));
               }}
-              style={{
-                background: 'var(--primary)', color: 'var(--c-accent-ink)',
-                border: 'none', padding: '16px 24px', borderRadius: '20px',
-                fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer',
-                display: 'flex', alignItems: 'center', gap: '10px',
-                boxShadow: 'none',
-                transition: 'transform 0.2s'
-              }}
+              style={{ fontSize: '1.05rem' }}
             >
-              <Camera size={24} />
+              <Camera size={22} aria-hidden="true" />
               {t('receipt.title')}
             </button>
           </div>
@@ -432,94 +384,84 @@ export default function Dashboard() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             {Object.keys(groupedItems).map(catName => {
               const catItems = groupedItems[catName];
-              const emoji = categoryEmojis[catName] || '📦';
-              
-              return (
-                <div key={catName} style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {/* Category Section Header */}
-                  <div style={{ 
-                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-                    padding: '6px 12px', background: 'var(--c-surface)', borderRadius: '10px',
-                    border: '1px solid var(--c-rule)', color: 'var(--c-muted)'
-                  }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      <span>{emoji}</span> {categoryLabel(catName, t)}
-                    </span>
-                    <span style={{ 
-                      fontSize: '0.75rem', fontWeight: 700, background: 'var(--c-surface)', 
-                      padding: '2px 8px', borderRadius: '20px', color: 'var(--c-text)'
-                    }}>
-                      {catItems.length}
-                    </span>
-                  </div>
+              const IconaCategoria = categoryIcons[catName] || Package;
 
-                  {/* Category Items Grid */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '12px' }}>
+              return (
+                <section key={catName} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  {/* Intestazione della categoria */}
+                  <h2 style={{
+                    display: 'flex', alignItems: 'center', gap: '8px', margin: 0,
+                    fontSize: '1.05rem', color: 'var(--c-text)', letterSpacing: '-0.01em'
+                  }}>
+                    <IconaCategoria size={18} color="var(--c-muted)" aria-hidden="true" />
+                    <span style={{ flex: 1, minWidth: 0 }}>{categoryLabel(catName, t)}</span>
+                    <span className="num" style={{ fontSize: '0.95rem', color: 'var(--c-muted)' }}>{catItems.length}</span>
+                  </h2>
+
+                  {/* Schede dei prodotti */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: '8px' }}>
                     {catItems.map(item => {
                       const expInfo = getExpirationStatus(item.expiration_date);
-                      const isExpired = expInfo.status === 'EXPIRED';
-                      
+                      // cartoncino chiaro per cio' che scade oggi o e' scaduto
+                      const oggi = expInfo.status === 'EXPIRED' || (expInfo.status === 'URGENT' && expInfo.days === 0);
+                      const giorno = giornoDelMese(item.expiration_date);
+
                       return (
-                        <div key={item.id} className="glass-panel" onClick={() => setSelectedProduct(item)}
+                        <div key={item.id} className={oggi ? 'card-paper' : 'glass-panel'} onClick={() => setSelectedProduct(item)}
                           // contiene i pulsanti +/-, quindi non puo' essere un <button>: tastiera a mano
                           role="button" tabIndex={0} aria-label={item.custom_name ?? undefined}
                           onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSelectedProduct(item); } }}
-                          style={{ 
-                          padding: '12px', display: 'flex', flexDirection: 'column', gap: '12px', 
-                          borderTop: `3px solid ${expInfo.color}`,
-                          background: isExpired ? 'rgba(255, 59, 48, 0.05)' : 'var(--bg-panel)',
-                          animation: isExpired ? 'pulseRed 2s infinite' : 'none',
-                          cursor: 'pointer', position: 'relative'
+                          style={{
+                          padding: '12px', display: 'flex', flexDirection: 'column', gap: '10px',
+                          cursor: 'pointer', position: 'relative', minWidth: 0
                         }}>
-                          
-                          <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', borderRadius: '12px', overflow: 'hidden', background: 'var(--c-surface)' }}>
-                            {item.image_url ? (
-                              <StorageImage value={item.image_url} bucket="product_images" alt={item.custom_name || ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                            ) : (
-                              <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                {item.location === 'FREEZER' ? <Box size={32} color="var(--c-muted)" opacity={0.6} /> : 
-                                 item.location === 'PANTRY' ? <Box size={32} color="var(--c-accent)" opacity={0.6} /> :
-                                 <Refrigerator size={32} color="var(--primary)" opacity={0.6} />}
+
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '6px' }}>
+                            <div style={{ minWidth: 0 }}>
+                              {giorno !== null && (
+                                <div className="cartellino" style={{ fontSize: '2.5rem', color: oggi ? 'var(--c-card-ink)' : expInfo.color }}>{giorno}</div>
+                              )}
+                              <div style={{ fontSize: '0.8125rem', fontWeight: 700, marginTop: '4px', color: oggi ? 'var(--c-late)' : 'var(--c-muted)' }}>
+                                {expInfo.text}
                               </div>
-                            )}
-                            
+                            </div>
                             {/* Badge Quantità */}
-                            <div style={{ position: 'absolute', top: '6px', right: '6px', background: 'var(--c-scrim)', backdropFilter: 'blur(4px)', padding: '2px 8px', borderRadius: '12px', border: '1px solid var(--c-rule)', color: 'var(--c-text)', fontSize: '0.8rem', fontWeight: 800 }}>
+                            <div className="num" style={{ flexShrink: 0, background: oggi ? 'var(--c-card-ink)' : 'var(--c-bar)', color: oggi ? 'var(--c-card)' : 'var(--c-text)', padding: '4px 8px', borderRadius: 'var(--radius-pill)', fontSize: '0.875rem' }}>
                               {item.unit === 'kg' || item.unit === 'l' ? Number(item.quantity).toFixed(1) : item.quantity}
-                              <span style={{ fontSize: '0.6rem', marginLeft: '2px', fontWeight: 600 }}>{item.unit || 'pz'}</span>
+                              <span style={{ fontSize: '0.8125rem', marginLeft: '2px', fontWeight: 600 }}>{item.unit || 'pz'}</span>
                             </div>
                           </div>
-                          
-                          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                            <h4 style={{ margin: 0, fontWeight: 700, fontSize: '0.9rem', lineHeight: '1.2', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'break-word' }}>
-                              {item.custom_name}
-                            </h4>
-                            <p style={{ margin: '8px 0 0 0', fontSize: '0.75rem', color: expInfo.color, fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                              <span style={{ display: 'inline-block', width: '6px', height: '6px', borderRadius: '50%', background: expInfo.color }}></span>
-                              {expInfo.text}
-                            </p>
-                          </div>
-                          
+
+                          {item.image_url && (
+                            <div style={{ position: 'relative', width: '100%', aspectRatio: '4/3', borderRadius: '14px', overflow: 'hidden', background: 'var(--c-bar)' }}>
+                              <StorageImage value={item.image_url} bucket="product_images" alt={item.custom_name || ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                            </div>
+                          )}
+
+                          <h3 style={{ margin: 0, marginTop: 'auto', fontFamily: 'var(--font-body)', fontWeight: 700, fontSize: '0.95rem', lineHeight: '1.25', letterSpacing: 0, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden', wordBreak: 'break-word' }}>
+                            {item.custom_name}
+                          </h3>
+
                           {/* Pulsanti +/- rapidi integrati nella card */}
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', background: 'var(--c-bar)', borderRadius: '12px', padding: '2px' }} onClick={e => e.stopPropagation()}>
-                            <button 
+                          <div style={{ display: 'flex', justifyContent: 'space-between', background: oggi ? 'var(--c-card-ink)' : 'var(--c-bar)', color: oggi ? 'var(--c-card)' : 'var(--c-text)', borderRadius: 'var(--radius-control)', padding: '2px' }} onClick={e => e.stopPropagation()}>
+                            <button
                               onClick={() => {
                                 const step = item.unit === 'kg' || item.unit === 'l' ? 0.1 : 1;
                                 const minVal = item.unit === 'kg' || item.unit === 'l' ? 0.1 : 1;
                                 updateItemQuantity(item.id, Math.max(minVal, parseFloat((item.quantity - step).toFixed(2))));
-                              }} 
-                              style={{ flex: 1, background: 'none', border: 'none', color: 'var(--c-text)', padding: '8px 0', cursor: 'pointer', borderRadius: '10px' }}
+                              }}
+                              style={{ flex: 1, background: 'none', border: 'none', color: 'inherit', minHeight: '40px', cursor: 'pointer', borderRadius: '14px' }}
                             >
-                              <Minus size={16} style={{ margin: '0 auto' }} />
+                              <Minus size={18} style={{ margin: '0 auto' }} />
                             </button>
-                            <button 
+                            <button
                               onClick={() => {
                                 const step = item.unit === 'kg' || item.unit === 'l' ? 0.1 : 1;
                                 updateItemQuantity(item.id, parseFloat((item.quantity + step).toFixed(2)));
-                              }} 
-                              style={{ flex: 1, background: 'none', border: 'none', color: 'var(--c-text)', padding: '8px 0', cursor: 'pointer', borderRadius: '10px' }}
+                              }}
+                              style={{ flex: 1, background: 'none', border: 'none', color: 'inherit', minHeight: '40px', cursor: 'pointer', borderRadius: '14px' }}
                             >
-                              <Plus size={16} style={{ margin: '0 auto' }} />
+                              <Plus size={18} style={{ margin: '0 auto' }} />
                             </button>
                           </div>
 
@@ -527,7 +469,7 @@ export default function Dashboard() {
                       );
                     })}
                   </div>
-                </div>
+                </section>
               );
             })}
           </div>
@@ -598,13 +540,6 @@ export default function Dashboard() {
         />
       )}
 
-      <style>{`
-        @keyframes pulseRed {
-          0% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0.4); }
-          70% { box-shadow: 0 0 0 10px rgba(255, 59, 48, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(255, 59, 48, 0); }
-        }
-      `}</style>
     </div>
   );
 }
