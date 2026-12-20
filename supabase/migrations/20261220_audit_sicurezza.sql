@@ -146,3 +146,9 @@ revoke execute on function public.consume_ai_credit(text) from anon;
 -- select c.relname, c.relrowsecurity from pg_class c
 --   join pg_namespace n on n.oid = c.relnamespace
 --  where n.nspname = 'public' and c.relkind = 'r' order by 1;
+
+-- 8. ESEGUITO il 20/12/2026: cartelle dei file solo immagini, max 15 MB ------
+update storage.buckets
+   set file_size_limit = 15728640,
+       allowed_mime_types = array['image/*']
+ where id in ('product_images', 'receipts');
