@@ -15,8 +15,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!(await consumaCredito(req, res, 'recipe'))) return;
 
-  // Limite di sicurezza: max 50 ingredienti per prevenire abuso di token
-  const safeItems = items.slice(0, 50);
+  // Limite di sicurezza: max 50 ingredienti, e campi corti: senza, 50 voci
+  // da 80 KB fanno un prompt da 4 MB pagato da noi.
+  const safeItems = items.slice(0, 50).map((i: any) => ({
+    name: String(i?.name ?? '').slice(0, 80),
+    quantity: String(i?.quantity ?? '').slice(0, 20),
+    expiration_date: String(i?.expiration_date ?? '').slice(0, 10),
+    original_id: String(i?.original_id ?? '').slice(0, 40),
+  }));
+  const persone = Math.min(Math.max(parseInt(String(peopleCount), 10) || 2, 1), 12);
 
   try {
     const apiKey = process.env.GEMINI_API_KEY;
@@ -30,7 +37,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     const prompt = `
 AGISCI COME: Un rinomato Chef Stellato Michelin italiano, appassionato di cucina regionale e sostenibilità anti-spreco. La tua cucina predilige e celebra le tradizioni gastronomiche di: Puglia, Toscana, Umbria, Campania, Sicilia e Sardegna.
-COMPITO: Crea una ricetta descritta in modo paziente, meticoloso e dettagliato per ESATTAMENTE ${peopleCount || 2} persone, valorizzando gli ingredienti che ho a disposizione. Non tralasciare alcun passaggio e spiega ogni tecnica come se stessi guidando un giovane commis di cucina.
+COMPITO: Crea una ricetta descritta in modo paziente, meticoloso e dettagliato per ESATTAMENTE ${persone} persone, valorizzando gli ingredienti che ho a disposizione. Non tralasciare alcun passaggio e spiega ogni tecnica come se stessi guidando un giovane commis di cucina.
 
 LIVELLO RICETTA RICHIESTO: ${diffLabel}
 PRIORITÀ ALIMENTI: ${priorityLabel}
@@ -81,6 +88,6 @@ ${istruzioneLingua(language)}
     if (error?.aiOccupata) {
       return res.status(503).json({ error: 'Servizio AI momentaneamente occupato.', reason: 'ai_busy' });
     }
-    return res.status(500).json({ error: 'Errore durante la generazione della ricetta', details: error.message });
+    return res.status(500).json({ error: 'Errore durante la generazione della ricetta' });
   }
 }

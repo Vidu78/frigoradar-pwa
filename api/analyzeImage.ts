@@ -101,6 +101,6 @@ ${istruzioneLingua(language)}
     if (error?.aiOccupata) {
       return res.status(503).json({ error: 'Servizio AI momentaneamente occupato.', reason: 'ai_busy' });
     }
-    return res.status(500).json({ error: 'Errore durante l\'analisi dell\'immagine', details: error.message });
+    return res.status(500).json({ error: 'Errore durante l\'analisi dell\'immagine' });
   }
 }
