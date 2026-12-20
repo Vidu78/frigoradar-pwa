@@ -1,10 +1,11 @@
 import React, { useEffect, useState, lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useAuthStore } from './store/authStore';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, Link } from 'react-router-dom';
+import { useAuthStore, statoPiano } from './store/authStore';
 import { Loader2 } from 'lucide-react';
 import { supabase } from './lib/supabase';
-import { inNativeApp } from './lib/nativeApp';
+import { inNativeApp, nienteAcquisto } from './lib/nativeApp';
+import { invitoPro } from './lib/api';
 const AuthPage = lazy(() => import('./pages/AuthPage'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const AiRecipes = lazy(() => import('./pages/AiRecipes'));
@@ -16,6 +17,7 @@ const EliminaAccountPage = lazy(() => import('./pages/EliminaAccountPage'));
 const Onboarding = lazy(() => import('./pages/Onboarding'));
 const FamilySharing = lazy(() => import('./pages/FamilySharing'));
 const LoyaltyWallet = lazy(() => import('./pages/LoyaltyWallet'));
+const AccessoScaduto = lazy(() => import('./pages/AccessoScaduto'));
 import BottomNavigation, { type TabType } from './components/BottomNavigation';
 import PendingRecipeBanner from './components/PendingRecipeBanner';
 import Toast from './components/Toast';
@@ -28,6 +30,7 @@ import PremiumDialog from './components/PremiumDialog';
 import Dialogo from './components/Dialogo';
 import ReloadPrompt from './components/ReloadPrompt';
 import OfflineBanner from './components/OfflineBanner';
+import ProTag from './components/ProTag';
 
 const AppContainer = () => {
   const { t } = useTranslation();
@@ -44,13 +47,21 @@ const AppContainer = () => {
   const [showAddModal, setShowAddModal] = useState(false);
   const [addMode, setAddMode] = useState<'manual' | 'photo'>('manual');
   const { addItem } = useInventoryStore();
+  const piano = useAuthStore();
+  const { isPro } = piano;
+  const { inProva, giorniProva } = statoPiano(piano);
+  // Foto AI e scontrino sono solo PRO: sul web invito al PRO, negli store spariscono
+  const aiNascosta = !isPro && nienteAcquisto();
   
   useEffect(() => {
     const handleTabChange = (e: Event) => {
       const customEvent = e as CustomEvent<TabType>;
       setActiveTab(customEvent.detail);
     };
-    const handleOpenReceipt = () => setShowReceiptScanner(true);
+    const handleOpenReceipt = () => {
+      if (useAuthStore.getState().isPro) setShowReceiptScanner(true);
+      else void invitoPro();
+    };
     
     document.addEventListener('changeTab', handleTabChange);
     document.addEventListener('openReceiptScanner', handleOpenReceipt);
@@ -109,6 +120,14 @@ const AppContainer = () => {
         </div>
       )}
 
+      {/* Prova gratuita (solo web): un promemoria discreto, non un muro */}
+      {inProva && !nienteAcquisto() && (
+        <Link to="/pro" style={{ flexShrink: 0, display: 'flex', justifyContent: 'center', gap: '8px', padding: '6px 12px', fontSize: '0.8125rem', color: 'var(--c-muted)', background: 'var(--c-bar)', borderBottom: '1px solid var(--c-rule)', textDecoration: 'none' }}>
+          <span>{t('pro.trial_left', { count: giorniProva })}</span>
+          <span style={{ color: 'var(--c-accent)', fontWeight: 700 }}>{t('pro.trial_cta')}</span>
+        </Link>
+      )}
+
       <div style={{ flexShrink: 0 }}>
         <PendingRecipeBanner />
       </div>
@@ -139,27 +158,27 @@ const AppContainer = () => {
           }} onClick={e => e.stopPropagation()}>
             <h3 id="titolo-aggiunta" style={{ margin: '0 0 12px 0', textAlign: 'center', fontSize: '1.3rem', fontFamily: 'var(--font-display)', fontWeight: 800 }}>{t('app.add_mode_title')}</h3>
 
-            <button onClick={() => { setShowActionSheet(false); setShowReceiptScanner(true); }} style={{
+            {!aiNascosta && <button onClick={() => { setShowActionSheet(false); if (isPro) setShowReceiptScanner(true); else void invitoPro(); }} style={{
               background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
               padding: '14px 16px', minHeight: '72px', borderRadius: 'var(--radius-card)', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
               <div style={{ background: 'var(--c-bar)', width: '48px', height: '48px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><Receipt size={24} aria-hidden="true" /></div>
               <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_receipt')}</div>
+                <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_receipt')}{!isPro && <ProTag />}</div>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('app.mode_receipt_sub')}</div>
               </div>
-            </button>
+            </button>}
 
-            <button onClick={() => { setShowActionSheet(false); setAddMode('photo'); setShowAddModal(true); }} style={{
+            {!aiNascosta && <button onClick={() => { setShowActionSheet(false); if (!isPro) { void invitoPro(); return; } setAddMode('photo'); setShowAddModal(true); }} style={{
               background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
               padding: '14px 16px', minHeight: '72px', borderRadius: 'var(--radius-card)', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
               <div style={{ background: 'var(--c-bar)', width: '48px', height: '48px', borderRadius: '50%', color: 'var(--c-accent)', display: 'grid', placeItems: 'center', flexShrink: 0 }}><Camera size={24} aria-hidden="true" /></div>
               <div style={{ textAlign: 'left' }}>
-                <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_photo')}</div>
+                <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_photo')}{!isPro && <ProTag />}</div>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('app.mode_photo_sub')}</div>
               </div>
-            </button>
+            </button>}
 
             <button onClick={() => { setShowActionSheet(false); setAddMode('manual'); setShowAddModal(true); }} style={{
               background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
@@ -203,7 +222,8 @@ const AppContainer = () => {
 // Protected Route Component
 let guestTried = false;
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
-  const { session, loading, hasCompletedOnboarding } = useAuthStore();
+  const piano = useAuthStore();
+  const { session, loading, hasCompletedOnboarding } = piano;
   const location = useLocation();
   const [guestPending, setGuestPending] = useState(false);
 
@@ -232,6 +252,13 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   // Se l'utente è loggato ma non ha finito l'onboarding e NON è già nella pagina onboarding
   if (session && !hasCompletedOnboarding && location.pathname !== '/onboarding') {
     return <Navigate to="/onboarding" replace />;
+  }
+
+  // Prova finita e niente PRO: sul web l'app si ferma su "Passa a PRO" (i dati
+  // restano). /pro resta aperta per il ritorno dal pagamento Stripe.
+  // Nelle app degli store no: li' il PRO non si puo' comprare (vedi nienteAcquisto).
+  if (statoPiano(piano).scaduto && !nienteAcquisto() && location.pathname !== '/pro' && location.pathname !== '/onboarding') {
+    return <AccessoScaduto />;
   }
 
   return <>{children}</>;

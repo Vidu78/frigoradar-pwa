@@ -1,24 +1,26 @@
 import { useState, useEffect } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { authHeaders, limiteRaggiunto } from '../lib/api';
-import { Sparkles, Users, CheckCircle2, ChevronLeft, Loader2, Star, Home, Settings } from 'lucide-react';
+import { Sparkles, Refrigerator, Camera, CheckCircle2, ChevronLeft, Loader2, Star, Home, Settings, User, LogOut } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useDialogStore } from '../store/dialogStore';
 import { useTranslation } from 'react-i18next';
+import { nienteAcquisto } from '../lib/nativeApp';
 
 // ponytail: dentro la app Android (TWA) Google Play pretende il suo billing,
 // quindi li' l'acquisto Stripe non si mostra affatto. Il referrer c'e' solo
 // all'avvio freddo (dopo il login Google diventa Supabase), percio' il flag
 // si tiene in sessionStorage: sopravvive al giro OAuth, non a Chrome.
 // il flag lo scrive main.tsx all'avvio: questa pagina e' lazy e arriverebbe tardi.
-const inAppAndroid = sessionStorage.getItem('twa') === '1';
 // stessa regola nell'app iOS: niente acquisti fuori dal sistema di Apple
-const niente_acquisto = inAppAndroid || navigator.userAgent.includes('FrigoRadarApp');
+const niente_acquisto = nienteAcquisto();
 
-export default function ProUpgradePage() {
+// scaduto = prova finita senza PRO (solo web): la pagina diventa la schermata
+// che ferma l'app. Restano raggiungibili account, dati ed Esci.
+export default function ProUpgradePage({ scaduto = false, onAccount }: { scaduto?: boolean; onAccount?: () => void }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { isPro, refreshPlan } = useAuthStore();
+  const { isPro, refreshPlan, signOut } = useAuthStore();
   const { showDialog } = useDialogStore();
   const [loading, setLoading] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
@@ -107,13 +109,13 @@ export default function ProUpgradePage() {
       
       {/* HEADER */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
-        <button 
+        {!scaduto && <button 
           onClick={() => navigate(-1)} 
           aria-label={t('common.back')}
           className="icon-button"
         >
           <ChevronLeft size={24} aria-hidden="true" />
-        </button>
+        </button>}
         <div>
           <h1 style={{ fontSize: '1.8rem', margin: 0, color: 'var(--c-text)' }}>{t('pro.title')}</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>{t('pro.subtitle')}</p>
@@ -127,35 +129,30 @@ export default function ProUpgradePage() {
         }}>
           <Star size={40} color="var(--c-accent-ink)" aria-hidden="true" />
         </div>
-        <h2 style={{ fontSize: '1.6rem', marginBottom: '8px' }}>{t('pro.headline')}</h2>
-        <p style={{ color: 'var(--text-muted)', lineHeight: '1.5', maxWidth: '300px', margin: '0 auto' }}>
-          {t('pro.headline_sub')}
+        <h2 style={{ fontSize: '1.6rem', marginBottom: '8px' }}>{scaduto ? t('pro.ended_title') : t('pro.headline')}</h2>
+        <p style={{ color: 'var(--text-muted)', lineHeight: '1.5', maxWidth: '320px', margin: '0 auto' }}>
+          {scaduto ? t('pro.ended_sub') : t('pro.headline_sub')}
         </p>
       </div>
 
       {/* FEATURES */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
         
-        <div className="glass-panel" style={{ padding: '20px', display: 'flex', gap: '16px' }}>
-          <div style={{ background: 'var(--c-bar)', padding: '12px', borderRadius: 'var(--radius-control)', height: 'fit-content' }}>
-            <Sparkles size={24} color="var(--c-accent)" aria-hidden="true" />
+        {([
+          [Refrigerator, 'feat_app'],
+          [Camera, 'feat_scan'],
+          [Sparkles, 'feat_chef'],
+        ] as const).map(([Icona, chiave]) => (
+          <div key={chiave} className="glass-panel" style={{ padding: '20px', display: 'flex', gap: '16px' }}>
+            <div style={{ background: 'var(--c-bar)', padding: '12px', borderRadius: 'var(--radius-control)', height: 'fit-content' }}>
+              <Icona size={24} color="var(--c-accent)" aria-hidden="true" />
+            </div>
+            <div>
+              <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t(`pro.${chiave}`)}</h3>
+              <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t(`pro.${chiave}_sub`)}</p>
+            </div>
           </div>
-          <div>
-            <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_chef')}</h3>
-            <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t('pro.feat_chef_sub')}</p>
-          </div>
-        </div>
-
-        <div className="glass-panel" style={{ padding: '20px', display: 'flex', gap: '16px' }}>
-          <div style={{ background: 'var(--c-bar)', padding: '12px', borderRadius: 'var(--radius-control)', height: 'fit-content' }}>
-            <Users size={24} color="var(--c-muted)" aria-hidden="true" />
-          </div>
-          <div>
-            <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_family')}</h3>
-            <span style={{ fontSize: '0.8125rem', background: 'var(--c-bar)', color: 'var(--c-text)', border: '1px solid var(--c-field)', padding: '2px 10px', borderRadius: 'var(--radius-pill)', fontWeight: 700, marginBottom: '6px', display: 'inline-block' }}>{t('common.coming_soon')}</span>
-            <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t('pro.feat_family_sub')}</p>
-          </div>
-        </div>
+        ))}
 
       </div>
 
@@ -226,7 +223,21 @@ export default function ProUpgradePage() {
         <p style={{ fontSize: '0.8125rem', color: 'var(--c-card-muted)', lineHeight: 1.5, margin: '12px 0 0', textAlign: 'center' }}>
           {t('pro.legal_note', { manage: t('pro.manage') })}{' '}
           <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--c-card-ink)', fontWeight: 700 }}>{t('pro.terms_link')}</a>
+          {' · '}
+          <a href="https://frigoradar.it/privacy" target="_blank" rel="noopener" style={{ color: 'var(--c-card-ink)', fontWeight: 700 }}>{t('auth.privacy')}</a>
         </p>
+        </div>
+      )}
+
+      {/* Prova finita: account, dati (esporta, elimina) ed Esci restano a portata */}
+      {scaduto && (
+        <div style={{ display: 'flex', gap: '12px', marginTop: '20px' }}>
+          <button onClick={onAccount} className="btn-secondary" style={{ flex: 1, fontSize: '0.95rem' }}>
+            <User size={18} aria-hidden="true" /> {t('pro.ended_account')}
+          </button>
+          <button onClick={() => void signOut()} className="btn-secondary" style={{ flex: 1, fontSize: '0.95rem' }}>
+            <LogOut size={18} aria-hidden="true" /> {t('pro.ended_logout')}
+          </button>
         </div>
       )}
 

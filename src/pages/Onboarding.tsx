@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useAuthStore } from '../store/authStore';
-import { ChevronRight, CheckCircle2, Refrigerator, Milk, Package, Beef, ScanBarcode, Receipt, PenLine, BellRing, Mail, Loader2 } from 'lucide-react';
+import { ChevronRight, CheckCircle2, Refrigerator, Milk, Package, Beef, ScanBarcode, PenLine, BellRing, Mail, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/config';
+import { nienteAcquisto } from '../lib/nativeApp';
 
 // Tre schermate e basta: cosa fa l'app, come entra il primo prodotto, come
 // arrivano gli avvisi. Prima erano 6 slide + un tour di 6 passi sulla Dashboard.
@@ -38,8 +39,9 @@ const SLIDES = [
   {
     id: 'add',
     visual: (
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', alignItems: 'start', minHeight: '160px', gap: '8px', paddingTop: '12px' }}>
-        {([[ScanBarcode, 'demo_barcode'], [Receipt, 'demo_photo'], [PenLine, 'demo_manual']] as const).map(([Icona, chiave]) => (
+      // Solo cio' che e' per tutti: foto e scontrino con l'AI sono del PRO
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', alignItems: 'start', minHeight: '160px', gap: '8px', paddingTop: '12px' }}>
+        {([[ScanBarcode, 'demo_barcode'], [PenLine, 'demo_manual']] as const).map(([Icona, chiave]) => (
           <div key={chiave} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', textAlign: 'center' }}>
             <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '72px', height: '72px', borderRadius: 'var(--radius-pill)', background: 'var(--c-bar)', color: 'var(--c-accent)' }}>
               <Icona size={32} />
@@ -159,6 +161,12 @@ export default function Onboarding() {
           <p style={{ margin: 0, color: 'var(--c-muted)', fontSize: '1.05rem', lineHeight: '1.5' }}>
             {t(`onboarding.${slide.id}_desc`)}
           </p>
+          {/* Sul web la prova e il prezzo si dicono subito, non a prova finita */}
+          {isLast && !nienteAcquisto() && (
+            <p style={{ margin: '16px 0 0', color: 'var(--c-text)', fontSize: '0.95rem', lineHeight: '1.5' }}>
+              {t('onboarding.trial_note')}
+            </p>
+          )}
         </div>
 
         {/* CTA Button */}
