@@ -58,7 +58,7 @@ export default function FeedbackPage() {
     return (
       <div style={wrap}>
         <div style={{ ...card, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
-          <CheckCircle2 size={48} color="var(--c-brand)" />
+          <CheckCircle2 size={48} color="var(--c-brand)" aria-hidden="true" />
           <h1 style={{ margin: 0, fontSize: '1.4rem' }}>{t('feedback.thanks')}</h1>
           <p style={{ margin: 0, color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {t('feedback.thanks_sub')}
@@ -72,7 +72,7 @@ export default function FeedbackPage() {
     <div style={wrap}>
       <form onSubmit={invia} style={card}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-          <MessageSquareHeart size={32} color="var(--c-accent)" />
+          <MessageSquareHeart size={32} color="var(--c-accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
           <div>
             <h1 style={{ margin: 0, fontSize: '1.4rem' }}>{t('feedback.title')}</h1>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
@@ -84,6 +84,7 @@ export default function FeedbackPage() {
         <label htmlFor="fb-phone" style={etichetta}>{t('feedback.phone')}</label>
         <input
           id="fb-phone"
+          className="input-field"
           style={campo}
           placeholder={t('feedback.phone_placeholder')}
           value={risposte.telefono || ''}
@@ -101,14 +102,17 @@ export default function FeedbackPage() {
                     key={s}
                     type="button"
                     onClick={() => set(q, scelto ? '' : s)}
+                    aria-pressed={scelto}
                     style={{
-                      padding: '9px 14px',
-                      borderRadius: '999px',
-                      fontSize: '0.85rem',
+                      padding: '9px 16px',
+                      minHeight: '44px',
+                      borderRadius: 'var(--radius-pill)',
+                      fontSize: '0.875rem',
+                      fontWeight: scelto ? 700 : 600,
                       cursor: 'pointer',
-                      border: scelto ? '1px solid var(--c-accent)' : '1px solid var(--c-rule)',
-                      background: scelto ? 'var(--c-surface)' : 'transparent',
-                      color: scelto ? 'var(--c-accent)' : 'var(--text-muted)',
+                      border: scelto ? '1px solid var(--c-accent)' : '1px solid var(--c-field)',
+                      background: scelto ? 'var(--c-accent)' : 'transparent',
+                      color: scelto ? 'var(--c-accent-ink)' : 'var(--c-text)',
                     }}
                   >
                     {t(`feedback.choice_${s}`)}
@@ -124,7 +128,8 @@ export default function FeedbackPage() {
             <label htmlFor={`fb-${q}`} style={etichetta}>{t(`feedback.q_${q}`)}</label>
             <textarea
               id={`fb-${q}`}
-              style={{ ...campo, minHeight: '90px', resize: 'vertical', fontFamily: 'inherit' }}
+              className="input-field"
+              style={{ ...campo, minHeight: '90px', resize: 'vertical' }}
               maxLength={MAX}
               placeholder={t(`feedback.ph_${q}`)}
               value={risposte[q] || ''}
@@ -141,16 +146,18 @@ export default function FeedbackPage() {
                 key={n}
                 type="button"
                 onClick={() => setVoto(voto === n ? 0 : n)}
+                aria-pressed={voto === n}
+                className="num"
                 style={{
                   flex: 1,
                   padding: '12px 0',
-                  borderRadius: '12px',
-                  fontSize: '1.1rem',
-                  fontWeight: 700,
+                  minHeight: '48px',
+                  borderRadius: 'var(--radius-control)',
+                  fontSize: '1.25rem',
                   cursor: 'pointer',
-                  border: voto === n ? '1px solid var(--c-accent)' : '1px solid var(--c-rule)',
-                  background: voto === n ? 'var(--c-surface)' : 'transparent',
-                  color: voto === n ? 'var(--c-accent)' : 'var(--text-muted)',
+                  border: voto === n ? '1px solid var(--c-accent)' : '1px solid var(--c-field)',
+                  background: voto === n ? 'var(--c-accent)' : 'transparent',
+                  color: voto === n ? 'var(--c-accent-ink)' : 'var(--c-text)',
                 }}
               >
                 {n}
@@ -163,6 +170,7 @@ export default function FeedbackPage() {
           <label htmlFor="fb-email" style={etichetta}>{t('feedback.email')}</label>
           <input
             id="fb-email"
+            className="input-field"
             style={campo}
             type="email"
             placeholder="mario@email.com"
@@ -172,7 +180,7 @@ export default function FeedbackPage() {
         </div>
 
         {errore && (
-          <div style={{ padding: '12px', borderRadius: '10px', background: 'var(--c-bar)', color: 'var(--c-text)', fontSize: '0.9rem' }}>
+          <div style={{ padding: '12px 14px', borderRadius: 'var(--radius-control)', background: 'var(--c-bar)', border: '1px solid var(--c-field)', color: 'var(--c-text)', fontSize: '0.9rem' }}>
             {errore}
           </div>
         )}
@@ -180,16 +188,13 @@ export default function FeedbackPage() {
         <button
           type="submit"
           disabled={loading}
-          style={{
-            width: '100%', padding: '16px', borderRadius: '14px', border: 'none',
-            background: 'var(--c-accent)', color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 800,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer',
-          }}
+          className="btn-primary"
+          style={{ width: '100%', padding: '16px', fontWeight: 800 }}
         >
-          {loading ? <Loader2 size={20} className="animate-spin" /> : <><Send size={18} /> {t('feedback.send')}</>}
+          {loading ? <Loader2 size={20} className="animate-spin" /> : <><Send size={18} aria-hidden="true" /> {t('feedback.send')}</>}
         </button>
 
-        <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center' }}>
+        <p style={{ margin: 0, fontSize: '0.8125rem', color: 'var(--text-muted)', textAlign: 'center' }}>
           {t('feedback.footer')}{' '}
           <a href="https://frigoradar.it/privacy" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('auth.privacy')}</a>
         </p>
@@ -200,7 +205,7 @@ export default function FeedbackPage() {
 
 const wrap: React.CSSProperties = {
   minHeight: '100dvh', padding: '24px 16px 60px', display: 'flex', justifyContent: 'center',
-  color: 'var(--c-text)', background: 'var(--c-surface)',
+  color: 'var(--c-text)', background: 'var(--c-bg)',
 };
 
 const card: React.CSSProperties = {
@@ -208,11 +213,10 @@ const card: React.CSSProperties = {
 };
 
 const etichetta: React.CSSProperties = {
-  display: 'block', marginBottom: '8px', fontSize: '0.95rem', fontWeight: 600,
+  display: 'block', marginBottom: '8px', fontSize: '0.95rem', fontWeight: 700,
 };
 
+// aspetto da .input-field (index.css): qui solo la larghezza
 const campo: React.CSSProperties = {
-  width: '100%', padding: '13px 14px', borderRadius: '12px', fontSize: '0.95rem',
-  background: 'var(--c-surface)', border: '1px solid var(--c-rule)', color: 'var(--c-text)',
-  boxSizing: 'border-box',
+  width: '100%', boxSizing: 'border-box',
 };

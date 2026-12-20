@@ -20,25 +20,24 @@ export default function PendingRecipeBanner() {
           top: '20px',
           left: '20px',
           right: '20px',
-          background: 'var(--c-brand)',
-          backdropFilter: 'blur(10px)',
-          borderRadius: '16px',
+          background: 'var(--c-bar)',
+          border: '1px solid var(--c-rule)',
+          borderRadius: 'var(--radius-card)',
           padding: '16px',
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          boxShadow: 'none',
+          boxShadow: 'var(--shadow-card)',
           zIndex: 90,
-          cursor: 'pointer',
-          animation: 'slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+          cursor: 'pointer'
         }}
       >
-        <div style={{ background: 'var(--c-bar)', padding: '10px', borderRadius: '50%', display: 'flex' }}>
-          <UtensilsCrossed size={20} color="var(--c-accent-ink)" />
+        <div style={{ background: 'var(--c-accent)', padding: '10px', borderRadius: '50%', display: 'flex', flexShrink: 0 }}>
+          <UtensilsCrossed size={20} color="var(--c-accent-ink)" aria-hidden="true" />
         </div>
         <div style={{ flex: 1 }}>
-          <h4 style={{ margin: 0, color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 700 }}>{t('cook.title')}</h4>
-          <p style={{ margin: 0, color: 'var(--c-accent-ink)', fontSize: '0.85rem', fontWeight: 500 }}>
+          <h4 style={{ margin: 0, color: 'var(--c-text)', fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 800 }}>{t('cook.title')}</h4>
+          <p style={{ margin: 0, color: 'var(--c-muted)', fontSize: '0.875rem', fontWeight: 500 }}>
             {t('cook.banner_sub', { title: pendingRecipe.title })}
           </p>
         </div>

@@ -37,16 +37,16 @@ export default function InvitoNotifiche() {
   };
 
   return (
-    <div role="region" aria-label={t('push_invite.title')} style={{ background: 'var(--c-bg)', borderBottom: '1px solid var(--c-rule)', padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--c-text)', flexShrink: 0, zIndex: 999 }}>
+    <div role="region" aria-label={t('push_invite.title')} style={{ background: 'var(--c-bar)', borderBottom: '1px solid var(--c-rule)', padding: '10px 16px', display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--c-text)', flexShrink: 0, zIndex: 999 }}>
       <Bell size={22} color="var(--c-accent)" aria-hidden="true" style={{ flexShrink: 0 }} />
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('push_invite.title')}</div>
-        <div style={{ fontSize: '0.78rem', opacity: 0.8 }}>{t('push_invite.sub')}</div>
+        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '0.95rem' }}>{t('push_invite.title')}</div>
+        <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>{t('push_invite.sub')}</div>
       </div>
-      <button onClick={chiudi} disabled={attendo} style={{ background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '0.85rem', padding: '10px 6px', cursor: 'pointer' }}>
+      <button onClick={chiudi} disabled={attendo} style={{ background: 'transparent', border: '1px solid var(--c-field)', borderRadius: 'var(--radius-control)', color: 'var(--c-text)', fontSize: '0.875rem', fontWeight: 600, padding: '10px 12px', minHeight: '44px', flexShrink: 0, cursor: 'pointer' }}>
         {t('push_invite.later')}
       </button>
-      <button onClick={attiva} disabled={attendo} style={{ background: 'var(--c-accent)', color: 'var(--c-accent-ink)', border: 'none', borderRadius: '20px', fontWeight: 700, fontSize: '0.85rem', padding: '10px 14px', cursor: 'pointer' }}>
+      <button onClick={attiva} disabled={attendo} style={{ background: 'var(--c-accent)', color: 'var(--c-accent-ink)', border: 'none', borderRadius: 'var(--radius-control)', fontWeight: 700, fontSize: '0.875rem', padding: '10px 14px', minHeight: '44px', flexShrink: 0, cursor: 'pointer' }}>
         {t('push_invite.yes')}
       </button>
     </div>

@@ -12,12 +12,12 @@ export default function EliminaAccountPage() {
   return (
     <div style={{
       minHeight: '100dvh', padding: '32px 16px 60px', display: 'flex', justifyContent: 'center',
-      color: 'var(--c-text)', background: 'var(--c-surface)',
+      color: 'var(--c-text)', background: 'var(--c-bg)',
     }}>
       <div style={{ width: '100%', maxWidth: '620px', lineHeight: 1.6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-          <Trash2 size={30} color="var(--c-accent)" />
-          <h1 style={{ margin: 0, fontSize: '1.5rem' }}>{t('delete_account.title')}</h1>
+          <Trash2 size={30} color="var(--c-text)" aria-hidden="true" style={{ flexShrink: 0 }} />
+          <h1 style={{ margin: 0, fontSize: '1.6rem' }}>{t('delete_account.title')}</h1>
         </div>
 
         <h2 style={h2}>{t('delete_account.in_app')}</h2>
@@ -38,7 +38,7 @@ export default function EliminaAccountPage() {
         <p style={p}><Trans i18nKey="delete_account.kept_text" components={tx} /></p>
 
         <p style={{ ...p, marginTop: '32px', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-          <Mail size={14} style={{ verticalAlign: 'middle', marginRight: '6px' }} />
+          <Mail size={14} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: '6px' }} />
           {t('delete_account.doubts')} {MAIL} ·
           {' '}<a href="https://frigoradar.it/privacy" style={a}>{t('delete_account.privacy')}</a>
         </p>
@@ -47,6 +47,6 @@ export default function EliminaAccountPage() {
   );
 }
 
-const h2: React.CSSProperties = { fontSize: '1.05rem', marginTop: '28px', marginBottom: '8px', color: 'var(--c-accent)' };
+const h2: React.CSSProperties = { fontSize: '1.15rem', marginTop: '28px', marginBottom: '8px', color: 'var(--c-text)' };
 const p: React.CSSProperties = { margin: 0, color: 'var(--text-muted)' };
 const a: React.CSSProperties = { color: 'var(--c-accent)' };

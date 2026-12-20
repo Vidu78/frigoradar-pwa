@@ -103,18 +103,19 @@ export default function ProUpgradePage() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))', minHeight: '100%', color: 'var(--c-text)', background: 'var(--c-surface)' }}>
+    <div style={{ padding: '20px', paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))', minHeight: '100%', color: 'var(--c-text)', background: 'var(--c-bg)' }}>
       
       {/* HEADER */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
         <button 
           onClick={() => navigate(-1)} 
-          style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+          aria-label={t('common.back')}
+          className="icon-button"
         >
-          <ChevronLeft size={24} />
+          <ChevronLeft size={24} aria-hidden="true" />
         </button>
         <div>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0, color: 'var(--c-accent)', textShadow: 'none' }}>{t('pro.title')}</h1>
+          <h1 style={{ fontSize: '1.8rem', margin: 0, color: 'var(--c-text)' }}>{t('pro.title')}</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>{t('pro.subtitle')}</p>
         </div>
       </div>
@@ -122,12 +123,11 @@ export default function ProUpgradePage() {
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
         <div style={{ 
           width: '80px', height: '80px', borderRadius: '50%', background: 'var(--c-accent)', 
-          display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px auto',
-          boxShadow: 'none'
+          display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px auto'
         }}>
-          <Star size={40} color="var(--c-accent-ink)" />
+          <Star size={40} color="var(--c-accent-ink)" aria-hidden="true" />
         </div>
-        <h2 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>{t('pro.headline')}</h2>
+        <h2 style={{ fontSize: '1.6rem', marginBottom: '8px' }}>{t('pro.headline')}</h2>
         <p style={{ color: 'var(--text-muted)', lineHeight: '1.5', maxWidth: '300px', margin: '0 auto' }}>
           {t('pro.headline_sub')}
         </p>
@@ -136,9 +136,9 @@ export default function ProUpgradePage() {
       {/* FEATURES */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
         
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid var(--c-rule)' }}>
-          <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
-            <Sparkles size={24} color="var(--c-accent)" />
+        <div className="glass-panel" style={{ padding: '20px', display: 'flex', gap: '16px' }}>
+          <div style={{ background: 'var(--c-bar)', padding: '12px', borderRadius: 'var(--radius-control)', height: 'fit-content' }}>
+            <Sparkles size={24} color="var(--c-accent)" aria-hidden="true" />
           </div>
           <div>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_chef')}</h3>
@@ -146,13 +146,13 @@ export default function ProUpgradePage() {
           </div>
         </div>
 
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid var(--c-rule)', opacity: 0.7 }}>
-          <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
-            <Users size={24} color="var(--c-accent)" />
+        <div className="glass-panel" style={{ padding: '20px', display: 'flex', gap: '16px' }}>
+          <div style={{ background: 'var(--c-bar)', padding: '12px', borderRadius: 'var(--radius-control)', height: 'fit-content' }}>
+            <Users size={24} color="var(--c-muted)" aria-hidden="true" />
           </div>
           <div>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_family')}</h3>
-            <span style={{ fontSize: '0.7rem', background: 'var(--c-accent)', color: 'var(--c-accent-ink)', padding: '2px 6px', borderRadius: '8px', fontWeight: 700, marginBottom: '4px', display: 'inline-block' }}>{t('common.coming_soon')}</span>
+            <span style={{ fontSize: '0.8125rem', background: 'var(--c-bar)', color: 'var(--c-text)', border: '1px solid var(--c-field)', padding: '2px 10px', borderRadius: 'var(--radius-pill)', fontWeight: 700, marginBottom: '6px', display: 'inline-block' }}>{t('common.coming_soon')}</span>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t('pro.feat_family_sub')}</p>
           </div>
         </div>
@@ -168,9 +168,9 @@ export default function ProUpgradePage() {
           </p>
         </div>
       ) : isPro ? (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '24px', background: 'var(--c-surface)', borderRadius: '20px', border: '1px solid var(--c-rule)' }}>
-          <CheckCircle2 size={40} color="var(--c-brand)" />
-          <h3 style={{ margin: 0, color: 'var(--c-brand)' }}>{t('pro.already_pro')}</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '24px', background: 'var(--c-surface)', borderRadius: 'var(--radius-card)' }}>
+          <CheckCircle2 size={40} color="var(--c-brand)" aria-hidden="true" />
+          <h3 style={{ margin: 0, fontSize: '1.25rem', color: 'var(--c-text)' }}>{t('pro.already_pro')}</h3>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'center' }}>
             {t('pro.already_pro_sub')}
           </p>
@@ -178,45 +178,36 @@ export default function ProUpgradePage() {
           {!niente_acquisto && <button
             onClick={apriGestione}
             disabled={loading}
-            style={{
-              marginTop: '8px', width: '100%', padding: '14px', borderRadius: '14px',
-              border: '1px solid var(--c-rule)', background: 'transparent',
-              color: 'var(--c-text)', fontSize: '0.95rem', fontWeight: 600,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer'
-            }}
+            className="btn-secondary"
+            style={{ marginTop: '8px', width: '100%', background: 'transparent', fontSize: '0.95rem' }}
           >
-            <Settings size={18} /> {t('pro.manage')}
+            <Settings size={18} aria-hidden="true" /> {t('pro.manage')}
           </button>}
           <button
             onClick={() => navigate('/')}
-            style={{
-              marginTop: '8px', width: '100%', padding: '16px', borderRadius: '14px', border: 'none',
-              background: 'var(--c-brand)', color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 800,
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer'
-            }}
+            className="btn-primary"
+            style={{ marginTop: '8px', width: '100%', fontWeight: 800 }}
           >
-            <Home size={20} /> {t('pro.back_to_fridge')}
+            <Home size={20} aria-hidden="true" /> {t('pro.back_to_fridge')}
           </button>
         </div>
       ) : niente_acquisto ? (
-        <div style={{ padding: '20px', background: 'var(--c-surface)', borderRadius: '20px', border: '1px solid var(--c-rule)', textAlign: 'center' }}>
+        <div style={{ padding: '20px', background: 'var(--c-surface)', borderRadius: 'var(--radius-card)', textAlign: 'center' }}>
           <p style={{ margin: 0, color: 'var(--text-muted)', lineHeight: '1.5' }}>
             {t('pro.unavailable')}
           </p>
         </div>
       ) : (
-        <>
+        // Cartellino del prezzo: cartoncino chiaro, prezzi in Gabarito
+        <div className="card-paper" style={{ padding: '20px' }}>
         <button 
           onClick={() => handleUpgrade('mensile')}
           disabled={loading}
+          className="btn-primary"
           style={{
-            width: '100%', padding: '18px', borderRadius: '16px', border: 'none',
-            background: 'var(--c-accent)',
-            color: 'var(--c-accent-ink)', fontSize: '1.1rem', fontWeight: 800,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-            cursor: 'pointer', boxShadow: 'none',
-            transition: 'transform 0.2s',
-            transform: loading ? 'scale(0.98)' : 'scale(1)'
+            width: '100%', padding: '18px', minHeight: '60px',
+            border: '2px solid var(--c-accent-ink)',
+            fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontWeight: 800
           }}
         >
           {loading ? <Loader2 size={24} className="animate-spin" /> : t('pro.cta_monthly')}
@@ -225,18 +216,18 @@ export default function ProUpgradePage() {
           onClick={() => handleUpgrade('annuale')}
           disabled={loading}
           style={{
-            width: '100%', marginTop: '12px', padding: '12px', borderRadius: '12px',
-            border: '1px solid var(--c-rule)', background: 'transparent',
-            color: 'var(--c-accent)', fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer'
+            width: '100%', marginTop: '12px', padding: '12px', minHeight: '48px', borderRadius: 'var(--radius-control)',
+            border: '1px solid var(--c-card-muted)', background: 'transparent',
+            color: 'var(--c-card-ink)', fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 800, cursor: 'pointer'
           }}
         >
           {t('pro.cta_yearly')}
         </button>
-        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: '12px 0 0', textAlign: 'center' }}>
+        <p style={{ fontSize: '0.8125rem', color: 'var(--c-card-muted)', lineHeight: 1.5, margin: '12px 0 0', textAlign: 'center' }}>
           {t('pro.legal_note', { manage: t('pro.manage') })}{' '}
-          <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('pro.terms_link')}</a>
+          <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--c-card-ink)', fontWeight: 700 }}>{t('pro.terms_link')}</a>
         </p>
-        </>
+        </div>
       )}
 
     </div>

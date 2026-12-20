@@ -26,10 +26,11 @@ export default function OfflineBanner() {
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9998,
       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
       padding: 'calc(env(safe-area-inset-top, 0px) + 8px) 16px 8px',
-      background: 'var(--c-accent)', color: 'var(--c-accent-ink)',
-      fontSize: '0.8rem', fontWeight: 600
+      background: 'var(--c-bar)', color: 'var(--c-text)',
+      borderBottom: '1px solid var(--c-rule)',
+      fontSize: '0.8125rem', fontWeight: 600
     }}>
-      <WifiOff size={16} aria-hidden="true" />
+      <WifiOff size={16} aria-hidden="true" color="var(--c-accent)" style={{ flexShrink: 0 }} />
       <span>{t('common.offline')}</span>
     </div>
   );

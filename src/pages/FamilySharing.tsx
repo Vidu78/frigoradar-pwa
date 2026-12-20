@@ -149,11 +149,11 @@ export default function FamilySharing() {
   if (session?.user?.is_anonymous) {
     return (
       <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', color: 'var(--c-text)', maxWidth: '600px', margin: '0 auto' }}>
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', textAlign: 'center' }}>
-          <Users color="var(--c-accent)" size={32} />
+        <div className="glass-panel" style={{ padding: '20px', textAlign: 'center' }}>
+          <Users color="var(--c-accent)" size={32} aria-hidden="true" />
           <h2 style={{ margin: '12px 0 8px' }}>{t('auth.account_needed')}</h2>
           <p style={{ color: 'var(--text-muted)', margin: '0 0 16px' }}>{t('auth.account_needed_msg')}</p>
-          <Link to="/auth" className="btn-primary" style={{ display: 'block', padding: '12px', textDecoration: 'none' }}>{t('auth.guest_signin')}</Link>
+          <Link to="/auth" className="btn-primary" style={{ textDecoration: 'none' }}>{t('auth.guest_signin')}</Link>
         </div>
       </div>
     );
@@ -163,11 +163,11 @@ export default function FamilySharing() {
     <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', color: 'var(--c-text)', maxWidth: '600px', margin: '0 auto' }}>
       {/* HEADER */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '28px' }}>
-        <div style={{ width: '52px', height: '52px', borderRadius: '18px', background: 'var(--c-surface)', border: '1px solid var(--c-rule)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Users color="var(--c-accent)" size={28} />
+        <div style={{ width: '52px', height: '52px', borderRadius: 'var(--radius-control)', background: 'var(--c-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          <Users color="var(--c-accent)" size={28} aria-hidden="true" />
         </div>
         <div>
-          <h1 style={{ fontSize: '24px', margin: 0, fontWeight: 800, letterSpacing: '-0.5px' }}>{t('family.title')}</h1>
+          <h1 style={{ fontSize: '26px', margin: 0 }}>{t('family.title')}</h1>
           <p style={{ margin: '4px 0 0 0', color: 'var(--c-muted)', fontSize: '13px' }}>
             {t('family.subtitle')}
           </p>
@@ -176,34 +176,33 @@ export default function FamilySharing() {
 
       {/* STATO CONDIVISIONE (solo indicatore: si accende quando qualcuno entra col codice) */}
       <div style={{
-        background: 'var(--c-scrim)',
-        border: sharedOn ? '1px solid var(--c-rule)' : '1px solid var(--c-rule)',
-        borderRadius: '24px',
+        background: 'var(--c-surface)',
+        border: sharedOn ? '2px solid var(--c-accent)' : '1px solid var(--c-rule)',
+        borderRadius: 'var(--radius-card)',
         padding: '20px 24px',
         marginBottom: '24px',
-        boxShadow: sharedOn ? 'none' : 'var(--shadow-card)',
         display: 'flex',
-        alignItems: 'center',
-        transition: 'all 0.3s ease'
+        alignItems: 'center'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <div style={{
             width: '42px',
             height: '42px',
-            borderRadius: '14px',
-            background: sharedOn ? 'var(--c-surface)' : 'var(--c-surface)',
+            borderRadius: 'var(--radius-control)',
+            flexShrink: 0,
+            background: sharedOn ? 'var(--c-accent)' : 'var(--c-bar)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            color: sharedOn ? 'var(--c-accent)' : 'var(--c-muted)'
+            color: sharedOn ? 'var(--c-accent-ink)' : 'var(--c-muted)'
           }}>
-            {sharedOn ? <UserCheck size={22} /> : <Users size={22} />}
+            {sharedOn ? <UserCheck size={22} aria-hidden="true" /> : <Users size={22} aria-hidden="true" />}
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '16px', color: 'var(--c-text)' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '17px', color: 'var(--c-text)' }}>
               {sharedOn ? t('family.sharing_on') : t('family.sharing_off')}
             </div>
-            <div style={{ fontSize: '12px', color: 'var(--c-muted)', marginTop: '2px' }}>
+            <div style={{ fontSize: '13px', color: 'var(--c-muted)', marginTop: '2px' }}>
               {sharedOn ? t('family.sharing_on_sub') : t('family.sharing_off_sub')}
             </div>
           </div>
@@ -216,23 +215,23 @@ export default function FamilySharing() {
           <div style={{
             background: 'var(--c-surface)',
             border: '1px solid var(--c-rule)',
-            borderRadius: '24px',
+            borderRadius: 'var(--radius-card)',
             padding: '24px',
             textAlign: 'center'
           }}>
-            <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '50%', background: 'var(--c-surface)', color: 'var(--c-accent)', marginBottom: '12px' }}>
-              <ShieldCheck size={32} />
+            <div style={{ display: 'inline-flex', padding: '12px', borderRadius: '50%', background: 'var(--c-bar)', color: 'var(--c-accent)', marginBottom: '12px' }}>
+              <ShieldCheck size={32} aria-hidden="true" />
             </div>
-            <h2 style={{ fontSize: '18px', color: 'var(--c-accent)', margin: '0 0 8px 0', fontWeight: 700 }}>{t('family.active_title')}</h2>
+            <h2 style={{ fontSize: '20px', color: 'var(--c-text)', margin: '0 0 8px 0' }}>{t('family.active_title')}</h2>
             <p style={{ color: 'var(--c-muted)', fontSize: '14px', margin: 0, lineHeight: 1.5 }}>
               {t('family.active_sub')}
             </p>
           </div>
 
           {/* PULSANTE PER DISSOCIARE IL FRIGORIFERO */}
-          <div style={{ background: 'var(--c-bar)', border: '1px solid var(--c-field)', borderRadius: '24px', padding: '24px' }}>
-            <h3 style={{ margin: '0 0 8px 0', fontSize: '16px', color: 'var(--c-text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Unlink size={18} /> {t('family.leave_title')}
+          <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: 'var(--radius-card)', padding: '24px' }}>
+            <h3 style={{ margin: '0 0 8px 0', fontSize: '17px', color: 'var(--c-text)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Unlink size={18} aria-hidden="true" /> {t('family.leave_title')}
             </h3>
             <p style={{ color: 'var(--c-muted)', fontSize: '13px', margin: '0 0 18px 0', lineHeight: 1.4 }}>
               {t('family.leave_sub')}
@@ -240,22 +239,8 @@ export default function FamilySharing() {
             <button
               onClick={leaveFamily}
               disabled={loading}
-              style={{
-                width: '100%',
-                padding: '14px',
-                background: 'var(--c-bar)',
-                border: '1px solid var(--c-field)',
-                borderRadius: '16px',
-                color: 'var(--c-text)',
-                fontWeight: 700,
-                fontSize: '15px',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '8px',
-                transition: 'all 0.2s'
-              }}
+              className="btn-secondary"
+              style={{ width: '100%', background: 'transparent', fontSize: '15px' }}
             >
               {loading ? t('family.leaving') : t('family.leave_now')}
             </button>
@@ -265,39 +250,40 @@ export default function FamilySharing() {
         /* SE L'UTENTE È NEL SUO FRIGO PERSONALE */
         <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           {/* SEZIONE 1: INVITA QUALCUNO */}
-          <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: '24px', padding: '24px' }}>
-            <h3 style={{ margin: '0 0 8px 0', fontSize: '16px', fontWeight: 700 }}>{t('family.invite_title')}</h3>
+          <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: 'var(--radius-card)', padding: '24px' }}>
+            <h3 style={{ margin: '0 0 8px 0', fontSize: '17px' }}>{t('family.invite_title')}</h3>
             <p style={{ color: 'var(--c-muted)', fontSize: '14px', margin: '0 0 20px 0', lineHeight: 1.4 }}>
               {t('family.invite_sub')}
             </p>
             
             {inviteCode ? (
               <div style={{ display: 'flex', gap: '12px' }}>
-                <div style={{ flex: 1, background: 'var(--c-scrim)', border: '1px solid var(--c-rule)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', letterSpacing: '2px', fontWeight: 800, color: 'var(--c-accent)' }}>
+                <div className="num" style={{ flex: 1, minWidth: 0, background: 'var(--c-bar)', border: '1px solid var(--c-field)', borderRadius: 'var(--radius-control)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', letterSpacing: '2px', color: 'var(--c-accent)' }}>
                   {inviteCode}
                 </div>
-                <button onClick={copyToClipboard} style={{ width: '52px', background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: '14px', color: 'var(--c-accent)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  {copied ? <Check size={22} color="var(--c-accent)" /> : <Copy size={22} />}
+                <button onClick={copyToClipboard} style={{ width: '52px', height: '52px', flexShrink: 0, background: 'var(--c-accent)', border: 'none', borderRadius: 'var(--radius-control)', color: 'var(--c-accent-ink)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {copied ? <Check size={22} aria-hidden="true" /> : <Copy size={22} aria-hidden="true" />}
                 </button>
               </div>
             ) : (
               <button 
                 onClick={generateInvite}
                 disabled={loading}
-                style={{ width: '100%', padding: '16px', background: 'var(--c-accent)', border: 'none', borderRadius: '16px', color: 'var(--c-accent-ink)', fontWeight: 700, fontSize: '16px', cursor: 'pointer', boxShadow: 'none' }}
+                className="btn-primary"
+                style={{ width: '100%', padding: '16px' }}
               >
                 {t('family.generate_code')}
               </button>
             )}
           </div>
 
-          <div style={{ textAlign: 'center', color: 'var(--c-muted)', fontWeight: 700, fontSize: '12px', letterSpacing: '1px' }}>
+          <div style={{ textAlign: 'center', color: 'var(--c-muted)', fontWeight: 700, fontSize: '13px', letterSpacing: '1px' }}>
             {t('auth.or')}
           </div>
 
           {/* SEZIONE 2: UNISCITI A UN FRIGO */}
-          <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: '24px', padding: '24px' }}>
-            <h3 style={{ margin: '0 0 8px 0', fontSize: '16px', fontWeight: 700 }}>{t('family.join_title')}</h3>
+          <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: 'var(--radius-card)', padding: '24px' }}>
+            <h3 style={{ margin: '0 0 8px 0', fontSize: '17px' }}>{t('family.join_title')}</h3>
             <p style={{ color: 'var(--c-muted)', fontSize: '14px', margin: '0 0 20px 0', lineHeight: 1.4 }}>
               {t('family.join_sub')}
             </p>
@@ -310,14 +296,15 @@ export default function FamilySharing() {
                 aria-label={t('family.code_placeholder')}
                 placeholder={t('family.code_placeholder')}
                 maxLength={10}
-                style={{ flex: 1, background: 'var(--c-scrim)', border: '1px solid var(--c-rule)', borderRadius: '14px', padding: '0 16px', color: 'var(--c-text)', fontSize: '18px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: 700 }}
+                className="input-field"
+                style={{ flex: 1, minWidth: 0, padding: '0 16px', fontSize: '18px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: 700 }}
               />
               <button 
                 onClick={joinFamily}
                 disabled={loading || joinCode.length < 6}
-                style={{ width: '52px', height: '52px', background: joinCode.length >= 6 ? 'var(--c-accent)' : 'var(--c-surface)', border: 'none', borderRadius: '14px', color: joinCode.length >= 6 ? 'var(--c-accent-ink)' : 'var(--c-muted)', cursor: joinCode.length >= 6 ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+                style={{ width: '52px', height: '52px', flexShrink: 0, background: joinCode.length >= 6 ? 'var(--c-accent)' : 'transparent', border: joinCode.length >= 6 ? 'none' : '1px solid var(--c-field)', borderRadius: 'var(--radius-control)', color: joinCode.length >= 6 ? 'var(--c-accent-ink)' : 'var(--c-muted)', cursor: joinCode.length >= 6 ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
-                <ArrowRight size={22} />
+                <ArrowRight size={22} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -326,12 +313,12 @@ export default function FamilySharing() {
 
       {/* MESSAGGI DI FEEDBACK */}
       {error && (
-        <div style={{ marginTop: '20px', padding: '14px 18px', background: 'var(--c-bar)', border: '1px solid var(--c-field)', borderRadius: '16px', color: 'var(--c-text)', fontSize: '14px', textAlign: 'center' }}>
+        <div style={{ marginTop: '20px', padding: '14px 18px', background: 'var(--c-bar)', border: '1px solid var(--c-field)', borderRadius: 'var(--radius-control)', color: 'var(--c-text)', fontSize: '14px', textAlign: 'center' }}>
           {error}
         </div>
       )}
       {success && (
-        <div style={{ marginTop: '20px', padding: '14px 18px', background: 'var(--c-surface)', border: '1px solid var(--c-rule)', borderRadius: '16px', color: 'var(--c-accent)', fontSize: '14px', textAlign: 'center' }}>
+        <div style={{ marginTop: '20px', padding: '14px 18px', background: 'var(--c-surface)', border: '1px solid var(--c-accent)', borderRadius: 'var(--radius-control)', color: 'var(--c-text)', fontSize: '14px', textAlign: 'center' }}>
           {success}
         </div>
       )}
