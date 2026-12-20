@@ -33,7 +33,8 @@
     "show_all": "Tous",
     "no_results": "Aucun produit trouvé.",
     "zone_empty": "Rien dans cette zone.",
-    "none_urgent": "Rien ne va expirer : tout est sous contrôle."
+    "none_urgent": "Rien ne va expirer : tout est sous contrôle.",
+    "empty_hint_free": "Commence ici : <strong>scanne le code-barres</strong> d'un produit, ou ajoute-le à la main avec le +."
   },
   "profile": {
     "title": "Profil",
@@ -41,13 +42,11 @@
     "biometric_desc": "Utilisez l'empreinte digitale ou Face ID pour accéder rapidement et en toute sécurité.",
     "notifications": "Alertes de péremption",
     "family": "Frigo familial",
-    "family_pro": "PRO À VENIR",
     "preferences": "Mes préférences",
     "support": "Aide & Support",
     "settings": "Paramètres",
     "language": "Lingua / Language",
     "logout": "Se déconnecter",
-    "pro_badge": "UTILISATEUR PRO",
     "family_sub": "Partagez avec votre famille",
     "receipts": "Historique des tickets",
     "guide": "Guide d'utilisation",
@@ -216,7 +215,6 @@
     "clear_done": "Supprimer les complétés",
     "items": "articles",
     "done": "complétés",
-    "premium_sub": "Débloquez FrigoRadar PRO pour utiliser la liste de courses intelligente.",
     "to_fridge": "Au frigo",
     "already_have": "Tu en as déjà {{count}} à la maison",
     "already_have_one": "Tu en as déjà un à la maison"
@@ -244,10 +242,8 @@
     "another": "Préparer une autre recette",
     "product": "Produit",
     "ai_image": "Image générée par IA, à titre indicatif",
-    "free_left": "Recettes gratuites restantes cette semaine : {{n}}",
-    "free_used": "Vous avez utilisé la recette gratuite de la semaine",
-    "free_used_sub": "La prochaine sera disponible dès lundi.",
-    "free_pro": "Recettes illimitées avec PRO"
+    "locked_title": "Le Chef IA est inclus dans PRO",
+    "locked_sub": "Il te propose des recettes avec ce qu'il y a dans ton frigo, en commençant par ce qui périme en premier."
   },
   "common": {
     "save": "Sauvegarder",
@@ -274,9 +270,8 @@
     "server_error_msg": "Erreur serveur : {{status}}. {{error}} {{details}}",
     "connection_error": "Erreur de connexion",
     "connection_error_msg": "Vérifiez votre connexion et réessayez.",
-    "coming_soon": "BIENTÔT",
-    "ai_busy": "Service IA occupé",
-    "ai_busy_msg": "L'assistant IA reçoit trop de demandes. Réessayez dans quelques minutes : votre crédit n'a pas été perdu."
+    "ai_busy": "IA indisponible",
+    "ai_busy_msg": "Les fonctions IA sont momentanément indisponibles, réessaie plus tard."
   },
   "app": {
     "install_title": "Installer FrigoRadar",
@@ -291,7 +286,7 @@
   },
   "auth": {
     "welcome_back": "Bon retour ! Connectez-vous pour continuer.",
-    "create_account": "Créez votre compte gratuit.",
+    "create_account": "Crée ton compte.",
     "email": "E-mail",
     "email_placeholder": "ex. marie@email.com",
     "password": "Mot de passe",
@@ -314,8 +309,8 @@
     "guest_name": "Invité",
     "guest_signin": "Se connecter ou créer un compte",
     "guest_hint": "Vous utilisez FrigoRadar sans compte. Créez-en un pour garder vos données et les utiliser sur d'autres appareils.",
-    "account_needed": "Un compte gratuit est nécessaire",
-    "account_needed_msg": "Les fonctions IA et le frigo partagé sont liés à votre compte. Créez-le gratuitement en quelques secondes : les produits déjà ajoutés sont conservés.",
+    "account_needed": "Un compte est nécessaire",
+    "account_needed_msg": "L'abonnement PRO et le frigo partagé sont liés à ton compte. Crée-le en quelques secondes : les produits déjà ajoutés sont conservés.",
     "legal_pre": "En continuant, vous acceptez les",
     "terms": "Conditions d'utilisation",
     "legal_mid": "et confirmez avoir lu notre",
@@ -333,14 +328,14 @@
     "intro_desc": "FrigoRadar se souvient de ce que vous avez chez vous et de sa date de péremption, pour l'utiliser avant de devoir le jeter.",
     "add_badge": "Premier produit",
     "add_title": "Ajoutez votre premier produit",
-    "add_desc": "Touchez le + en bas : scannez le code-barres, photographiez le produit ou le ticket, ou saisissez-le à la main.",
+    "add_desc": "Touche le + en bas : scanne le code-barres ou saisis le produit à la main.",
     "alerts_badge": "Dates de péremption",
     "alerts_title": "On vous prévient avant la péremption",
     "alerts_desc": "Activez les notifications pour recevoir un rappel sur votre téléphone avant la péremption. Par e-mail, vous recevez les produits qui expirent dans 2 jours et, chaque lundi, ceux de la semaine. Vous pouvez les désactiver à tout moment.",
-    "demo_photo": "PHOTO",
     "demo_manual": "À LA MAIN",
     "demo_alert": "Lait : expire dans 2 jours",
-    "demo_weekly": "Chaque lundi : ce qui expire cette semaine"
+    "demo_weekly": "Chaque lundi : ce qui expire cette semaine",
+    "trial_note": "Tu as 7 jours d'essai gratuit. Ensuite, FrigoRadar PRO coûte 4,99 €/mois ou 39,99 €/an et comprend les fonctions IA. Rien n'est prélevé automatiquement à la fin de l'essai."
   },
   "categories": {
     "meat": "Viandes et charcuterie",
@@ -499,15 +494,11 @@
   },
   "pro": {
     "title": "FrigoRadar PRO",
-    "subtitle": "Libérez tout le potentiel",
+    "subtitle": "Toute l'appli, avec l'IA",
     "headline": "Moins de gaspillage, moins de stress",
-    "headline_sub": "Passez à FrigoRadar PRO et laissez l'IA gérer votre cuisine.",
+    "headline_sub": "FrigoRadar PRO comprend toute l'appli et les fonctions IA : photos des produits, tickets de caisse et recettes avec ce qu'il y a dans ton frigo.",
     "feat_chef": "Chef IA (vide-frigo)",
     "feat_chef_sub": "Recettes instantanées à partir des ingrédients qui vont périmer.",
-    "feat_shopping": "Courses intelligentes",
-    "feat_shopping_sub": "Remplit la liste de courses automatiquement et déplace les produits au frigo d'un geste.",
-    "feat_family": "Partage familial",
-    "feat_family_sub": "Synchronisez le frigo en temps réel avec votre partenaire ou vos colocataires.",
     "activating": "Paiement reçu, activation de votre PRO...",
     "already_pro": "Vous êtes déjà PRO !",
     "already_pro_sub": "Depuis « Gérer l'abonnement » vous pouvez passer du mensuel à l'annuel, changer de carte ou résilier.",
@@ -520,14 +511,28 @@
     "checkout_error": "Impossible d'ouvrir le paiement. Réessayez plus tard.",
     "almost_ready": "Presque prêt",
     "legal_note": "4,99 €/mois ou 39,99 €/an. L'abonnement se renouvelle automatiquement au même prix jusqu'à sa résiliation ; vous pouvez le résilier à tout moment depuis « {{manage}} ».",
-    "terms_link": "Conditions d'utilisation"
+    "terms_link": "Conditions d'utilisation",
+    "feat_app": "Toute l'appli",
+    "feat_app_sub": "Frigo et dates de péremption avec notifications, code-barres, liste de courses avec les promos, cartes de fidélité et frigo partagé avec la famille.",
+    "feat_scan": "Photos et tickets avec l'IA",
+    "feat_scan_sub": "Photographie un produit ou ton ticket de caisse : l'IA lit les noms et les dates de péremption.",
+    "ended_title": "Ton essai gratuit est terminé",
+    "ended_sub": "Pour continuer à utiliser FrigoRadar, passe à PRO. Tes données restent enregistrées : produits, listes et cartes sont là dès que tu t'abonnes.",
+    "ended_account": "Compte et données",
+    "ended_logout": "Se déconnecter",
+    "trial_left": "Essai gratuit : encore {{count}} jours",
+    "trial_left_one": "Essai gratuit : encore 1 jour",
+    "trial_left_other": "Essai gratuit : encore {{count}} jours",
+    "trial_cta": "Passer à PRO",
+    "discover": "Découvrir PRO",
+    "ai_title": "Fonction PRO",
+    "ai_msg": "Les photos IA, les tickets et les recettes du Chef IA sont inclus dans FrigoRadar PRO : 4,99 €/mois ou 39,99 €/an, résiliable à tout moment.",
+    "ai_store": "Les fonctions IA ne sont pas disponibles dans cette version de l'appli.",
+    "status_active": "Abonnement actif",
+    "status_off": "Inactif"
   },
   "credits": {
-    "title": "Crédits IA épuisés",
-    "exhausted": "Vous avez utilisé tous vos crédits IA de la semaine.",
-    "body": "Vous pouvez continuer à ajouter des produits par code-barres ou à la main : sans limite. Avec PRO, scans et recettes sont illimités.",
-    "discover_pro": "Découvrir PRO",
-    "continue_free": "Continuer gratuitement",
+    "title": "Limite quotidienne atteinte",
     "daily_cap": "Vous avez atteint la limite IA du jour. Réessayez demain : le code-barres et la saisie manuelle restent sans limite."
   },
   "feedback": {

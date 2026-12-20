@@ -33,7 +33,8 @@
     "show_all": "Todos",
     "no_results": "No se ha encontrado ningún producto.",
     "zone_empty": "No hay nada en esta zona.",
-    "none_urgent": "Nada a punto de caducar: todo bajo control."
+    "none_urgent": "Nada a punto de caducar: todo bajo control.",
+    "empty_hint_free": "Empieza aquí: <strong>escanea el código de barras</strong> de un producto o añádelo a mano con el +."
   },
   "profile": {
     "title": "Perfil",
@@ -41,13 +42,11 @@
     "biometric_desc": "Usa huella digital o Face ID para acceder rápidamente.",
     "notifications": "Alertas de Vencimiento",
     "family": "Nevera Familiar",
-    "family_pro": "PRO PRÓXIMAMENTE",
     "preferences": "Mis Preferencias",
     "support": "Ayuda y Soporte",
     "settings": "Configuración",
     "language": "Lingua / Language",
     "logout": "Cerrar Sesión",
-    "pro_badge": "USUARIO PRO",
     "family_sub": "Comparte con tu familia",
     "receipts": "Historial de tickets",
     "guide": "Guía de uso",
@@ -216,7 +215,6 @@
     "clear_done": "Eliminar completados",
     "items": "artículos",
     "done": "completados",
-    "premium_sub": "Desbloquea FrigoRadar PRO para usar la lista de la compra inteligente.",
     "to_fridge": "A la nevera",
     "already_have": "Ya tienes {{count}} en casa",
     "already_have_one": "Ya tienes uno en casa"
@@ -244,10 +242,8 @@
     "another": "Preparar otra receta",
     "product": "Producto",
     "ai_image": "Imagen generada con IA, solo orientativa",
-    "free_left": "Recetas gratis que quedan esta semana: {{n}}",
-    "free_used": "Ya usaste la receta gratis de esta semana",
-    "free_used_sub": "La próxima estará disponible a partir del lunes.",
-    "free_pro": "Recetas ilimitadas con PRO"
+    "locked_title": "El Chef IA está incluido en PRO",
+    "locked_sub": "Te propone recetas con lo que tienes en la nevera, empezando por lo que caduca antes."
   },
   "common": {
     "save": "Guardar",
@@ -274,9 +270,8 @@
     "server_error_msg": "Error del servidor: {{status}}. {{error}} {{details}}",
     "connection_error": "Error de conexión",
     "connection_error_msg": "Comprueba la conexión y vuelve a intentarlo.",
-    "coming_soon": "PRÓXIMAMENTE",
-    "ai_busy": "Servicio de IA ocupado",
-    "ai_busy_msg": "El asistente de IA está recibiendo demasiadas solicitudes. Inténtalo de nuevo en unos minutos: no has perdido tu crédito."
+    "ai_busy": "IA no disponible",
+    "ai_busy_msg": "Las funciones de IA no están disponibles en este momento, inténtalo más tarde."
   },
   "app": {
     "install_title": "Instalar FrigoRadar",
@@ -291,7 +286,7 @@
   },
   "auth": {
     "welcome_back": "¡Bienvenido de nuevo! Inicia sesión para continuar.",
-    "create_account": "Crea tu cuenta gratuita.",
+    "create_account": "Crea tu cuenta.",
     "email": "Correo",
     "email_placeholder": "p. ej. maria@email.com",
     "password": "Contraseña",
@@ -314,8 +309,8 @@
     "guest_name": "Invitado",
     "guest_signin": "Inicia sesión o crea una cuenta",
     "guest_hint": "Estás usando FrigoRadar sin cuenta. Crea una para no perder tus datos y usarlos en otros dispositivos.",
-    "account_needed": "Necesitas una cuenta gratuita",
-    "account_needed_msg": "Las funciones de IA y la nevera compartida están vinculadas a tu cuenta. Créala gratis en unos segundos: los productos que ya añadiste se conservan.",
+    "account_needed": "Necesitas una cuenta",
+    "account_needed_msg": "La suscripción PRO y la nevera compartida están vinculadas a tu cuenta. Créala en pocos segundos: los productos que ya añadiste se conservan.",
     "legal_pre": "Al continuar aceptas los",
     "terms": "Términos del servicio",
     "legal_mid": "y confirmas que has leído nuestra",
@@ -333,14 +328,14 @@
     "intro_desc": "FrigoRadar recuerda lo que tienes en casa y cuándo caduca, para que lo uses antes de tener que tirarlo.",
     "add_badge": "Primer producto",
     "add_title": "Añade tu primer producto",
-    "add_desc": "Toca el + de abajo: escanea el código de barras, haz una foto del producto o del tique, o escríbelo a mano.",
+    "add_desc": "Toca el + de abajo: escanea el código de barras o escribe el producto a mano.",
     "alerts_badge": "Caducidades",
     "alerts_title": "Te avisamos antes de que caduque",
     "alerts_desc": "Activa las notificaciones para recibir un aviso en el móvil antes de que caduque. Por email recibes los productos que caducan en 2 días y, cada lunes, los de la semana. Puedes desactivarlas cuando quieras.",
-    "demo_photo": "FOTO",
     "demo_manual": "A MANO",
     "demo_alert": "Leche: caduca en 2 días",
-    "demo_weekly": "Cada lunes: lo que caduca esta semana"
+    "demo_weekly": "Cada lunes: lo que caduca esta semana",
+    "trial_note": "Tienes 7 días de prueba gratuita. Después, FrigoRadar PRO cuesta 4,99 €/mes o 39,99 €/año e incluye las funciones de IA. Al terminar la prueba no se cobra nada automáticamente."
   },
   "categories": {
     "meat": "Carnes y embutidos",
@@ -499,15 +494,11 @@
   },
   "pro": {
     "title": "FrigoRadar PRO",
-    "subtitle": "Desbloquea todo el potencial",
+    "subtitle": "Toda la app, con IA",
     "headline": "Menos desperdicio, menos estrés",
-    "headline_sub": "Pásate a FrigoRadar PRO y deja que la IA gestione tu cocina.",
+    "headline_sub": "FrigoRadar PRO incluye toda la app y las funciones de IA: fotos de productos, tiques y recetas con lo que tienes en la nevera.",
     "feat_chef": "Chef IA (vacía la nevera)",
     "feat_chef_sub": "Recetas instantáneas con los ingredientes que están por caducar.",
-    "feat_shopping": "Compra inteligente",
-    "feat_shopping_sub": "Rellena la lista de la compra automáticamente y pasa los productos a la nevera con un toque.",
-    "feat_family": "Compartir en familia",
-    "feat_family_sub": "Sincroniza la nevera en tiempo real con tu pareja o compañeros de piso.",
     "activating": "Pago recibido, activando tu PRO...",
     "already_pro": "¡Ya eres usuario PRO!",
     "already_pro_sub": "Desde «Gestionar suscripción» puedes pasar de mensual a anual, cambiar de tarjeta o cancelar.",
@@ -520,14 +511,28 @@
     "checkout_error": "No se puede abrir el pago. Inténtalo más tarde.",
     "almost_ready": "Casi listo",
     "legal_note": "4,99 €/mes o 39,99 €/año. La suscripción se renueva automáticamente al mismo precio hasta que la canceles; puedes cancelarla cuando quieras desde «{{manage}}».",
-    "terms_link": "Términos del servicio"
+    "terms_link": "Términos del servicio",
+    "feat_app": "Toda la app",
+    "feat_app_sub": "Nevera y caducidades con notificaciones, código de barras, lista de la compra con ofertas, tarjetas de fidelidad y nevera compartida con la familia.",
+    "feat_scan": "Fotos y tiques con IA",
+    "feat_scan_sub": "Fotografía un producto o el tique de la compra: la IA lee nombres y fechas de caducidad.",
+    "ended_title": "Tu prueba gratuita ha terminado",
+    "ended_sub": "Para seguir usando FrigoRadar, pásate a PRO. Tus datos siguen guardados: productos, listas y tarjetas te esperan en cuanto actives la suscripción.",
+    "ended_account": "Cuenta y datos",
+    "ended_logout": "Cerrar sesión",
+    "trial_left": "Prueba gratuita: quedan {{count}} días",
+    "trial_left_one": "Prueba gratuita: queda 1 día",
+    "trial_left_other": "Prueba gratuita: quedan {{count}} días",
+    "trial_cta": "Pásate a PRO",
+    "discover": "Descubre PRO",
+    "ai_title": "Función PRO",
+    "ai_msg": "Las fotos con IA, los tiques y las recetas del Chef IA están incluidos en FrigoRadar PRO: 4,99 €/mes o 39,99 €/año, cancela cuando quieras.",
+    "ai_store": "Las funciones de IA no están disponibles en esta versión de la app.",
+    "status_active": "Suscripción activa",
+    "status_off": "No activa"
   },
   "credits": {
-    "title": "Créditos IA agotados",
-    "exhausted": "Has agotado los créditos IA de esta semana.",
-    "body": "Puedes seguir añadiendo productos por código de barras o a mano: no tienen límite. Con PRO los escaneos y las recetas son ilimitados.",
-    "discover_pro": "Descubre PRO",
-    "continue_free": "Seguir gratis",
+    "title": "Límite diario alcanzado",
     "daily_cap": "Has alcanzado el límite diario de IA. Inténtalo de nuevo mañana: el código de barras y la entrada manual siguen sin límites."
   },
   "feedback": {

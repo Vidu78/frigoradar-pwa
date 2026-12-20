@@ -33,7 +33,8 @@
     "show_all": "All",
     "no_results": "No products found.",
     "zone_empty": "Nothing in this area.",
-    "none_urgent": "Nothing about to expire: all under control."
+    "none_urgent": "Nothing about to expire: all under control.",
+    "empty_hint_free": "Start here: <strong>scan a product's barcode</strong>, or add it by hand with the +."
   },
   "profile": {
     "title": "Profile",
@@ -41,13 +42,11 @@
     "biometric_desc": "Use fingerprint or Face ID to login faster and securely.",
     "notifications": "Expiration Alerts",
     "family": "Family Fridge",
-    "family_pro": "PRO COMING SOON",
     "preferences": "My Preferences",
     "support": "Help & Support",
     "settings": "App Settings",
     "language": "Lingua / Language",
     "logout": "Log Out",
-    "pro_badge": "PRO USER",
     "family_sub": "Share with your family",
     "receipts": "Receipt history",
     "guide": "User guide",
@@ -216,7 +215,6 @@
     "clear_done": "Remove completed",
     "items": "items",
     "done": "completed",
-    "premium_sub": "Unlock FrigoRadar PRO to use the smart shopping list.",
     "to_fridge": "To fridge",
     "already_have": "You already have {{count}} at home",
     "already_have_one": "You already have one at home"
@@ -244,10 +242,8 @@
     "another": "Make another recipe",
     "product": "Product",
     "ai_image": "AI-generated image, for illustration only",
-    "free_left": "Free recipes left this week: {{n}}",
-    "free_used": "You've used this week's free recipe",
-    "free_used_sub": "Your next one is available from Monday.",
-    "free_pro": "Unlimited recipes with PRO"
+    "locked_title": "The AI Chef is included in PRO",
+    "locked_sub": "It suggests recipes with what's in your fridge, starting with what expires first."
   },
   "common": {
     "save": "Save",
@@ -274,9 +270,8 @@
     "server_error_msg": "Server error: {{status}}. {{error}} {{details}}",
     "connection_error": "Connection error",
     "connection_error_msg": "Check your connection and try again.",
-    "coming_soon": "COMING SOON",
-    "ai_busy": "AI service busy",
-    "ai_busy_msg": "The AI assistant is receiving too many requests. Try again in a few minutes: you have not lost your credit."
+    "ai_busy": "AI unavailable",
+    "ai_busy_msg": "AI features are temporarily unavailable, please try again later."
   },
   "app": {
     "install_title": "Install FrigoRadar",
@@ -291,7 +286,7 @@
   },
   "auth": {
     "welcome_back": "Welcome back! Sign in to continue.",
-    "create_account": "Create your free account.",
+    "create_account": "Create your account.",
     "email": "Email",
     "email_placeholder": "e.g. mario@email.com",
     "password": "Password",
@@ -314,8 +309,8 @@
     "guest_name": "Guest",
     "guest_signin": "Sign in or create account",
     "guest_hint": "You're using FrigoRadar without an account. Create one to keep your data and use it on other devices.",
-    "account_needed": "A free account is needed",
-    "account_needed_msg": "AI features and the shared fridge are tied to your account. Create one for free in a few seconds: the items you already added are kept.",
+    "account_needed": "An account is needed",
+    "account_needed_msg": "The PRO subscription and the shared fridge are tied to your account. Create one in a few seconds: the items you already added are kept.",
     "legal_pre": "By continuing you accept the",
     "terms": "Terms of Service",
     "legal_mid": "and confirm you have read our",
@@ -333,14 +328,14 @@
     "intro_desc": "FrigoRadar remembers what you have at home and when it expires, so you use it before it goes in the bin.",
     "add_badge": "First product",
     "add_title": "Add your first product",
-    "add_desc": "Tap the + at the bottom: scan the barcode, take a photo of the product or the receipt, or type it in.",
+    "add_desc": "Tap the + at the bottom: scan the barcode or type the product in.",
     "alerts_badge": "Expiry dates",
     "alerts_title": "We'll warn you before it expires",
     "alerts_desc": "Turn on notifications to get a reminder on your phone before things expire. By email you get the products expiring in 2 days and, every Monday, the ones expiring that week. You can turn them off at any time.",
-    "demo_photo": "PHOTO",
     "demo_manual": "BY HAND",
     "demo_alert": "Milk: expires in 2 days",
-    "demo_weekly": "Every Monday: what expires this week"
+    "demo_weekly": "Every Monday: what expires this week",
+    "trial_note": "You have a 7-day free trial. After that, FrigoRadar PRO costs €4.99/month or €39.99/year and includes the AI features. Nothing is charged automatically when the trial ends."
   },
   "categories": {
     "meat": "Meat & cold cuts",
@@ -499,15 +494,11 @@
   },
   "pro": {
     "title": "FrigoRadar PRO",
-    "subtitle": "Unlock the full potential",
+    "subtitle": "The whole app, with AI",
     "headline": "Less waste, less stress",
-    "headline_sub": "Go PRO and let the AI run your kitchen.",
+    "headline_sub": "FrigoRadar PRO includes the whole app and the AI features: product photos, receipts and recipes from what's in your fridge.",
     "feat_chef": "AI Chef (empty the fridge)",
     "feat_chef_sub": "Instant recipes based on the ingredients that are about to expire.",
-    "feat_shopping": "Smart Shopping",
-    "feat_shopping_sub": "Fills in your shopping list automatically and moves products to the fridge with one tap.",
-    "feat_family": "Family sharing",
-    "feat_family_sub": "Sync the fridge in real time with your partner or flatmates.",
     "activating": "Payment received, activating your PRO...",
     "already_pro": "You're already a PRO user!",
     "already_pro_sub": "From \"Manage subscription\" you can switch between monthly and yearly, change card or cancel.",
@@ -520,14 +511,28 @@
     "checkout_error": "Can't open the checkout. Please try again later.",
     "almost_ready": "Almost ready",
     "legal_note": "€4.99/month or €39.99/year. The subscription renews automatically at the same price until you cancel it; you can cancel anytime from “{{manage}}”.",
-    "terms_link": "Terms of Service"
+    "terms_link": "Terms of Service",
+    "feat_app": "The whole app",
+    "feat_app_sub": "Fridge and expiry dates with notifications, barcode, shopping list with deals, loyalty cards and a fridge shared with your family.",
+    "feat_scan": "Photos and receipts with AI",
+    "feat_scan_sub": "Snap a product or your shopping receipt: the AI reads names and expiry dates.",
+    "ended_title": "Your free trial has ended",
+    "ended_sub": "To keep using FrigoRadar, go PRO. Your data stays saved: your products, lists and cards are there as soon as you subscribe.",
+    "ended_account": "Account and data",
+    "ended_logout": "Sign out",
+    "trial_left": "Free trial: {{count}} days left",
+    "trial_left_one": "Free trial: 1 day left",
+    "trial_left_other": "Free trial: {{count}} days left",
+    "trial_cta": "Go PRO",
+    "discover": "Discover PRO",
+    "ai_title": "PRO feature",
+    "ai_msg": "AI photos, receipts and AI Chef recipes are included in FrigoRadar PRO: €4.99/month or €39.99/year, cancel anytime.",
+    "ai_store": "AI features are not available in this version of the app.",
+    "status_active": "Subscription active",
+    "status_off": "Not active"
   },
   "credits": {
-    "title": "AI credits used up",
-    "exhausted": "You've used all your AI credits for this week.",
-    "body": "You can keep adding products by barcode or by hand: those have no limits. With PRO, scans and recipes are unlimited.",
-    "discover_pro": "Discover PRO",
-    "continue_free": "Continue for free",
+    "title": "Daily limit reached",
     "daily_cap": "You've reached today's AI limit. Try again tomorrow: barcode and manual entry still work without limits."
   },
   "feedback": {

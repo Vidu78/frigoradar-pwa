@@ -33,7 +33,8 @@
     "show_all": "Tutti",
     "no_results": "Nessun prodotto trovato.",
     "zone_empty": "Niente in questa zona.",
-    "none_urgent": "Niente in scadenza: tutto sotto controllo."
+    "none_urgent": "Niente in scadenza: tutto sotto controllo.",
+    "empty_hint_free": "Inizia da qui: <strong>scansiona il codice a barre</strong> di un prodotto, oppure aggiungilo a mano col +."
   },
   "profile": {
     "title": "Profilo",
@@ -41,13 +42,11 @@
     "biometric_desc": "Usa l'impronta digitale o il Face ID per accedere più rapidamente e in totale sicurezza.",
     "notifications": "Notifiche Scadenza",
     "family": "Frigo di Famiglia",
-    "family_pro": "PRO IN ARRIVO",
     "preferences": "Le mie Preferenze",
     "support": "Aiuto e Supporto",
     "settings": "Impostazioni App",
     "language": "Lingua / Language",
     "logout": "Esci dall'Account",
-    "pro_badge": "UTENTE PRO",
     "family_sub": "Condividi con i familiari",
     "receipts": "Storico scontrini",
     "guide": "Guida all'uso",
@@ -216,7 +215,6 @@
     "clear_done": "Rimuovi completati",
     "items": "prodotti",
     "done": "completati",
-    "premium_sub": "Sblocca FrigoRadar PRO per usare la lista della spesa intelligente.",
     "to_fridge": "In frigo",
     "already_have": "Ne hai già {{count}} in casa",
     "already_have_one": "Ne hai già uno in casa"
@@ -244,10 +242,8 @@
     "another": "Prepara un'altra ricetta",
     "product": "Prodotto",
     "ai_image": "Immagine generata con IA, solo indicativa",
-    "free_left": "Ricette gratis rimaste questa settimana: {{n}}",
-    "free_used": "Hai usato la ricetta gratis di questa settimana",
-    "free_used_sub": "La prossima è disponibile da lunedì.",
-    "free_pro": "Ricette illimitate con PRO"
+    "locked_title": "Lo Chef AI è incluso in PRO",
+    "locked_sub": "Ti propone ricette con quello che hai in frigo, partendo da ciò che scade prima."
   },
   "common": {
     "save": "Salva",
@@ -274,9 +270,8 @@
     "server_error_msg": "Errore del server: {{status}}. {{error}} {{details}}",
     "connection_error": "Errore di connessione",
     "connection_error_msg": "Controlla la rete e riprova.",
-    "coming_soon": "IN ARRIVO",
-    "ai_busy": "Servizio AI occupato",
-    "ai_busy_msg": "L'assistente AI sta ricevendo troppe richieste. Riprova tra qualche minuto: non hai perso il credito."
+    "ai_busy": "AI non disponibile",
+    "ai_busy_msg": "Le funzioni AI sono momentaneamente non disponibili, riprova più tardi."
   },
   "app": {
     "install_title": "Installa FrigoRadar",
@@ -291,7 +286,7 @@
   },
   "auth": {
     "welcome_back": "Bentornato! Accedi per continuare.",
-    "create_account": "Crea il tuo account gratuito.",
+    "create_account": "Crea il tuo account.",
     "email": "Email",
     "email_placeholder": "es. mario@email.com",
     "password": "Password",
@@ -314,8 +309,8 @@
     "guest_name": "Ospite",
     "guest_signin": "Accedi o crea account",
     "guest_hint": "Stai usando FrigoRadar senza account. Creane uno per non perdere i dati e usarli su altri dispositivi.",
-    "account_needed": "Serve un account gratuito",
-    "account_needed_msg": "Le funzioni AI e il frigo condiviso sono legati al tuo account. Crealo gratis in pochi secondi: i prodotti che hai già inserito restano.",
+    "account_needed": "Serve un account",
+    "account_needed_msg": "L'abbonamento PRO e il frigo condiviso sono legati al tuo account. Crealo in pochi secondi: i prodotti che hai già inserito restano.",
     "legal_pre": "Continuando accetti i",
     "terms": "Termini di servizio",
     "legal_mid": "e confermi di aver letto la nostra",
@@ -333,14 +328,14 @@
     "intro_desc": "FrigoRadar ricorda cosa hai in casa e quando scade, così lo usi prima di doverlo buttare.",
     "add_badge": "Primo prodotto",
     "add_title": "Aggiungi il primo prodotto",
-    "add_desc": "Tocca il + in basso: scansiona il codice a barre, fotografa il prodotto o lo scontrino, oppure scrivilo a mano.",
+    "add_desc": "Tocca il + in basso: scansiona il codice a barre o scrivi il prodotto a mano.",
     "alerts_badge": "Scadenze",
     "alerts_title": "Ti avvisiamo prima che scada",
     "alerts_desc": "Attiva le notifiche per un avviso sul telefono prima della scadenza. Via email ricevi i prodotti che scadono tra 2 giorni e, ogni lunedì, quelli della settimana. Puoi disattivarle quando vuoi.",
-    "demo_photo": "FOTO",
     "demo_manual": "A MANO",
     "demo_alert": "Latte: scade tra 2 giorni",
-    "demo_weekly": "Ogni lunedì: cosa scade in settimana"
+    "demo_weekly": "Ogni lunedì: cosa scade in settimana",
+    "trial_note": "Hai 7 giorni di prova gratuita. Poi, per continuare, FrigoRadar PRO costa 4,99 €/mese o 39,99 €/anno e comprende le funzioni AI. A fine prova non viene addebitato nulla in automatico."
   },
   "categories": {
     "meat": "Carni e salumi",
@@ -499,15 +494,11 @@
   },
   "pro": {
     "title": "FrigoRadar PRO",
-    "subtitle": "Sblocca il pieno potenziale",
+    "subtitle": "Tutta l'app, con l'AI",
     "headline": "Meno sprechi, meno stress",
-    "headline_sub": "Passa a FrigoRadar PRO e lascia che l'Intelligenza Artificiale gestisca la tua cucina.",
+    "headline_sub": "FrigoRadar PRO comprende tutta l'app e le funzioni AI: foto dei prodotti, scontrini e ricette con quello che hai in frigo.",
     "feat_chef": "Chef AI (svuota frigo)",
     "feat_chef_sub": "Genera ricette istantanee basate sugli ingredienti che stanno per scadere.",
-    "feat_shopping": "Smart Shopping",
-    "feat_shopping_sub": "Compila la lista della spesa automaticamente e sposta i prodotti in frigo con un tocco.",
-    "feat_family": "Condivisione familiare",
-    "feat_family_sub": "Sincronizza il frigo in tempo reale con il tuo partner o i tuoi coinquilini.",
     "activating": "Pagamento ricevuto, sto attivando il tuo PRO...",
     "already_pro": "Sei già un utente PRO!",
     "already_pro_sub": "Da \"Gestisci abbonamento\" puoi passare da mensile ad annuale, cambiare carta o disdire.",
@@ -520,14 +511,28 @@
     "checkout_error": "Non riesco ad aprire il pagamento. Riprova più tardi.",
     "almost_ready": "Quasi pronto",
     "legal_note": "4,99 €/mese o 39,99 €/anno. L'abbonamento si rinnova automaticamente allo stesso prezzo finché non lo disdici; puoi disdirlo quando vuoi da «{{manage}}».",
-    "terms_link": "Termini di servizio"
+    "terms_link": "Termini di servizio",
+    "feat_app": "Tutta l'app",
+    "feat_app_sub": "Frigo e scadenze con le notifiche, barcode, lista della spesa con le offerte, carte fedeltà e frigo condiviso con la famiglia.",
+    "feat_scan": "Foto e scontrini con l'AI",
+    "feat_scan_sub": "Fotografa un prodotto o lo scontrino della spesa: nomi e scadenze li legge l'AI.",
+    "ended_title": "La prova gratuita è finita",
+    "ended_sub": "Per continuare a usare FrigoRadar passa a PRO. I tuoi dati restano salvati: prodotti, liste e carte li ritrovi appena attivi l'abbonamento.",
+    "ended_account": "Account e dati",
+    "ended_logout": "Esci",
+    "trial_left": "Prova gratuita: mancano {{count}} giorni",
+    "trial_left_one": "Prova gratuita: manca 1 giorno",
+    "trial_left_other": "Prova gratuita: mancano {{count}} giorni",
+    "trial_cta": "Passa a PRO",
+    "discover": "Scopri PRO",
+    "ai_title": "Funzione PRO",
+    "ai_msg": "Foto AI, scontrini e ricette dello Chef AI sono inclusi in FrigoRadar PRO: 4,99 €/mese o 39,99 €/anno, disdici quando vuoi.",
+    "ai_store": "Le funzioni AI non sono disponibili in questa versione dell'app.",
+    "status_active": "Abbonamento attivo",
+    "status_off": "Non attivo"
   },
   "credits": {
-    "title": "Crediti AI esauriti",
-    "exhausted": "Hai finito i crediti AI di questa settimana.",
-    "body": "Puoi continuare ad aggiungere prodotti col barcode o a mano: quelli non hanno limiti. Con PRO scansioni e ricette sono illimitate.",
-    "discover_pro": "Scopri PRO",
-    "continue_free": "Continua gratis",
+    "title": "Limite giornaliero raggiunto",
     "daily_cap": "Hai raggiunto il limite giornaliero dell'AI. Riprova domani: barcode e inserimento a mano funzionano senza limiti."
   },
   "feedback": {
