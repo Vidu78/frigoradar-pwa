@@ -83,7 +83,10 @@ export default function FamilySharing() {
     setError('');
     try {
       const familyIdToShare = currentFamilyId || userId;
-      const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+      // 10 caratteri crittografici senza 0/O/1/I: 32^10 ≈ 10^15, non si indovina
+      // a tentativi (Math.random a 6 caratteri si poteva forzare).
+      const ALFA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const code = Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) => ALFA[b % 32]).join('');
       const { error: insertError } = await supabase.from('family_invites').insert([{
         code,
         family_id: familyIdToShare
@@ -270,7 +273,7 @@ export default function FamilySharing() {
             
             {inviteCode ? (
               <div style={{ display: 'flex', gap: '12px' }}>
-                <div style={{ flex: 1, background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(0,255,170,0.3)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', letterSpacing: '4px', fontWeight: 800, color: '#00FFAA' }}>
+                <div style={{ flex: 1, background: 'rgba(0,0,0,0.6)', border: '1px solid rgba(0,255,170,0.3)', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', letterSpacing: '2px', fontWeight: 800, color: '#00FFAA' }}>
                   {inviteCode}
                 </div>
                 <button onClick={copyToClipboard} style={{ width: '52px', background: 'rgba(0,255,170,0.15)', border: '1px solid rgba(0,255,170,0.3)', borderRadius: '14px', color: '#00FFAA', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -305,13 +308,13 @@ export default function FamilySharing() {
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                 placeholder={t('family.code_placeholder')}
-                maxLength={6}
+                maxLength={10}
                 style={{ flex: 1, background: 'rgba(0,0,0,0.5)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '14px', padding: '0 16px', color: '#fff', fontSize: '18px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: 700 }}
               />
               <button 
                 onClick={joinFamily}
                 disabled={loading || joinCode.length < 6}
-                style={{ width: '52px', height: '52px', background: joinCode.length === 6 ? '#00FFAA' : 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '14px', color: joinCode.length === 6 ? '#000' : 'rgba(255,255,255,0.4)', cursor: joinCode.length === 6 ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
+                style={{ width: '52px', height: '52px', background: joinCode.length >= 6 ? '#00FFAA' : 'rgba(255,255,255,0.1)', border: 'none', borderRadius: '14px', color: joinCode.length >= 6 ? '#000' : 'rgba(255,255,255,0.4)', cursor: joinCode.length >= 6 ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.2s' }}
               >
                 <ArrowRight size={22} />
               </button>
