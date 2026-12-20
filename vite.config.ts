@@ -22,7 +22,7 @@ export default defineConfig({
       injectManifest: {
         // Senza manifest iniettato il SW non precacheava nulla: senza rete la app
         // (e la TWA Android) mostrava la pagina di errore di Chrome.
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest,woff2}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024
       },
       includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'robots.txt', 'sitemap.xml', 'icons.svg', 'pwa-192x192.png', 'pwa-512x512.png'],
@@ -31,8 +31,8 @@ export default defineConfig({
         short_name: 'FrigoRadar',
         description: 'Gestisci il tuo frigorifero in modo intelligente.',
         lang: 'it',
-        theme_color: '#051A18',
-        background_color: '#051A18',
+        theme_color: '#0F3C2A',
+        background_color: '#164E37',
         display: 'standalone',
         icons: [
           {
