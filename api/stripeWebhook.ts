@@ -50,15 +50,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       console.error('Aggiornamento household fallito:', error);
       // Qualcuno ha pagato (o disdetto) e il piano non si e' aggiornato: va saputo subito.
       await segnala({ tipo: 'errore', dove: 'pagamenti', messaggio: `household ${householdId}: piano non aggiornato (${error.message})` });
+      // -> 500: Stripe riprova per 3 giorni invece di dare l'evento per consegnato.
+      throw error;
     }
+  };
+
+  // Stripe non garantisce l'ordine e ripete gli eventi falliti: un evento
+  // vecchio non deve rimettere free chi ha un altro abbonamento attivo.
+  const haAltroAttivo = async (cliente: string | Stripe.Customer | Stripe.DeletedCustomer) => {
+    const id = typeof cliente === 'string' ? cliente : cliente.id;
+    const attivi = await stripe.subscriptions.list({ customer: id, status: 'active', limit: 1 });
+    return attivi.data.length > 0;
   };
 
   try {
     switch (evento.type) {
-      case 'checkout.session.completed': {
+      case 'checkout.session.completed':
+      case 'checkout.session.async_payment_succeeded': {
         const s = evento.data.object as Stripe.Checkout.Session;
         const householdId = s.metadata?.household_id;
-        if (householdId) {
+        // Con metodi di pagamento asincroni (SEPA) 'unpaid' = soldi non ancora
+        // arrivati: il PRO parte con async_payment_succeeded.
+        if (householdId && s.payment_status !== 'unpaid') {
           await aggiorna(householdId, {
             plan: 'pro',
             pro_since: new Date().toISOString(),
@@ -69,11 +82,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
 
       case 'customer.subscription.updated': {
-        const sub = evento.data.object as Stripe.Subscription;
+        // Lo stato si rilegge da Stripe: l'evento puo' essere vecchio.
+        const sub = await stripe.subscriptions.retrieve((evento.data.object as Stripe.Subscription).id);
         const householdId = sub.metadata?.household_id;
         // 'active' e 'trialing' valgono PRO; tutto il resto (past_due, unpaid,
         // canceled) torna free: chi non paga non resta dentro.
-        const attivo = sub.status === 'active' || sub.status === 'trialing';
+        const attivo = sub.status === 'active' || sub.status === 'trialing' || (await haAltroAttivo(sub.customer));
         if (householdId) await aggiorna(householdId, { plan: attivo ? 'pro' : 'free' });
         break;
       }
@@ -81,7 +95,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       case 'customer.subscription.deleted': {
         const sub = evento.data.object as Stripe.Subscription;
         const householdId = sub.metadata?.household_id;
-        if (householdId) await aggiorna(householdId, { plan: 'free' });
+        if (householdId && !(await haAltroAttivo(sub.customer))) await aggiorna(householdId, { plan: 'free' });
         break;
       }
     }
