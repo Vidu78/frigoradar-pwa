@@ -17,7 +17,19 @@ webpush.setVapidDetails(
   vapidPrivateKey
 );
 
-serve(async (_req) => {
+serve(async (req) => {
+  // verify_jwt (config.toml) fa passare anche la anon key, che e' pubblica:
+  // qui entra solo il service role, cioe' cronNotifiche. La firma l'ha gia'
+  // verificata il gateway, quindi basta leggere il ruolo dal token.
+  const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  let ruolo = '';
+  try {
+    ruolo = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role;
+  } catch { /* non e' un JWT */ }
+  if (ruolo !== 'service_role') {
+    return new Response('Unauthorized', { status: 401 });
+  }
+
   try {
     // Inizializza Supabase client con service_role per bypassare RLS
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
@@ -34,11 +46,16 @@ serve(async (_req) => {
     // Prendiamo gli item in scadenza (location = FRIDGE o PANTRY, il FREEZER scade tardi)
     // Senza questo filtro lo stesso prodotto verrebbe rinotificato a ogni giro,
     // e in due giorni l'utente disattiva le notifiche.
-    const soglia = new Date(Date.now() - 20 * 60 * 60 * 1000).toISOString();
+    // Il cron gira ogni 24 h: un blocco di 20 h ripartiva ogni mattina. Con 3
+    // giorni (tutta la finestra oggi..+2) parte una sola push per prodotto, e
+    // i gia' scaduti restano fuori invece di suonare ogni giorno per sempre.
+    const oggiStr = today.toISOString().split('T')[0];
+    const soglia = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString();
 
     const { data: items, error: itemsError } = await supabase
       .from('inventory_items')
       .select('id, user_id, custom_name, expiration_date')
+      .gte('expiration_date', oggiStr)
       .lte('expiration_date', dateStr)
       .not('expiration_date', 'is', null)
       .or(`last_notified_at.is.null,last_notified_at.lt.${soglia}`);
