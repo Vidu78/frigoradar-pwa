@@ -303,7 +303,7 @@ export default function Profile() {
         </button>
 
         {/* Supporto */}
-        <button onClick={() => window.location.href = 'mailto:info@frigoradar.com'} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => window.location.href = 'mailto:info@vincenzodurante.it'} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div style={{ background: 'rgba(255, 69, 58, 0.1)', padding: '10px', borderRadius: '12px' }}><LifeBuoy size={20} color="#FF453A" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.support')}</span>
@@ -320,6 +320,11 @@ export default function Profile() {
           <ChevronRight size={20} color="var(--text-muted)" />
         </button>
       </div>
+
+      <p style={{ display: 'flex', justifyContent: 'center', gap: '20px', fontSize: '0.85rem', margin: '-8px 0 24px' }}>
+        <a href="https://frigoradar.it/privacy" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('auth.privacy')}</a>
+        <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('auth.terms')}</a>
+      </p>
 
       {/* passkey: nella WebView dell'app iOS non funziona */}
       <div className="glass-panel" style={{ padding: '24px', borderRadius: '24px', marginBottom: '24px', display: inNativeApp() ? 'none' : undefined }}>

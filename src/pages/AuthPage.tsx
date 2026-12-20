@@ -241,6 +241,11 @@ export default function AuthPage() {
             {t('auth.guest')}
           </button>
 
+          <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', textAlign: 'center', margin: '12px 0 0' }}>
+            {t('auth.legal_pre')} <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('auth.terms')}</a>
+            {' '}{t('auth.legal_mid')} <a href="https://frigoradar.it/privacy" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('auth.privacy')}</a>.
+          </p>
+
           <div style={{ marginTop: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px' }}>
             <button type="button" onClick={() => setIsLogin(!isLogin)} style={{ background: 'none', border: 'none', color: 'var(--primary)', fontSize: '0.85rem', cursor: 'pointer', fontWeight: 500 }}>
               {isLogin ? t('auth.no_account') : t('auth.have_account')} <ArrowRight size={14} style={{ verticalAlign: 'middle', marginLeft: '4px' }} />

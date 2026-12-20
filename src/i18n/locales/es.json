@@ -99,7 +99,8 @@
     "badge": "Nivel",
     "badge_master": "Maestro del eco-presupuesto",
     "badge_expert": "Experto salvacomida",
-    "badge_keeper": "Guardián de la despensa"
+    "badge_keeper": "Guardián de la despensa",
+    "estimate_note": "Estimaciones orientativas: la proyección sigue tu ahorro medio desde que usas la app; el CO₂ usa un valor medio de 0,45 kg por cada € de comida consumida."
   },
   "scanner": {
     "title": "Escanear Código",
@@ -240,7 +241,8 @@
     "enjoy": "¡Disfruta cocinando!",
     "enjoy_sub": "La receta queda pendiente. Cuando vuelvas a abrir la app te pediremos confirmar los ingredientes usados para descontarlos de la nevera.",
     "another": "Preparar otra receta",
-    "product": "Producto"
+    "product": "Producto",
+    "ai_image": "Imagen generada con IA, solo orientativa"
   },
   "common": {
     "save": "Guardar",
@@ -310,7 +312,11 @@
     "guest_signin": "Inicia sesión o crea una cuenta",
     "guest_hint": "Estás usando FrigoRadar sin cuenta. Crea una para no perder tus datos y usarlos en otros dispositivos.",
     "account_needed": "Necesitas una cuenta gratuita",
-    "account_needed_msg": "Las funciones de IA y la nevera compartida están vinculadas a tu cuenta. Créala gratis en unos segundos: los productos que ya añadiste se conservan."
+    "account_needed_msg": "Las funciones de IA y la nevera compartida están vinculadas a tu cuenta. Créala gratis en unos segundos: los productos que ya añadiste se conservan.",
+    "legal_pre": "Al continuar aceptas los",
+    "terms": "Términos del servicio",
+    "legal_mid": "y confirmas que has leído nuestra",
+    "privacy": "Política de privacidad"
   },
   "onboarding": {
     "future_title": "El futuro de la nevera",
@@ -536,7 +542,9 @@
     "cta_yearly": "O 39,99 €/año: ahorra un 33 %",
     "portal_error": "No se puede abrir la gestión de la suscripción.",
     "checkout_error": "No se puede abrir el pago. Inténtalo más tarde.",
-    "almost_ready": "Casi listo"
+    "almost_ready": "Casi listo",
+    "legal_note": "4,99 €/mes o 39,99 €/año. La suscripción se renueva automáticamente al mismo precio hasta que la canceles; puedes cancelarla cuando quieras desde «{{manage}}».",
+    "terms_link": "Términos del servicio"
   },
   "credits": {
     "title": "Créditos IA agotados",
@@ -594,5 +602,39 @@
     "kept_text": "Nada que te identifique. Solo quedan los datos que la ley obliga a conservar: los recibos de pago de la suscripción PRO, guardados por Stripe por obligaciones fiscales. Todo lo demás se elimina en <strong>30 días</strong>.",
     "doubts": "Para cualquier duda:",
     "privacy": "Política de privacidad"
+  },
+  "offers": {
+    "until": "hasta el {{d}}",
+    "less": "Mostrar menos",
+    "more": "{{n}} ofertas más",
+    "where": "¿Dónde haces la compra?",
+    "where_sub": "Elige tus supermercados y toca la estrella en el que vas más a menudo: sus ofertas se muestran primero.",
+    "set_first": "Primera opción: {{c}}",
+    "first": "Primera opción",
+    "save": "Guardar supermercados",
+    "search_title": "Buscar en los folletos",
+    "search_count": "{{n}} ofertas válidas en tus supermercados",
+    "search_ph": "Pasta, leche, detergente…",
+    "none": "No hay ofertas para «{{q}}» en los folletos de esta semana.",
+    "add": "Añadir {{p}} a la lista",
+    "geo_no": "Este dispositivo no comparte la ubicación.",
+    "geo_denied": "Ubicación no permitida. Actívala para FrigoRadar en los ajustes del teléfono y vuelve a intentarlo.",
+    "geo_fail": "Ubicación no encontrada, inténtalo de nuevo en un momento.",
+    "near_title": "Supermercados cerca de ti",
+    "near_sub": "En un radio de 5 km. Tu ubicación solo se usa para esta búsqueda y no se guarda.",
+    "near_loading": "Buscando tiendas…",
+    "near_btn": "Buscar supermercados cercanos",
+    "near_mine": "{{n}} de tus supermercados entre {{tot}} encontrados",
+    "near_none": "No se han encontrado supermercados por aquí.",
+    "directions_to": "Cómo llegar a {{n}}",
+    "directions": "Ir",
+    "near_only_mine": "Solo mis supermercados",
+    "near_all": "Mostrar todos los supermercados",
+    "osm": "Datos de las tiendas",
+    "invite": "Elige tus supermercados: te avisamos cuando un producto de tu lista esté en oferta en sus folletos.",
+    "change": "Cambiar",
+    "on_list": "{{n}} productos de tu lista están en oferta",
+    "no_flyer": "Folleto aún no conectado: solo tiendas cercanas",
+    "disclaimer": "Precios de los folletos, pueden cambiar: compruébalo en la tienda."
   }
 }

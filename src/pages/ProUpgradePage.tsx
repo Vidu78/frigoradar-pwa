@@ -232,6 +232,10 @@ export default function ProUpgradePage() {
         >
           {t('pro.cta_yearly')}
         </button>
+        <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', lineHeight: 1.5, margin: '12px 0 0', textAlign: 'center' }}>
+          {t('pro.legal_note', { manage: t('pro.manage') })}{' '}
+          <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('pro.terms_link')}</a>
+        </p>
         </>
       )}
 

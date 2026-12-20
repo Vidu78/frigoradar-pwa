@@ -99,7 +99,8 @@
     "badge": "Level",
     "badge_master": "Eco-budget master",
     "badge_expert": "Expert food saver",
-    "badge_keeper": "Pantry keeper"
+    "badge_keeper": "Pantry keeper",
+    "estimate_note": "Rough estimates: the projection follows your average savings since you started using the app; CO₂ uses an average of 0.45 kg for every € of food used."
   },
   "scanner": {
     "title": "Scan Barcode",
@@ -240,7 +241,8 @@
     "enjoy": "Enjoy cooking!",
     "enjoy_sub": "The recipe is saved as pending. When you reopen the app we'll ask you to confirm the ingredients used so we can deduct them from the fridge.",
     "another": "Make another recipe",
-    "product": "Product"
+    "product": "Product",
+    "ai_image": "AI-generated image, for illustration only"
   },
   "common": {
     "save": "Save",
@@ -310,7 +312,11 @@
     "guest_signin": "Sign in or create account",
     "guest_hint": "You're using FrigoRadar without an account. Create one to keep your data and use it on other devices.",
     "account_needed": "A free account is needed",
-    "account_needed_msg": "AI features and the shared fridge are tied to your account. Create one for free in a few seconds: the items you already added are kept."
+    "account_needed_msg": "AI features and the shared fridge are tied to your account. Create one for free in a few seconds: the items you already added are kept.",
+    "legal_pre": "By continuing you accept the",
+    "terms": "Terms of Service",
+    "legal_mid": "and confirm you have read our",
+    "privacy": "Privacy Policy"
   },
   "onboarding": {
     "future_title": "The future of your fridge",
@@ -536,7 +542,9 @@
     "cta_yearly": "Or €39.99/year: save 33%",
     "portal_error": "Can't open subscription management.",
     "checkout_error": "Can't open the checkout. Please try again later.",
-    "almost_ready": "Almost ready"
+    "almost_ready": "Almost ready",
+    "legal_note": "€4.99/month or €39.99/year. The subscription renews automatically at the same price until you cancel it; you can cancel anytime from “{{manage}}”.",
+    "terms_link": "Terms of Service"
   },
   "credits": {
     "title": "AI credits used up",
@@ -632,6 +640,7 @@
     "invite": "Pick your supermarkets: we'll tell you when an item on your list is on offer in their flyers.",
     "change": "Change",
     "on_list": "{{n}} items on your list are on offer",
-    "no_flyer": "Flyer not connected yet: nearby stores only"
+    "no_flyer": "Flyer not connected yet: nearby stores only",
+    "disclaimer": "Prices from the flyers, they may change: check in store."
   }
 }

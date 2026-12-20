@@ -99,7 +99,8 @@
     "badge": "Livello",
     "badge_master": "Maestro eco-budget",
     "badge_expert": "Salvacibo esperto",
-    "badge_keeper": "Custode della dispensa"
+    "badge_keeper": "Custode della dispensa",
+    "estimate_note": "Stime indicative: la proiezione segue il tuo risparmio medio da quando usi l'app; la CO₂ usa un valore medio di 0,45 kg per ogni € di cibo consumato."
   },
   "scanner": {
     "title": "Scansiona Barcode",
@@ -240,7 +241,8 @@
     "enjoy": "Divertiti ai fornelli!",
     "enjoy_sub": "La ricetta è salvata in sospeso. Quando riaprirai l'app ti chiederemo di confermare gli ingredienti usati per scalarli dal frigo.",
     "another": "Prepara un'altra ricetta",
-    "product": "Prodotto"
+    "product": "Prodotto",
+    "ai_image": "Immagine generata con IA, solo indicativa"
   },
   "common": {
     "save": "Salva",
@@ -310,7 +312,11 @@
     "guest_signin": "Accedi o crea account",
     "guest_hint": "Stai usando FrigoRadar senza account. Creane uno per non perdere i dati e usarli su altri dispositivi.",
     "account_needed": "Serve un account gratuito",
-    "account_needed_msg": "Le funzioni AI e il frigo condiviso sono legati al tuo account. Crealo gratis in pochi secondi: i prodotti che hai già inserito restano."
+    "account_needed_msg": "Le funzioni AI e il frigo condiviso sono legati al tuo account. Crealo gratis in pochi secondi: i prodotti che hai già inserito restano.",
+    "legal_pre": "Continuando accetti i",
+    "terms": "Termini di servizio",
+    "legal_mid": "e confermi di aver letto la nostra",
+    "privacy": "Informativa privacy"
   },
   "onboarding": {
     "future_title": "Il futuro del frigo",
@@ -536,7 +542,9 @@
     "cta_yearly": "Oppure 39,99 €/anno: risparmi il 33%",
     "portal_error": "Non riesco ad aprire la gestione abbonamento.",
     "checkout_error": "Non riesco ad aprire il pagamento. Riprova più tardi.",
-    "almost_ready": "Quasi pronto"
+    "almost_ready": "Quasi pronto",
+    "legal_note": "4,99 €/mese o 39,99 €/anno. L'abbonamento si rinnova automaticamente allo stesso prezzo finché non lo disdici; puoi disdirlo quando vuoi da «{{manage}}».",
+    "terms_link": "Termini di servizio"
   },
   "credits": {
     "title": "Crediti AI esauriti",
@@ -600,5 +608,39 @@
     "sub": "Una notifica al mattino quando un prodotto sta per scadere.",
     "yes": "Sì, avvisami",
     "later": "Non ora"
+  },
+  "offers": {
+    "until": "fino al {{d}}",
+    "less": "Mostra meno",
+    "more": "Altre {{n}} offerte",
+    "where": "Dove fai la spesa?",
+    "where_sub": "Scegli i tuoi supermercati e tocca la stella su quello dove vai più spesso: le sue offerte vengono mostrate per prime.",
+    "set_first": "Prima scelta: {{c}}",
+    "first": "Prima scelta",
+    "save": "Salva supermercati",
+    "search_title": "Cerca nei volantini",
+    "search_count": "{{n}} offerte valide nei tuoi supermercati",
+    "search_ph": "Pasta, latte, detersivo…",
+    "none": "Nessuna offerta per \"{{q}}\" nei volantini di questa settimana.",
+    "add": "Aggiungi {{p}} alla lista",
+    "geo_no": "Questo dispositivo non condivide la posizione.",
+    "geo_denied": "Posizione non consentita. Attivala per FrigoRadar nelle impostazioni del telefono e riprova.",
+    "geo_fail": "Posizione non trovata, riprova tra poco.",
+    "near_title": "Supermercati vicino a te",
+    "near_sub": "Entro 5 km. La posizione serve solo per questa ricerca e non viene salvata.",
+    "near_loading": "Cerco i negozi…",
+    "near_btn": "Trova i supermercati vicini",
+    "near_mine": "{{n}} dei tuoi supermercati su {{tot}} trovati",
+    "near_none": "Nessun supermercato trovato qui intorno.",
+    "directions_to": "Indicazioni per {{n}}",
+    "directions": "Vai",
+    "near_only_mine": "Solo i miei supermercati",
+    "near_all": "Mostra tutti i supermercati",
+    "osm": "Dati dei negozi",
+    "invite": "Scegli i tuoi supermercati: ti avvisiamo quando un prodotto della lista è in offerta nei loro volantini.",
+    "change": "Cambia",
+    "on_list": "{{n}} prodotti della tua lista sono in offerta",
+    "no_flyer": "Volantino non ancora collegato: solo negozi vicini",
+    "disclaimer": "Prezzi dai volantini, possono cambiare: verifica in negozio."
   }
 }

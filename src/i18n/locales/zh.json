@@ -99,7 +99,8 @@
     "badge": "等级",
     "badge_master": "环保预算大师",
     "badge_expert": "省食达人",
-    "badge_keeper": "储藏守护者"
+    "badge_keeper": "储藏守护者",
+    "estimate_note": "仅为估算：年度预测基于你开始使用本应用以来的平均节省；CO₂ 按每消耗 1 € 食物平均 0.45 kg 计算。"
   },
   "scanner": {
     "title": "扫描条形码",
@@ -239,7 +240,8 @@
     "enjoy": "享受烹饪！",
     "enjoy_sub": "食谱已暂存。下次打开应用时，我们会请你确认实际用了哪些食材，以便从冰箱扣除。",
     "another": "再做一道",
-    "product": "商品"
+    "product": "商品",
+    "ai_image": "AI 生成的图片，仅供参考"
   },
   "common": {
     "save": "保存",
@@ -309,7 +311,11 @@
     "guest_signin": "登录或创建账户",
     "guest_hint": "您正在以访客身份使用 FrigoRadar。创建账户即可保留数据并在其他设备上使用。",
     "account_needed": "需要免费账户",
-    "account_needed_msg": "AI 功能和共享冰箱与您的账户绑定。几秒钟即可免费创建，已添加的食品会保留。"
+    "account_needed_msg": "AI 功能和共享冰箱与您的账户绑定。几秒钟即可免费创建，已添加的食品会保留。",
+    "legal_pre": "继续即表示你接受",
+    "terms": "服务条款",
+    "legal_mid": "，并确认已阅读",
+    "privacy": "隐私政策"
   },
   "onboarding": {
     "future_title": "冰箱的未来",
@@ -531,7 +537,9 @@
     "cta_yearly": "或 39.99 €/年：节省 33%",
     "portal_error": "无法打开订阅管理。",
     "checkout_error": "无法打开支付，请稍后重试。",
-    "almost_ready": "即将就绪"
+    "almost_ready": "即将就绪",
+    "legal_note": "4.99 €/月 或 39.99 €/年。订阅会以相同价格自动续订，直到你取消；你可以随时在“{{manage}}”中取消。",
+    "terms_link": "服务条款"
   },
   "credits": {
     "title": "AI 额度已用完",
@@ -589,5 +597,39 @@
     "kept_text": "没有任何可追溯到你的信息。仅保留法律要求保存的数据：PRO 订阅的付款凭证，由 Stripe 为税务目的保管。其他一切在 <strong>30 天</strong>内删除。",
     "doubts": "如有疑问：",
     "privacy": "隐私政策"
+  },
+  "offers": {
+    "until": "至 {{d}}",
+    "less": "收起",
+    "more": "另外 {{n}} 个优惠",
+    "where": "你在哪里购物？",
+    "where_sub": "选择你的超市，并在最常去的那家点亮星标：它的优惠会优先显示。",
+    "set_first": "首选：{{c}}",
+    "first": "首选",
+    "save": "保存超市",
+    "search_title": "搜索促销传单",
+    "search_count": "你的超市中有 {{n}} 个有效优惠",
+    "search_ph": "意面、牛奶、洗涤剂…",
+    "none": "本周传单中没有“{{q}}”的优惠。",
+    "add": "将 {{p}} 加入清单",
+    "geo_no": "此设备不共享位置。",
+    "geo_denied": "未允许获取位置。请在手机设置中为 FrigoRadar 开启后重试。",
+    "geo_fail": "未找到位置，请稍后重试。",
+    "near_title": "你附近的超市",
+    "near_sub": "5 公里范围内。你的位置仅用于本次搜索，不会被保存。",
+    "near_loading": "正在查找商店…",
+    "near_btn": "查找附近的超市",
+    "near_mine": "找到的 {{tot}} 家中有 {{n}} 家是你的超市",
+    "near_none": "附近没有找到超市。",
+    "directions_to": "前往 {{n}} 的路线",
+    "directions": "前往",
+    "near_only_mine": "只看我的超市",
+    "near_all": "显示所有超市",
+    "osm": "商店数据",
+    "invite": "选择你的超市：当清单中的商品在它们的传单上打折时，我们会通知你。",
+    "change": "更改",
+    "on_list": "你的清单中有 {{n}} 件商品正在打折",
+    "no_flyer": "传单尚未接入：仅显示附近商店",
+    "disclaimer": "价格来自促销传单，可能会变动：请以门店为准。"
   }
 }

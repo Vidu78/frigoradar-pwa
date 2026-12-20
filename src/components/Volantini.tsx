@@ -136,6 +136,7 @@ export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
       <p style={{ margin: '0 0 12px', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
         {t('offers.search_count', { defaultValue: '{{n}} offerte valide nei tuoi supermercati', n: offerte.length })}
       </p>
+      <p style={{ margin: '-8px 0 12px', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('offers.disclaimer')}</p>
       <div style={{ position: 'relative' }}>
         <Search size={18} style={{ position: 'absolute', left: 14, top: 15, color: 'var(--text-muted)' }} aria-hidden="true" />
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)}

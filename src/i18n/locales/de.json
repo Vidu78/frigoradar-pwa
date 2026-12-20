@@ -99,7 +99,8 @@
     "badge": "Level",
     "badge_master": "Öko-Budget-Meister",
     "badge_expert": "Lebensmittelretter-Profi",
-    "badge_keeper": "Vorratshüter"
+    "badge_keeper": "Vorratshüter",
+    "estimate_note": "Grobe Schätzungen: Die Hochrechnung folgt deiner durchschnittlichen Ersparnis, seit du die App nutzt; für CO₂ gilt ein Mittelwert von 0,45 kg pro € verbrauchter Lebensmittel."
   },
   "scanner": {
     "title": "Barcode scannen",
@@ -240,7 +241,8 @@
     "enjoy": "Viel Spaß beim Kochen!",
     "enjoy_sub": "Das Rezept ist als offen gespeichert. Beim nächsten Öffnen fragen wir dich, welche Zutaten du verwendet hast, um sie abzuziehen.",
     "another": "Ein weiteres Rezept",
-    "product": "Produkt"
+    "product": "Produkt",
+    "ai_image": "KI-generiertes Bild, nur zur Veranschaulichung"
   },
   "common": {
     "save": "Speichern",
@@ -310,7 +312,11 @@
     "guest_signin": "Anmelden oder Konto erstellen",
     "guest_hint": "Du nutzt FrigoRadar ohne Konto. Erstelle eines, um deine Daten zu behalten und auf anderen Geräten zu nutzen.",
     "account_needed": "Ein kostenloses Konto ist nötig",
-    "account_needed_msg": "KI-Funktionen und der geteilte Kühlschrank sind an dein Konto gebunden. Erstelle es in wenigen Sekunden kostenlos: bereits hinzugefügte Produkte bleiben erhalten."
+    "account_needed_msg": "KI-Funktionen und der geteilte Kühlschrank sind an dein Konto gebunden. Erstelle es in wenigen Sekunden kostenlos: bereits hinzugefügte Produkte bleiben erhalten.",
+    "legal_pre": "Wenn du fortfährst, akzeptierst du die",
+    "terms": "Nutzungsbedingungen",
+    "legal_mid": "– Infos zum Datenschutz in der",
+    "privacy": "Datenschutzerklärung"
   },
   "onboarding": {
     "future_title": "Die Zukunft des Kühlschranks",
@@ -536,7 +542,9 @@
     "cta_yearly": "Oder 39,99 €/Jahr: 33 % sparen",
     "portal_error": "Abo-Verwaltung kann nicht geöffnet werden.",
     "checkout_error": "Zahlung kann nicht geöffnet werden. Bitte später erneut versuchen.",
-    "almost_ready": "Fast fertig"
+    "almost_ready": "Fast fertig",
+    "legal_note": "4,99 €/Monat oder 39,99 €/Jahr. Das Abo verlängert sich automatisch zum gleichen Preis, bis du es kündigst; kündigen kannst du jederzeit unter „{{manage}}“.",
+    "terms_link": "Nutzungsbedingungen"
   },
   "credits": {
     "title": "KI-Guthaben aufgebraucht",
@@ -594,5 +602,39 @@
     "kept_text": "Nichts, was auf dich zurückführt. Es bleiben nur die gesetzlich vorgeschriebenen Daten: die Zahlungsbelege des PRO-Abos, die Stripe für steuerliche Pflichten aufbewahrt. Alles andere wird innerhalb von <strong>30 Tagen</strong> gelöscht.",
     "doubts": "Bei Fragen:",
     "privacy": "Datenschutzerklärung"
+  },
+  "offers": {
+    "until": "bis {{d}}",
+    "less": "Weniger anzeigen",
+    "more": "{{n}} weitere Angebote",
+    "where": "Wo kaufst du ein?",
+    "where_sub": "Wähle deine Supermärkte und tippe auf den Stern bei dem, in dem du am häufigsten einkaufst: Seine Angebote erscheinen zuerst.",
+    "set_first": "Erste Wahl: {{c}}",
+    "first": "Erste Wahl",
+    "save": "Supermärkte speichern",
+    "search_title": "In den Prospekten suchen",
+    "search_count": "{{n}} gültige Angebote in deinen Supermärkten",
+    "search_ph": "Nudeln, Milch, Waschmittel…",
+    "none": "Keine Angebote für „{{q}}“ in den Prospekten dieser Woche.",
+    "add": "{{p}} zur Liste hinzufügen",
+    "geo_no": "Dieses Gerät teilt seinen Standort nicht.",
+    "geo_denied": "Standort nicht erlaubt. Aktiviere ihn für FrigoRadar in den Telefoneinstellungen und versuch es erneut.",
+    "geo_fail": "Standort nicht gefunden, versuch es gleich noch einmal.",
+    "near_title": "Supermärkte in deiner Nähe",
+    "near_sub": "Im Umkreis von 5 km. Dein Standort wird nur für diese Suche verwendet und nicht gespeichert.",
+    "near_loading": "Suche Geschäfte…",
+    "near_btn": "Supermärkte in der Nähe finden",
+    "near_mine": "{{n}} deiner Supermärkte unter {{tot}} gefundenen",
+    "near_none": "Hier in der Nähe wurde kein Supermarkt gefunden.",
+    "directions_to": "Route zu {{n}}",
+    "directions": "Los",
+    "near_only_mine": "Nur meine Supermärkte",
+    "near_all": "Alle Supermärkte anzeigen",
+    "osm": "Geschäftsdaten",
+    "invite": "Wähle deine Supermärkte: Wir sagen dir Bescheid, wenn ein Produkt deiner Liste in ihren Prospekten im Angebot ist.",
+    "change": "Ändern",
+    "on_list": "{{n}} Produkte deiner Liste sind im Angebot",
+    "no_flyer": "Prospekt noch nicht verbunden: nur Geschäfte in der Nähe",
+    "disclaimer": "Preise aus den Prospekten, sie können sich ändern: bitte im Geschäft prüfen."
   }
 }

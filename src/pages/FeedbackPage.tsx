@@ -187,7 +187,8 @@ export default function FeedbackPage() {
         </button>
 
         <p style={{ margin: 0, fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center' }}>
-          {t('feedback.footer')}
+          {t('feedback.footer')}{' '}
+          <a href="https://frigoradar.it/privacy" target="_blank" rel="noopener" style={{ color: 'var(--primary)' }}>{t('auth.privacy')}</a>
         </p>
       </form>
     </div>

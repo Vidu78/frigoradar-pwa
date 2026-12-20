@@ -99,7 +99,8 @@
     "badge": "Niveau",
     "badge_master": "Maître éco-budget",
     "badge_expert": "Anti-gaspi expert",
-    "badge_keeper": "Gardien du placard"
+    "badge_keeper": "Gardien du placard",
+    "estimate_note": "Estimations indicatives : la projection suit votre économie moyenne depuis que vous utilisez l'app ; le CO₂ utilise une valeur moyenne de 0,45 kg par € d'aliments consommés."
   },
   "scanner": {
     "title": "Scanner le code-barres",
@@ -240,7 +241,8 @@
     "enjoy": "Bonne cuisine !",
     "enjoy_sub": "La recette est enregistrée en attente. À la prochaine ouverture nous vous demanderons de confirmer les ingrédients utilisés pour les déduire du frigo.",
     "another": "Préparer une autre recette",
-    "product": "Produit"
+    "product": "Produit",
+    "ai_image": "Image générée par IA, à titre indicatif"
   },
   "common": {
     "save": "Sauvegarder",
@@ -310,7 +312,11 @@
     "guest_signin": "Se connecter ou créer un compte",
     "guest_hint": "Vous utilisez FrigoRadar sans compte. Créez-en un pour garder vos données et les utiliser sur d'autres appareils.",
     "account_needed": "Un compte gratuit est nécessaire",
-    "account_needed_msg": "Les fonctions IA et le frigo partagé sont liés à votre compte. Créez-le gratuitement en quelques secondes : les produits déjà ajoutés sont conservés."
+    "account_needed_msg": "Les fonctions IA et le frigo partagé sont liés à votre compte. Créez-le gratuitement en quelques secondes : les produits déjà ajoutés sont conservés.",
+    "legal_pre": "En continuant, vous acceptez les",
+    "terms": "Conditions d'utilisation",
+    "legal_mid": "et confirmez avoir lu notre",
+    "privacy": "Politique de confidentialité"
   },
   "onboarding": {
     "future_title": "Le futur du frigo",
@@ -536,7 +542,9 @@
     "cta_yearly": "Ou 39,99 €/an : économisez 33 %",
     "portal_error": "Impossible d'ouvrir la gestion de l'abonnement.",
     "checkout_error": "Impossible d'ouvrir le paiement. Réessayez plus tard.",
-    "almost_ready": "Presque prêt"
+    "almost_ready": "Presque prêt",
+    "legal_note": "4,99 €/mois ou 39,99 €/an. L'abonnement se renouvelle automatiquement au même prix jusqu'à sa résiliation ; vous pouvez le résilier à tout moment depuis « {{manage}} ».",
+    "terms_link": "Conditions d'utilisation"
   },
   "credits": {
     "title": "Crédits IA épuisés",
@@ -594,5 +602,39 @@
     "kept_text": "Rien qui vous identifie. Seules restent les données que la loi impose de conserver : les reçus de paiement de l'abonnement PRO, conservés par Stripe pour les obligations fiscales. Tout le reste est supprimé sous <strong>30 jours</strong>.",
     "doubts": "Pour toute question :",
     "privacy": "Politique de confidentialité"
+  },
+  "offers": {
+    "until": "jusqu'au {{d}}",
+    "less": "Afficher moins",
+    "more": "{{n}} autres offres",
+    "where": "Où faites-vous vos courses ?",
+    "where_sub": "Choisissez vos supermarchés et touchez l'étoile sur celui où vous allez le plus souvent : ses offres s'affichent en premier.",
+    "set_first": "Premier choix : {{c}}",
+    "first": "Premier choix",
+    "save": "Enregistrer les supermarchés",
+    "search_title": "Rechercher dans les prospectus",
+    "search_count": "{{n}} offres valables dans vos supermarchés",
+    "search_ph": "Pâtes, lait, lessive…",
+    "none": "Aucune offre pour « {{q}} » dans les prospectus de cette semaine.",
+    "add": "Ajouter {{p}} à la liste",
+    "geo_no": "Cet appareil ne partage pas sa position.",
+    "geo_denied": "Position non autorisée. Activez-la pour FrigoRadar dans les réglages du téléphone et réessayez.",
+    "geo_fail": "Position introuvable, réessayez dans un instant.",
+    "near_title": "Supermarchés près de chez vous",
+    "near_sub": "Dans un rayon de 5 km. Votre position sert uniquement à cette recherche et n'est pas enregistrée.",
+    "near_loading": "Recherche des magasins…",
+    "near_btn": "Trouver les supermarchés proches",
+    "near_mine": "{{n}} de vos supermarchés sur {{tot}} trouvés",
+    "near_none": "Aucun supermarché trouvé dans les environs.",
+    "directions_to": "Itinéraire vers {{n}}",
+    "directions": "Y aller",
+    "near_only_mine": "Seulement mes supermarchés",
+    "near_all": "Afficher tous les supermarchés",
+    "osm": "Données des magasins",
+    "invite": "Choisissez vos supermarchés : nous vous prévenons quand un produit de votre liste est en promotion dans leurs prospectus.",
+    "change": "Modifier",
+    "on_list": "{{n}} produits de votre liste sont en promotion",
+    "no_flyer": "Prospectus pas encore relié : magasins proches uniquement",
+    "disclaimer": "Prix issus des prospectus, ils peuvent changer : vérifiez en magasin."
   }
 }

@@ -250,6 +250,12 @@ export default function AiRecipes() {
                   onLoad={() => setFotoPiatto('pronta')}
                   onError={() => setFotoPiatto('assente')}
                 />
+                {/* AI Act art. 50: l'immagine e' sintetica, va detto */}
+                {fotoPiatto === 'pronta' && (
+                  <span style={{ position: 'absolute', right: 8, bottom: 8, zIndex: 3, fontSize: '0.7rem', background: 'rgba(0,0,0,0.7)', color: '#fff', padding: '2px 8px', borderRadius: 8 }}>
+                    {t('recipes.ai_image')}
+                  </span>
+                )}
               </div>
             )}
 

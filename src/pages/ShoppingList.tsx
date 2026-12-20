@@ -128,12 +128,13 @@ export default function ShoppingList() {
           <button onClick={() => setSceltaAperta(true)} style={{ background: 'none', border: 'none', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', padding: '6px 4px' }}>
             {t('offers.change', { defaultValue: 'Cambia' })}
           </button>
-          {caricate && inOfferta > 0 && (
+          {caricate && inOfferta > 0 && (<>
             <p style={{ width: '100%', margin: '6px 0 0', color: '#FFD60A', fontWeight: 700, fontSize: '0.9rem' }}>
               <Tag size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
               {t('offers.on_list', { defaultValue: '{{n}} prodotti della tua lista sono in offerta', n: inOfferta })}
             </p>
-          )}
+            <p style={{ width: '100%', margin: '2px 0 0', color: 'var(--text-muted)', fontSize: '0.75rem' }}>{t('offers.disclaimer')}</p>
+          </>)}
         </div>
       )}
 

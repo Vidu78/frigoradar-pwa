@@ -6,7 +6,7 @@ import { nascondiPro } from '../lib/nativeApp';
 
 export default function SavingsStats() {
   const { t } = useTranslation();
-  const { stats, isPro } = useAuthStore();
+  const { stats, isPro, session } = useAuthStore();
   const navigate = useNavigate();
 
   const total = stats.saved + stats.wasted;
@@ -32,8 +32,12 @@ export default function SavingsStats() {
   };
 
   // Calcolo KPI Avanzati (Marketing & Executive Level)
-  const co2SavedKg = (stats.saved * 0.45).toFixed(1); // 1€ di cibo equivale a ~0.45kg CO2 medi salvati
-  const estimatedAnnualSavings = (stats.saved * 12 + 140).toFixed(0);
+  // Fattore medio indicativo senza fonte citabile: a schermo e' detto che e' una stima
+  const co2SavedKg = (stats.saved * 0.45).toFixed(1);
+  // Proiezione solo dai dati dell'utente: risparmio medio al giorno da quando
+  // ha l'account (almeno 30 giorni, per non gonfiare i primi giorni) per 365.
+  const giorni = Math.max(30, (Date.now() - new Date(session?.user?.created_at ?? Date.now()).getTime()) / 86_400_000);
+  const estimatedAnnualSavings = (stats.saved / giorni * 365).toFixed(0);
 
   // nell'app iOS niente invito al PRO: non si puo' comprare li'
   if (nascondiPro(isPro)) return null;
@@ -114,6 +118,7 @@ export default function SavingsStats() {
           </div>
         </div>
       </div>
+      <p style={{ margin: '8px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('stats.estimate_note')}</p>
 
       {/* Gamification Badge */}
       <div style={{ marginTop: '12px', background: 'rgba(50, 215, 75, 0.08)', padding: '12px 16px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1px solid rgba(50, 215, 75, 0.15)' }}>
