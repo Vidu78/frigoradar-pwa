@@ -5,6 +5,7 @@ import { CATENE, nomeCatena } from '../data/catene';
 import { useOfferteStore, type Supermercati } from '../store/offerteStore';
 import { corrisponde, euro, giornoMese, type Offerta } from '../utils/offerte';
 import { authHeaders } from '../lib/api';
+import { useDialog } from '../lib/useDialog';
 
 const GIALLO = '#FFD60A'; // il cartellino del prezzo: distinto dall'arancio di "ce l'hai gia'"
 const pannello = { background: 'var(--bg-panel)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px' } as const;
@@ -50,6 +51,7 @@ export function SceltaSupermercati({ onClose }: { onClose: () => void }) {
   const [s, setS] = useState<Supermercati>(scelta());
   const [salvo, setSalvo] = useState(false);
   const [errore, setErrore] = useState('');
+  const dialogo = useDialog(onClose);
 
   const tocca = (id: string) => setS((p) => {
     const catene = p.catene.includes(id) ? p.catene.filter((c) => c !== id) : [...p.catene, id];
@@ -65,7 +67,7 @@ export function SceltaSupermercati({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="titolo-super" onClick={onClose}
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-super" onClick={onClose}
       style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', zIndex: 1000, display: 'flex', alignItems: 'flex-end' }}>
       <div onClick={(e) => e.stopPropagation()}
         style={{ background: 'var(--bg-panel-solid)', width: '100%', maxHeight: '85dvh', overflowY: 'auto', borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: '20px 16px calc(20px + env(safe-area-inset-bottom))', color: 'white' }}>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
 import { X, Calendar, Refrigerator, Box, Camera, Loader2, Weight, Search, AlertTriangle } from 'lucide-react';
 import { addDays, format } from 'date-fns';
@@ -73,6 +74,7 @@ const PRODUCE_ITEMS = [
 ];
 
 export default function AddItemModal({ initialData, initialInputMode, onSave, onClose }: AddItemModalProps) {
+  const dialogo = useDialog(onClose);
   const { t, i18n } = useTranslation();
   const { showToast } = useToastStore();
   const [inputMode, setInputMode] = useState<'manual' | 'photo' | 'produce'>(initialInputMode || 'manual');
@@ -349,7 +351,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
   };
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-aggiungi" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.8)', zIndex: 1000,
       display: 'flex', alignItems: 'flex-end',
@@ -371,7 +373,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
         {/* Header fisso (non scrolla) */}
         <div style={{ padding: '0 24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-            <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600 }}>
+            <h3 id="titolo-aggiungi" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600 }}>
               {initialData?.barcode ? t('add_item.title_confirm', 'Conferma Prodotto') : t('add_item.title_add', 'Aggiungi Prodotto')}
             </h3>
             <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
@@ -491,6 +493,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 <Search size={18} color="rgba(255,255,255,0.4)" />
                 <input
                   type="text"
+                  aria-label={t('add_item.produce_search', 'Cerca frutto o verdura...')}
                   placeholder={t('add_item.produce_search', 'Cerca frutto o verdura...')}
                   value={produceSearch}
                   onChange={e => setProduceSearch(e.target.value)}
@@ -574,6 +577,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                       <input
                         type="number"
                         step="0.01"
+                        aria-label={t('add_item.produce_weight', 'Peso')}
                         placeholder={t('add_item.produce_weight_placeholder', 'es. 0.550')}
                         value={produceWeight}
                         onChange={e => setProduceWeight(e.target.value)}
@@ -608,8 +612,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
 
           {inputMode !== 'produce' && (
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.name', 'Nome Prodotto')}</label>
-            <input 
+            <label htmlFor="campo-name" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.name', 'Nome Prodotto')}</label>
+            <input id="campo-name" 
               type="text" 
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -623,8 +627,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
 
           {inputMode !== 'produce' && (
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.category', 'Categoria')}</label>
-            <select 
+            <label htmlFor="campo-category" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.category', 'Categoria')}</label>
+            <select id="campo-category" 
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="input-field"
@@ -640,10 +644,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
           {/* Data di Acquisto e Data di Scadenza — nascoste in produce mode */}
           {inputMode !== 'produce' && <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.purchase_date', 'Data Acquisto')}</label>
+              <label htmlFor="campo-purchase_date" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.purchase_date', 'Data Acquisto')}</label>
               <div style={{ position: 'relative' }}>
                 <Calendar size={18} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                <input 
+                <input id="campo-purchase_date" 
                   type="date" 
                   value={purchaseDate}
                   onChange={(e) => setPurchaseDate(e.target.value)}
@@ -655,11 +659,11 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
             </div>
 
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.expiry', 'Scadenza')}</label>
+              <label htmlFor="campo-expiry" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.expiry', 'Scadenza')}</label>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <div style={{ position: 'relative', flex: 1 }}>
                   <Calendar size={18} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
-                  <input 
+                  <input id="campo-expiry" 
                     type="date" 
                     value={expiry}
                     onChange={(e) => {
@@ -733,7 +737,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
           {/* Quantità e Unità di Misura — nascoste in produce mode */}
           {inputMode !== 'produce' && <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 0.8fr', gap: '16px' }}>
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.quantity', 'Quantità')}</label>
+              <label htmlFor="campo-quantity" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.quantity', 'Quantità')}</label>
               {unit === 'pz' ? (
                 <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-panel)', borderRadius: '12px', padding: '4px', border: '1px solid var(--border)' }}>
                   <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'white', fontSize: '1.2rem', cursor: 'pointer' }}>-</button>
@@ -741,7 +745,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   <button type="button" onClick={() => setQuantity(quantity + 1)} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'white', fontSize: '1.2rem', cursor: 'pointer' }}>+</button>
                 </div>
               ) : (
-                <input 
+                <input id="campo-quantity" 
                   type="number" 
                   step={unit === 'kg' || unit === 'l' ? '0.1' : '1'}
                   value={quantity}
@@ -755,8 +759,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
             </div>
 
             <div>
-              <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.unit', 'Unità')}</label>
-              <select 
+              <label htmlFor="campo-unit" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.unit', 'Unità')}</label>
+              <select id="campo-unit" 
                 value={unit}
                 onChange={(e) => {
                   const newUnit = e.target.value;

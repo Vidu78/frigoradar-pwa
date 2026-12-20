@@ -1,12 +1,20 @@
 import { useDialogStore } from '../store/dialogStore';
 import { AlertCircle, CheckCircle2, Info, AlertTriangle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useDialog } from '../lib/useDialog';
 
 export default function PremiumDialog() {
-  const { t } = useTranslation();
-  const { isOpen, options, closeDialog } = useDialogStore();
+  const { isOpen, options } = useDialogStore();
+  // Montata solo quando e' aperta: cosi' useDialog prende e restituisce il fuoco
+  return isOpen && options ? <Finestra /> : null;
+}
 
-  if (!isOpen || !options) return null;
+function Finestra() {
+  const { t } = useTranslation();
+  const { options, closeDialog } = useDialogStore();
+  const dialogo = useDialog(() => closeDialog(false));
+
+  if (!options) return null;
 
   const {
     title,
@@ -37,7 +45,7 @@ export default function PremiumDialog() {
   }
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-avviso" style={{
       position: 'fixed', inset: 0, zIndex: 100000,
       background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(10px)',
       display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -65,7 +73,7 @@ export default function PremiumDialog() {
         </div>
 
         {/* Testo */}
-        <h2 style={{ margin: '0 0 12px 0', fontSize: '1.4rem', fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
+        <h2 id="titolo-avviso" style={{ margin: '0 0 12px 0', fontSize: '1.4rem', fontWeight: 800, color: 'white', letterSpacing: '-0.5px' }}>
           {title}
         </h2>
         <div style={{ margin: '0 0 28px 0', color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem', lineHeight: '1.5', whiteSpace: 'pre-wrap' }}>

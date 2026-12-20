@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { Html5Qrcode } from 'html5-qrcode';
 import { X, Loader2, ScanLine } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ interface BarcodeScannerModalProps {
 }
 
 export default function BarcodeScannerModal({ onClose, onSuccess }: BarcodeScannerModalProps) {
+  const dialogo = useDialog(onClose);
   const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [hasCameraError, setHasCameraError] = useState(false);
@@ -50,7 +52,7 @@ export default function BarcodeScannerModal({ onClose, onSuccess }: BarcodeScann
   }, [onSuccess]);
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-scanner" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.85)', zIndex: 1200,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -72,7 +74,7 @@ export default function BarcodeScannerModal({ onClose, onSuccess }: BarcodeScann
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
             <ScanLine color="var(--primary)" size={24} />
-            <h2 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'white' }}>{t('scanner.product_title')}</h2>
+            <h2 id="titolo-scanner" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'white' }}>{t('scanner.product_title')}</h2>
           </div>
           
           {loading ? (

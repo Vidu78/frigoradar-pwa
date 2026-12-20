@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { useInventoryStore, type PendingRecipe } from '../store/inventoryStore';
 import { useToastStore } from '../store/toastStore';
 import { X, CheckCircle2 } from 'lucide-react';
@@ -10,6 +11,7 @@ interface ConfirmCookModalProps {
 }
 
 export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalProps) {
+  const dialogo = useDialog(onClose);
   const { t } = useTranslation();
   const { consumeRecipeIngredients, setPendingRecipe } = useInventoryStore();
   
@@ -56,7 +58,7 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
 
   if (success) {
     return (
-      <div style={{
+      <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-cucinato" style={{
         position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
         background: 'rgba(0,0,0,0.8)', zIndex: 1000,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -66,7 +68,7 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
           <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(50, 215, 75, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
             <CheckCircle2 size={48} color="#32D74B" />
           </div>
-          <h2 style={{ color: 'white', margin: 0 }}>{t('cook.done_title')}</h2>
+          <h2 id="titolo-cucinato" style={{ color: 'white', margin: 0 }}>{t('cook.done_title')}</h2>
           <p style={{ color: 'var(--text-muted)' }}>{t('cook.done_sub')}</p>
         </div>
       </div>
@@ -74,7 +76,7 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
   }
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-cucina" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.8)', zIndex: 1000,
       display: 'flex', alignItems: 'flex-end',
@@ -90,7 +92,7 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
       }}>
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600, color: 'white' }}>
+          <h3 id="titolo-cucina" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600, color: 'white' }}>
             {t('cook.title')}
           </h3>
           <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>

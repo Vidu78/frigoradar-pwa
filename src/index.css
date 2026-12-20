@@ -139,7 +139,8 @@ body {
 
 /* Buttons */
 .btn-primary {
-  background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+  /* verde scurito solo qui: il bianco su #2ECC71 era 2,1:1, ora 4,7-5,4:1 (WCAG AA) */
+  background: linear-gradient(135deg, #1E8449 0%, #1B7A43 100%);
   color: #fff;
   border: none;
   padding: 14px 24px;
@@ -200,7 +201,8 @@ body {
 
 .input-field {
   background: rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--border);
+  /* bordo del campo visibile: 3:1 sul pannello (WCAG 1.4.11) */
+  border: 1px solid rgba(255, 255, 255, 0.4);
   color: var(--text-main);
   padding: 14px 16px;
   border-radius: 12px;
@@ -216,7 +218,7 @@ body {
 }
 
 .input-field::placeholder {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 /* Animations */
@@ -282,3 +284,6 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Le finestre modali prendono il fuoco all'apertura (useDialog): niente cornice sul contenitore */
+[role="dialog"]:focus { outline: none; }

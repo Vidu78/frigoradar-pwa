@@ -3,6 +3,7 @@ import { StorageImage } from '../components/StorageImage';
 import { useAuthStore } from '../store/authStore';
 import { supabase } from '../lib/supabase';
 import { User, CheckCircle2, Loader2, LogOut, ChevronRight, Settings, Users, Bell, Palette, LifeBuoy, Globe, X, Receipt } from 'lucide-react';
+import Dialogo from '../components/Dialogo';
 import SavingsStats from '../components/SavingsStats';
 import { useTranslation } from 'react-i18next';
 import { useDialogStore } from '../store/dialogStore';
@@ -232,7 +233,7 @@ export default function Profile() {
           <User size={24} />
         </div>
         <div>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0 }}>{t('profile.title')}</h1>
+          <h2 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0 }}>{t('profile.title')}</h2>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>
             {session?.user?.is_anonymous ? t('auth.guest_name') : session?.user?.email}
           </p>
@@ -359,10 +360,11 @@ export default function Profile() {
         
         <form onSubmit={handleUpdate} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
+            <label htmlFor="profilo-nome" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
               {t('profile.display_name')}
             </label>
             <input 
+              id="profilo-nome"
               type="text" 
               value={name}
               onChange={(e) => setName(e.target.value)}
@@ -412,10 +414,10 @@ export default function Profile() {
       {/* --- MODALS --- */}
       {/* NOTIFICATIONS MODAL */}
       {showNotificationsModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowNotificationsModal(false)} labelledBy="titolo-notifiche" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', borderRadius: '24px', padding: '24px', position: 'relative' }}>
             <button aria-label={t('common.close')} onClick={() => setShowNotificationsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
-            <h2 style={{ marginTop: 0, marginBottom: '16px' }}>{t('profile.notifications')}</h2>
+            <h2 id="titolo-notifiche" style={{ marginTop: 0, marginBottom: '16px' }}>{t('profile.notifications')}</h2>
             <p style={{ color: 'var(--text-muted)' }}>{t('profile.notifications_sub')}</p>
             
             <div style={{ 
@@ -464,15 +466,15 @@ export default function Profile() {
               </div>
             )}
           </div>
-        </div>
+        </Dialogo>
       )}
 
       {/* RECEIPTS MODAL */}
       {showReceiptsModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowReceiptsModal(false)} labelledBy="titolo-scontrini" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', maxHeight: '80vh', borderRadius: '24px', padding: '24px', position: 'relative', display: 'flex', flexDirection: 'column' }}>
             <button aria-label={t('common.close')} onClick={() => setShowReceiptsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
-            <h2 style={{ marginTop: 0, marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}><Receipt size={24} color="#FF9F0A"/> {t('profile.my_receipts')}</h2>
+            <h2 id="titolo-scontrini" style={{ marginTop: 0, marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}><Receipt size={24} color="#FF9F0A"/> {t('profile.my_receipts')}</h2>
             
             <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {loadingReceipts ? (
@@ -499,19 +501,20 @@ export default function Profile() {
               )}
             </div>
           </div>
-        </div>
+        </Dialogo>
       )}
 
       {/* PREFERENCES MODAL */}
       {showPreferencesModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowPreferencesModal(false)} labelledBy="titolo-preferenze" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', borderRadius: '24px', padding: '24px', position: 'relative' }}>
             <button aria-label={t('common.close')} onClick={() => setShowPreferencesModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
-            <h2 style={{ marginTop: 0, marginBottom: '24px' }}>{t('profile.preferences')}</h2>
+            <h2 id="titolo-preferenze" style={{ marginTop: 0, marginBottom: '24px' }}>{t('profile.preferences')}</h2>
             
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-              <span>{t('profile.language')}</span>
+              <label htmlFor="profilo-lingua">{t('profile.language')}</label>
               <select 
+                id="profilo-lingua"
                 value={i18n.language.substring(0, 2)} 
                 onChange={(e) => i18n.changeLanguage(e.target.value)}
                 style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: '8px 16px', borderRadius: '20px', outline: 'none' }}
@@ -534,15 +537,15 @@ export default function Profile() {
               <span style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('profile.theme_system')}</span>
             </div>
           </div>
-        </div>
+        </Dialogo>
       )}
 
       {/* SETTINGS MODAL */}
       {showSettingsModal && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowSettingsModal(false)} labelledBy="titolo-impostazioni" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', borderRadius: '24px', padding: '24px', position: 'relative' }}>
             <button aria-label={t('common.close')} onClick={() => setShowSettingsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
-            <h2 style={{ marginTop: 0, marginBottom: '24px' }}>{t('profile.settings')}</h2>
+            <h2 id="titolo-impostazioni" style={{ marginTop: 0, marginBottom: '24px' }}>{t('profile.settings')}</h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>{t('profile.settings_sub')}</p>
             
             <button onClick={handleExportCsv} style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', background: 'transparent', color: 'white', cursor: 'pointer', marginBottom: '12px' }}>
@@ -553,7 +556,7 @@ export default function Profile() {
               {deleting ? <Loader2 size={18} className="animate-spin" /> : t('profile.delete_account')}
             </button>
           </div>
-        </div>
+        </Dialogo>
       )}
 
     </div>

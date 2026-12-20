@@ -17,7 +17,7 @@ export default function Toast() {
   const Icon = config.icon;
 
   return (
-    <div style={{
+    <div role={type === 'error' ? 'alert' : 'status'} style={{
       position: 'fixed',
       top: '30px',
       left: '50%',

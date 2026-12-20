@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { X, Plus, Minus, Flame, Box, ShieldCheck, Heart, AlertTriangle, ScanBarcode, Snowflake, PackageOpen, ShoppingCart, Check, Trash2, Lightbulb } from 'lucide-react';
 import { getExpirationStatus } from '../utils/expirationEngine';
 import BarcodeScannerModal from './BarcodeScannerModal';
@@ -21,6 +22,7 @@ interface ProductDetailModalProps {
 }
 
 export default function ProductDetailModal({ item, onClose, onUpdateQuantity, onDelete, onRefreshItem, onUpdateProduct }: ProductDetailModalProps) {
+  const dialogo = useDialog(onClose);
   const { t } = useTranslation();
   const { showToast } = useToastStore();
   const imageUrl = useStorageUrl(item.image_url, 'product_images');
@@ -117,7 +119,7 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
   const calories = item.nutritional_info?.calories_per_100g || item.nutritional_info?.calories || null;
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-prodotto" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.85)', zIndex: 1100,
       display: 'flex', alignItems: 'flex-end',
@@ -160,7 +162,7 @@ export default function ProductDetailModal({ item, onClose, onUpdateQuantity, on
           
           {/* Titolo e Scadenza */}
           <div>
-            <h2 style={{ margin: '0 0 8px 0', fontSize: '1.6rem', fontWeight: 800, color: 'white', lineHeight: '1.2' }}>{item.custom_name}</h2>
+            <h2 id="titolo-prodotto" style={{ margin: '0 0 8px 0', fontSize: '1.6rem', fontWeight: 800, color: 'white', lineHeight: '1.2' }}>{item.custom_name}</h2>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div style={{ background: expInfo.color + '22', color: expInfo.color, padding: '6px 12px', borderRadius: '12px', fontSize: '0.85rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                 <div style={{ width: 8, height: 8, borderRadius: '50%', background: expInfo.color, boxShadow: `0 0 8px ${expInfo.color}` }} />

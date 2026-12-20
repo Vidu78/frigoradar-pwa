@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import Dialogo from '../components/Dialogo';
 import { useTranslation } from 'react-i18next';
 import { StorageLink } from '../components/StorageImage';
 import { useLoyaltyStore, type LoyaltyCard } from '../store/loyaltyStore';
@@ -129,7 +130,7 @@ export default function LoyaltyWallet() {
   if (isAddingManual || scannedBarcode) {
     const previewFormat = scannedBarcode ? (scannedFormat || guessFormat(scannedBarcode)) : null;
     return (
-      <div style={{
+      <Dialogo onClose={resetAddFlow} labelledBy="titolo-nuova-carta" style={{
         position: 'fixed', inset: 0,
         background: 'linear-gradient(180deg, #0a0a0f 0%, #0f1520 100%)',
         zIndex: 200, display: 'flex', flexDirection: 'column',
@@ -143,7 +144,7 @@ export default function LoyaltyWallet() {
           >
             <X size={22} />
           </button>
-          <h2 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'white' }}>{t('loyalty.new_card')}</h2>
+          <h2 id="titolo-nuova-carta" style={{ margin: 0, fontSize: '1.1rem', fontWeight: 700, color: 'white' }}>{t('loyalty.new_card')}</h2>
           <div style={{ width: 44 }} />
         </div>
 
@@ -190,6 +191,7 @@ export default function LoyaltyWallet() {
             <CreditCard size={20} color={scannedBarcode ? '#00FFAA' : 'rgba(255,255,255,0.3)'} />
             <input
               type="text"
+              aria-label={t('loyalty.code_placeholder')}
               placeholder={t('loyalty.code_placeholder')}
               value={scannedBarcode || ''}
               onChange={e => { setScannedBarcode(e.target.value); setScannedFormat(null); }}
@@ -223,6 +225,7 @@ export default function LoyaltyWallet() {
             <Search size={18} color="rgba(255,255,255,0.35)" />
             <input
               type="search"
+              aria-label={t('loyalty.search_store')}
               placeholder={t('loyalty.search_store')}
               value={brandQuery}
               onChange={e => setBrandQuery(e.target.value)}
@@ -275,6 +278,7 @@ export default function LoyaltyWallet() {
               <CreditCard size={18} color="rgba(255,255,255,0.3)" />
               <input
                 type="text"
+                aria-label={t('loyalty.custom_name')}
                 placeholder={t('loyalty.custom_name')}
                 value={customStoreName}
                 onChange={e => setCustomStoreName(e.target.value)}
@@ -308,17 +312,17 @@ export default function LoyaltyWallet() {
             )}
           </button>
         </div>
-      </div>
+      </Dialogo>
     );
   }
 
   return (
     <div style={{ height: '100%', display: 'flex', flexDirection: 'column', padding: '20px', paddingBottom: '100px' }}>
         <div style={{ paddingBottom: '20px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-          <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <h1 style={{ margin: 0, fontSize: '1.5em', display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Wallet color="var(--primary)" size={28} />
             {t('loyalty.title')}
-          </h2>
+          </h1>
         </div>
 
         <div style={{ flex: 1, overflowY: 'auto', padding: '20px 0', display: 'flex', flexDirection: 'column', gap: '16px' }}>

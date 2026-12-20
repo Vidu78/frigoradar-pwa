@@ -1,8 +1,9 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { X, ChevronRight, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '../store/authStore';
 import { nascondiPro } from '../lib/nativeApp';
+import { useDialog } from '../lib/useDialog';
 
 interface GuidedTourProps {
   onComplete: () => void;
@@ -70,7 +71,7 @@ export default function WelcomeTutorialModal({ onComplete }: GuidedTourProps) {
   const [step, setStep] = useState(0);
   const [targetRect, setTargetRect] = useState<DOMRect | null>(null);
   const [animating, setAnimating] = useState(false);
-  const tooltipRef = useRef<HTMLDivElement>(null);
+  const dialogo = useDialog(onComplete);
 
   const { isPro } = useAuthStore();
   // nell'app iOS senza PRO quelle schede non ci sono: niente passi del tour a vuoto
@@ -255,7 +256,7 @@ export default function WelcomeTutorialModal({ onComplete }: GuidedTourProps) {
 
       {/* Tooltip card */}
       <div
-        ref={tooltipRef}
+        {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-tour"
         style={{
           ...getTooltipStyle(),
           background: 'linear-gradient(145deg, #0f1a14, #0a1410)',
@@ -305,7 +306,7 @@ export default function WelcomeTutorialModal({ onComplete }: GuidedTourProps) {
         </div>
 
         {/* Title & desc */}
-        <h3 style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>
+        <h3 id="titolo-tour" style={{ margin: '0 0 8px', fontSize: '1.05rem', fontWeight: 800, color: 'white', lineHeight: 1.3 }}>
           {t(`tutorial.${current.id}_title`)}
         </h3>
         <p style={{ margin: '0 0 20px', color: 'rgba(255,255,255,0.6)', fontSize: '0.88rem', lineHeight: '1.5' }}>

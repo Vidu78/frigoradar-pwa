@@ -1,4 +1,5 @@
 import { X, Plus, Link as LinkIcon, Image as ImageIcon } from 'lucide-react';
+import { useDialog } from '../lib/useDialog';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +12,7 @@ interface BarcodeAssociationModalProps {
 }
 
 export default function BarcodeAssociationModal({ scannedData, candidates, onClose, onAddNew, onAssociate }: BarcodeAssociationModalProps) {
+  const dialogo = useDialog(onClose);
   const { t } = useTranslation();
   const [associating, setAssociating] = useState<string | null>(null);
 
@@ -29,7 +31,7 @@ export default function BarcodeAssociationModal({ scannedData, candidates, onClo
   };
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-associa" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.8)', zIndex: 1100,
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px',
@@ -41,7 +43,7 @@ export default function BarcodeAssociationModal({ scannedData, candidates, onClo
         boxShadow: '0 20px 40px rgba(0,0,0,0.5)'
       }}>
         <div style={{ padding: '20px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700 }}>{t('barcode_assoc.title')}</h3>
+          <h3 id="titolo-associa" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700 }}>{t('barcode_assoc.title')}</h3>
           <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
         </div>
 

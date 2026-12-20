@@ -144,6 +144,7 @@ export default function ShoppingList() {
           type="text" 
           value={newItemName}
           onChange={e => setNewItemName(e.target.value)}
+          aria-label={t('shopping.add_placeholder')}
           placeholder={t('shopping.add_placeholder')} 
           style={{
             flex: 1, padding: '16px', borderRadius: '16px',

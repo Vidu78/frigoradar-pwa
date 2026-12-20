@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDialog } from '../lib/useDialog';
 import { authHeaders, limiteRaggiunto, aiOccupata } from '../lib/api';
 import { X, Camera, Loader2, Check, Receipt, AlertTriangle } from 'lucide-react';
 import { useToastStore } from '../store/toastStore';
@@ -16,6 +17,7 @@ interface ReceiptScannerModalProps {
 }
 
 export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScannerModalProps) {
+  const dialogo = useDialog(onClose);
   const { session } = useAuthStore();
   const { t, i18n } = useTranslation();
   const { showToast } = useToastStore();
@@ -242,7 +244,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
   const allSaved = items.length > 0 && items.every(i => i.status === 'saved');
 
   return (
-    <div style={{
+    <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-scontrino" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
       background: 'rgba(0,0,0,0.85)', zIndex: 1200,
       display: 'flex', alignItems: 'flex-end',
@@ -258,7 +260,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
       }}>
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <h3 id="titolo-scontrino" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '8px' }}>
             <Receipt size={24} color="var(--primary)" />
             {step === 'camera' ? t('receipt.title') : t('receipt.cart_title')}
           </h3>

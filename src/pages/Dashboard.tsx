@@ -357,6 +357,7 @@ export default function Dashboard() {
           <Search size={20} color="var(--text-muted)" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
           <input 
             type="text" 
+            aria-label={t('dashboard.search')}
             placeholder={t('dashboard.search')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -479,7 +480,11 @@ export default function Dashboard() {
                       const isExpired = expInfo.status === 'EXPIRED';
                       
                       return (
-                        <div key={item.id} className="glass-panel" onClick={() => setSelectedProduct(item)} style={{ 
+                        <div key={item.id} className="glass-panel" onClick={() => setSelectedProduct(item)}
+                          // contiene i pulsanti +/-, quindi non puo' essere un <button>: tastiera a mano
+                          role="button" tabIndex={0} aria-label={item.custom_name ?? undefined}
+                          onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); setSelectedProduct(item); } }}
+                          style={{ 
                           padding: '12px', display: 'flex', flexDirection: 'column', gap: '12px', 
                           borderTop: `3px solid ${expInfo.color}`,
                           background: isExpired ? 'rgba(255, 59, 48, 0.05)' : 'var(--bg-panel)',

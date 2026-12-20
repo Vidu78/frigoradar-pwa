@@ -307,6 +307,7 @@ export default function FamilySharing() {
                 type="text" 
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                aria-label={t('family.code_placeholder')}
                 placeholder={t('family.code_placeholder')}
                 maxLength={10}
                 style={{ flex: 1, background: 'rgba(0,0,0,0.5)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '14px', padding: '0 16px', color: '#fff', fontSize: '18px', letterSpacing: '3px', textTransform: 'uppercase', fontWeight: 700 }}

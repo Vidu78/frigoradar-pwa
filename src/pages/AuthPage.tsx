@@ -117,10 +117,10 @@ export default function AuthPage() {
         <div style={{ width: '100%', background: '#081414', border: '3px solid #000', borderRadius: '12px', padding: '16px', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: 'inset 0 0 20px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.6), inset 0px 1px 1px rgba(255,255,255,0.05)' }}>
           
           {/* Logo FrigoRadar Premium LED */}
-          <div style={{ fontFamily: '"Outfit", sans-serif', fontWeight: 800, fontSize: '1.8rem', color: ledColor, textShadow: `0 0 12px ${ledColor}, 0 0 24px ${ledColor}`, letterSpacing: '1px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Refrigerator size={28} />
+          <h1 style={{ margin: 0, fontFamily: '"Outfit", sans-serif', fontWeight: 800, fontSize: '1.8rem', color: ledColor, textShadow: `0 0 12px ${ledColor}, 0 0 24px ${ledColor}`, letterSpacing: '1px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <Refrigerator size={28} aria-hidden="true" />
             FrigoRadar
-          </div>
+          </h1>
 
         </div>
 
@@ -131,7 +131,7 @@ export default function AuthPage() {
           </p>
 
           {error && (
-            <div style={{ padding: '12px', borderRadius: '8px', marginBottom: '20px', backgroundColor: 'rgba(255, 99, 71, 0.1)', color: '#FF6B5B', fontSize: '0.9rem', textAlign: 'center' }}>
+            <div role="alert" style={{ padding: '12px', borderRadius: '8px', marginBottom: '20px', backgroundColor: 'rgba(255, 99, 71, 0.1)', color: '#FF6B5B', fontSize: '0.9rem', textAlign: 'center' }}>
               {error}
             </div>
           )}

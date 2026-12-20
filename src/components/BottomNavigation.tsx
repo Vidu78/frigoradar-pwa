@@ -54,7 +54,7 @@ export default function BottomNavigation({ activeTab, onTabChange, onAddClick }:
           gap: '4px',
           padding: 0,
           cursor: 'pointer',
-          color: attiva ? colore : 'rgba(255,255,255,0.4)',
+          color: attiva ? colore : 'rgba(255,255,255,0.6)', // 0.4 era 3,8:1, sotto AA
           transition: 'color 0.3s',
         }}
       >

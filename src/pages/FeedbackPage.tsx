@@ -81,8 +81,9 @@ export default function FeedbackPage() {
           </div>
         </div>
 
-        <label style={etichetta}>{t('feedback.phone')}</label>
+        <label htmlFor="fb-phone" style={etichetta}>{t('feedback.phone')}</label>
         <input
+          id="fb-phone"
           style={campo}
           placeholder={t('feedback.phone_placeholder')}
           value={risposte.telefono || ''}
@@ -91,8 +92,8 @@ export default function FeedbackPage() {
 
         {DOMANDE_CHIUSE.map((q) => (
           <div key={q}>
-            <label style={etichetta}>{t(`feedback.q_${q}`)}</label>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <label id={`fb-${q}`} style={etichetta}>{t(`feedback.q_${q}`)}</label>
+            <div role="group" aria-labelledby={`fb-${q}`} style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               {SCELTE_SI_NO.map((s) => {
                 const scelto = risposte[q] === s;
                 return (
@@ -120,8 +121,9 @@ export default function FeedbackPage() {
 
         {DOMANDE_APERTE.map((q) => (
           <div key={q}>
-            <label style={etichetta}>{t(`feedback.q_${q}`)}</label>
+            <label htmlFor={`fb-${q}`} style={etichetta}>{t(`feedback.q_${q}`)}</label>
             <textarea
+              id={`fb-${q}`}
               style={{ ...campo, minHeight: '90px', resize: 'vertical', fontFamily: 'inherit' }}
               maxLength={MAX}
               placeholder={t(`feedback.ph_${q}`)}
@@ -132,8 +134,8 @@ export default function FeedbackPage() {
         ))}
 
         <div>
-          <label style={etichetta}>{t('feedback.recommend')}</label>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <label id="fb-recommend" style={etichetta}>{t('feedback.recommend')}</label>
+          <div role="group" aria-labelledby="fb-recommend" style={{ display: 'flex', gap: '8px' }}>
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -158,8 +160,9 @@ export default function FeedbackPage() {
         </div>
 
         <div>
-          <label style={etichetta}>{t('feedback.email')}</label>
+          <label htmlFor="fb-email" style={etichetta}>{t('feedback.email')}</label>
           <input
+            id="fb-email"
             style={campo}
             type="email"
             placeholder="mario@email.com"
