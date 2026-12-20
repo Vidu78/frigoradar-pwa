@@ -21,7 +21,7 @@ export default function AuthPage() {
   const [error, setError] = useState<string | null>(null);
 
   // LED States for the fridge design
-  const [ledColor, setLedColor] = useState('#00FFAA');
+  const [ledColor, setLedColor] = useState('var(--c-accent)');
   const [ledIntensity, setLedIntensity] = useState(100);
 
   // Un ospite (utente anonimo) arriva qui dal Profilo: resta sulla pagina
@@ -114,7 +114,7 @@ export default function AuthPage() {
         <div className="fridge-handle"></div>
 
         {/* Pannello Digitale FrigoRadar integrato nell'acciaio */}
-        <div style={{ width: '100%', background: '#081414', border: '3px solid #000', borderRadius: '12px', padding: '16px', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: 'inset 0 0 20px rgba(0,0,0,0.9), 0 5px 15px rgba(0,0,0,0.6), inset 0px 1px 1px rgba(255,255,255,0.05)' }}>
+        <div style={{ width: '100%', background: 'var(--c-bg)', border: '3px solid var(--c-rule)', borderRadius: '12px', padding: '16px', display: 'flex', justifyContent: 'center', alignItems: 'center', boxShadow: 'none' }}>
           
           {/* Logo FrigoRadar Premium LED */}
           <h1 style={{ margin: 0, fontFamily: '"Outfit", sans-serif', fontWeight: 800, fontSize: '1.8rem', color: ledColor, textShadow: `0 0 12px ${ledColor}, 0 0 24px ${ledColor}`, letterSpacing: '1px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -131,7 +131,7 @@ export default function AuthPage() {
           </p>
 
           {error && (
-            <div role="alert" style={{ padding: '12px', borderRadius: '8px', marginBottom: '20px', backgroundColor: 'rgba(255, 99, 71, 0.1)', color: '#FF6B5B', fontSize: '0.9rem', textAlign: 'center' }}>
+            <div role="alert" style={{ padding: '12px', borderRadius: '8px', marginBottom: '20px', backgroundColor: 'var(--c-bar)', color: 'var(--c-text)', fontSize: '0.9rem', textAlign: 'center' }}>
               {error}
             </div>
           )}
@@ -198,7 +198,7 @@ export default function AuthPage() {
             }}
             disabled={loading}
             style={{ 
-              width: '100%', background: 'white', color: '#333', border: 'none', padding: '12px', borderRadius: '12px', 
+              width: '100%', background: 'white', color: 'var(--c-accent-ink)', border: 'none', padding: '12px', borderRadius: '12px', 
               fontSize: '0.95rem', fontWeight: 600, cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px',
               marginBottom: '12px'
             }}>
@@ -218,7 +218,7 @@ export default function AuthPage() {
               onClick={() => askNativeApp({ type: 'apple-login' })}
               disabled={loading}
               style={{
-                width: '100%', background: 'black', color: 'white', border: '1px solid rgba(255,255,255,0.25)', padding: '12px', borderRadius: '12px',
+                width: '100%', background: 'var(--c-bar)', color: 'var(--c-text)', border: '1px solid var(--c-rule)', padding: '12px', borderRadius: '12px',
                 fontSize: '0.95rem', fontWeight: 600, cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px',
                 marginBottom: '12px'
               }}>
@@ -252,7 +252,7 @@ export default function AuthPage() {
             </button>
             
             {/* LED Controls */}
-            <div style={{ display: 'flex', gap: '15px', alignItems: 'center', padding: '8px 16px', background: 'rgba(0,0,0,0.3)', borderRadius: '20px' }}>
+            <div style={{ display: 'flex', gap: '15px', alignItems: 'center', padding: '8px 16px', background: 'var(--c-bar)', borderRadius: '20px' }}>
               <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('auth.led')}</span>
               <input type="color" value={ledColor} onChange={(e) => setLedColor(e.target.value)} style={{ width: '24px', height: '24px', padding: 0, border: 'none', borderRadius: '50%', background: 'transparent', cursor: 'pointer' }} title={t('auth.led_color')} />
               <input type="range" min="0" max="100" value={ledIntensity} onChange={(e) => setLedIntensity(Number(e.target.value))} style={{ width: '80px', accentColor: ledColor, height: '4px' }} title={t('auth.led_intensity')} />

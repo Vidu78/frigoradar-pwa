@@ -82,9 +82,9 @@ export default function ShoppingList() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '120px', minHeight: '100%', color: 'white' }}>
+    <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', minHeight: '100%', color: 'var(--c-text)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-        <div style={{ background: 'var(--primary)', padding: '10px', borderRadius: '14px', color: 'black' }}>
+        <div style={{ background: 'var(--primary)', padding: '10px', borderRadius: '14px', color: 'var(--c-accent-ink)' }}>
           <ShoppingCart size={24} />
         </div>
         <div style={{ flex: 1 }}>
@@ -95,7 +95,7 @@ export default function ShoppingList() {
         </div>
         <button 
           onClick={() => setShowWallet(true)}
-          style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: '10px 14px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 'bold' }}
+          style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', padding: '10px 14px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 'bold' }}
         >
           <CreditCard size={18} /> {t('nav.loyalty')}
         </button>
@@ -106,10 +106,10 @@ export default function ShoppingList() {
       {catene.length === 0 ? (
         <button onClick={() => setSceltaAperta(true)} style={{
           width: '100%', textAlign: 'left', marginBottom: '20px', padding: '16px', borderRadius: '16px',
-          background: 'rgba(255,214,10,0.08)', border: '1px solid rgba(255,214,10,0.4)', color: 'white', cursor: 'pointer'
+          background: 'var(--c-surface)', border: '1px solid var(--c-rule)', color: 'var(--c-text)', cursor: 'pointer'
         }}>
           <span style={{ display: 'flex', alignItems: 'center', gap: 8, fontWeight: 700, fontSize: '1rem' }}>
-            <Tag size={18} color="#FFD60A" /> {t('offers.where', { defaultValue: 'Dove fai la spesa?' })}
+            <Tag size={18} color="var(--c-accent)" /> {t('offers.where', { defaultValue: 'Dove fai la spesa?' })}
           </span>
           <span style={{ display: 'block', marginTop: 4, fontSize: '0.88rem', color: 'var(--text-muted)', lineHeight: 1.4 }}>
             {t('offers.invite', { defaultValue: 'Scegli i tuoi supermercati: ti avvisiamo quando un prodotto della lista è in offerta nei loro volantini.' })}
@@ -120,16 +120,16 @@ export default function ShoppingList() {
           {catene.map((c) => (
             <span key={c} style={{
               display: 'inline-flex', alignItems: 'center', gap: 4, padding: '6px 10px', borderRadius: 999, fontSize: '0.8rem', fontWeight: 600,
-              background: c === prima ? 'rgba(255,214,10,0.15)' : 'rgba(255,255,255,0.08)', color: c === prima ? '#FFD60A' : 'white'
+              background: c === prima ? 'var(--c-surface)' : 'var(--c-surface)', color: c === prima ? 'var(--c-accent)' : 'var(--c-text)'
             }}>
-              {c === prima && <Star size={12} fill="#FFD60A" />}{nomeCatena(c)}
+              {c === prima && <Star size={12} fill="var(--c-accent)" />}{nomeCatena(c)}
             </span>
           ))}
           <button onClick={() => setSceltaAperta(true)} style={{ background: 'none', border: 'none', color: 'var(--primary)', fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer', padding: '6px 4px' }}>
             {t('offers.change', { defaultValue: 'Cambia' })}
           </button>
           {caricate && inOfferta > 0 && (<>
-            <p style={{ width: '100%', margin: '6px 0 0', color: '#FFD60A', fontWeight: 700, fontSize: '0.9rem' }}>
+            <p style={{ width: '100%', margin: '6px 0 0', color: 'var(--c-accent)', fontWeight: 700, fontSize: '0.9rem' }}>
               <Tag size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
               {t('offers.on_list', { defaultValue: '{{n}} prodotti della tua lista sono in offerta', n: inOfferta })}
             </p>
@@ -149,11 +149,11 @@ export default function ShoppingList() {
           style={{
             flex: 1, padding: '16px', borderRadius: '16px',
             background: 'var(--bg-panel)', border: '1px solid var(--border)',
-            color: 'white', fontSize: '1rem'
+            color: 'var(--c-text)', fontSize: '1rem'
           }}
         />
         <button type="submit" disabled={!newItemName.trim()} style={{
-          background: 'var(--primary)', color: 'black', border: 'none',
+          background: 'var(--primary)', color: 'var(--c-accent-ink)', border: 'none',
           borderRadius: '16px', width: '54px', display: 'flex', alignItems: 'center', justifyContent: 'center',
           opacity: newItemName.trim() ? 1 : 0.5
         }}>
@@ -165,7 +165,7 @@ export default function ShoppingList() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {items.map(item => (
           <div key={item.id} style={{
-            background: 'var(--bg-panel)', border: `1px solid ${!item.checked && offerteVoce(item.name).length ? 'rgba(255,214,10,0.55)' : 'var(--border)'}`,
+            background: 'var(--bg-panel)', border: `1px solid ${!item.checked && offerteVoce(item.name).length ? 'var(--c-accent)' : 'var(--border)'}`,
             padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px',
             opacity: item.checked ? 0.6 : 1, transition: 'all 0.3s ease'
           }}>
@@ -179,7 +179,7 @@ export default function ShoppingList() {
             <span style={{ flex: 1, fontSize: '1.1rem', textDecoration: item.checked ? 'line-through' : 'none' }}>
               {item.name}
               {!item.checked && giaInCasa(item.name) > 0 && (
-                <span style={{ display: 'block', fontSize: '0.75rem', color: '#FF9F0A', fontWeight: 600, marginTop: '2px' }}>
+                <span style={{ display: 'block', fontSize: '0.75rem', color: 'var(--c-accent)', fontWeight: 600, marginTop: '2px' }}>
                   {t('shopping.already_have', { count: giaInCasa(item.name) })}
                 </span>
               )}
@@ -190,7 +190,7 @@ export default function ShoppingList() {
               <button 
                 onClick={() => setTransferItem({ id: item.id, name: item.name })}
                 style={{
-                  background: 'rgba(50, 215, 75, 0.2)', color: '#32D74B', border: 'none',
+                  background: 'var(--c-surface)', color: 'var(--c-brand)', border: 'none',
                   padding: '8px 12px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600,
                   display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer'
                 }}
@@ -201,7 +201,7 @@ export default function ShoppingList() {
 
             <button 
               onClick={() => removeItem(item.id)}
-              style={{ background: 'none', border: 'none', color: '#FF453A', padding: '4px', cursor: 'pointer' }}
+              style={{ background: 'none', border: 'none', color: 'var(--c-text)', padding: '4px', cursor: 'pointer' }}
             >
               <Trash2 size={20} />
             </button>

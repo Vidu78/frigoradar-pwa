@@ -10,7 +10,7 @@ import i18n from '../i18n/config';
 const SLIDES = [
   {
     gradient: 'linear-gradient(135deg, #00FFAA22, #00997744)',
-    accent: '#00FFAA',
+    accent: 'var(--c-accent)',
     id: 'intro',
     visual: (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '20px' }}>
@@ -18,8 +18,8 @@ const SLIDES = [
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {[`🥛 ${i18n.t('onboarding.demo_milk')}`, `🧀 ${i18n.t('onboarding.demo_cheese')}`, `🥩 ${i18n.t('onboarding.demo_meat')}`].map((item, i) => (
             <div key={i} style={{
-              background: 'rgba(0,255,170,0.10)', border: '1px solid rgba(0,255,170,0.3)',
-              borderRadius: '8px', padding: '6px 12px', color: 'white', fontSize: '0.8rem', fontWeight: 600,
+              background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
+              borderRadius: '8px', padding: '6px 12px', color: 'var(--c-text)', fontSize: '0.8rem', fontWeight: 600,
               animation: `slideIn 0.4s ${i * 0.15}s both`
             }}>{item}</div>
           ))}
@@ -29,16 +29,16 @@ const SLIDES = [
   },
   {
     gradient: 'linear-gradient(135deg, #64C8FF22, #64C8FF44)',
-    accent: '#64C8FF',
+    accent: 'var(--c-muted)',
     id: 'add',
     visual: (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '16px' }}>
         {[['📷', 'demo_barcode'], ['🧾', 'demo_photo'], ['✍️', 'demo_manual']].map(([emoji, chiave], i) => (
           <div key={chiave} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            {i > 0 && <div style={{ width: '1px', height: '80px', background: 'rgba(255,255,255,0.1)' }} />}
+            {i > 0 && <div style={{ width: '1px', height: '80px', background: 'var(--c-surface)' }} />}
             <div style={{ textAlign: 'center' }}>
               <div aria-hidden="true" style={{ fontSize: '50px', marginBottom: '8px' }}>{emoji}</div>
-              <div style={{ fontSize: '0.7rem', color: '#64C8FF', fontWeight: 700 }}>{i18n.t(`onboarding.${chiave}`)}</div>
+              <div style={{ fontSize: '0.7rem', color: 'var(--c-muted)', fontWeight: 700 }}>{i18n.t(`onboarding.${chiave}`)}</div>
             </div>
           </div>
         ))}
@@ -47,14 +47,14 @@ const SLIDES = [
   },
   {
     gradient: 'linear-gradient(135deg, #FF9F0A22, #FF9F0A44)',
-    accent: '#FF9F0A',
+    accent: 'var(--c-accent)',
     id: 'alerts',
     visual: (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '10px' }}>
         {[`🔔 ${i18n.t('onboarding.demo_alert')}`, `✉️ ${i18n.t('onboarding.demo_weekly')}`].map((item, i) => (
           <div key={i} style={{
-            background: 'rgba(255,159,10,0.12)', border: '1px solid rgba(255,159,10,0.3)',
-            borderRadius: '12px', padding: '10px 16px', color: 'white', fontSize: '0.85rem', fontWeight: 600,
+            background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
+            borderRadius: '12px', padding: '10px 16px', color: 'var(--c-text)', fontSize: '0.85rem', fontWeight: 600,
             maxWidth: '260px', animation: `slideIn 0.4s ${i * 0.15}s both`
           }}>{item}</div>
         ))}
@@ -101,8 +101,8 @@ export default function Onboarding() {
   return (
     <div style={{
       minHeight: '100dvh',
-      background: 'radial-gradient(circle at 30% 20%, rgba(0,255,170,0.06), transparent 50%), var(--bg-main)',
-      display: 'flex', flexDirection: 'column', color: 'white',
+      background: 'var(--c-surface), var(--bg-main)',
+      display: 'flex', flexDirection: 'column', color: 'var(--c-text)',
       overflow: 'hidden', position: 'relative'
     }}>
 
@@ -114,7 +114,7 @@ export default function Onboarding() {
               height: '4px',
               width: i === currentSlide ? '24px' : '8px',
               borderRadius: '2px',
-              background: i <= currentSlide ? slide.accent : 'rgba(255,255,255,0.15)',
+              background: i <= currentSlide ? slide.accent : 'var(--c-muted)',
               transition: 'all 0.35s ease',
               cursor: 'pointer'
             }} />
@@ -122,7 +122,7 @@ export default function Onboarding() {
         </div>
         <button
           onClick={handleSkip}
-          style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.9rem', cursor: 'pointer', fontWeight: 600 }}
+          style={{ background: 'none', border: 'none', color: 'var(--c-muted)', fontSize: '0.9rem', cursor: 'pointer', fontWeight: 600 }}
         >
           {t('common.skip')}
         </button>
@@ -158,7 +158,7 @@ export default function Onboarding() {
           <h1 style={{ margin: '0 0 12px', fontSize: '1.9rem', fontWeight: 900, lineHeight: 1.1 }}>
             {t(`onboarding.${slide.id}_title`)}
           </h1>
-          <p style={{ margin: 0, color: 'rgba(255,255,255,0.6)', fontSize: '1rem', lineHeight: '1.55' }}>
+          <p style={{ margin: 0, color: 'var(--c-muted)', fontSize: '1rem', lineHeight: '1.55' }}>
             {t(`onboarding.${slide.id}_desc`)}
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function Onboarding() {
             width: '100%', padding: '18px',
             background: `linear-gradient(135deg, ${slide.accent}, ${slide.accent}99)`,
             border: 'none', borderRadius: '20px',
-            color: '#000', fontWeight: 900, fontSize: '1.05rem',
+            color: 'var(--c-accent-ink)', fontWeight: 900, fontSize: '1.05rem',
             cursor: 'pointer',
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             boxShadow: `0 12px 32px ${slide.accent}40`,
@@ -190,7 +190,7 @@ export default function Onboarding() {
             <div key={i} style={{
               width: i === currentSlide ? '20px' : '6px', height: '6px',
               borderRadius: '3px',
-              background: i === currentSlide ? slide.accent : 'rgba(255,255,255,0.15)',
+              background: i === currentSlide ? slide.accent : 'var(--c-muted)',
               transition: 'all 0.3s'
             }} />
           ))}
@@ -198,10 +198,10 @@ export default function Onboarding() {
       </div>
 
       {isSubmitting && (
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, backdropFilter: 'blur(10px)' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'var(--c-scrim)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, backdropFilter: 'blur(10px)' }}>
           <div style={{ textAlign: 'center' }}>
             <div style={{ fontSize: '48px', marginBottom: '16px', animation: 'float 1s ease-in-out infinite' }}>🚀</div>
-            <h2 style={{ margin: 0, color: 'white' }}>{t('onboarding.configuring')}</h2>
+            <h2 style={{ margin: 0, color: 'var(--c-text)' }}>{t('onboarding.configuring')}</h2>
           </div>
         </div>
       )}

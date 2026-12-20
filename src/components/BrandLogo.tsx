@@ -20,17 +20,17 @@ export default function BrandLogo({ brand, name, size = 'md' }: Props) {
 
   return (
     <div style={{
-      background: '#fff', borderRadius: size === 'sm' ? 8 : 12,
+      background: 'var(--c-card)', borderRadius: size === 'sm' ? 8 : 12,
       height: h, minWidth: h + 12, maxWidth: size === 'sm' ? 120 : 190,
       padding: size === 'sm' ? '4px 8px' : '8px 12px', boxSizing: 'border-box',
       display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-      boxShadow: '0 2px 8px rgba(0,0,0,0.18)'
+      boxShadow: 'var(--shadow-card)'
     }}>
       {brand?.logo ? (
         <img src={brand.logo} alt={brand.name} style={{ maxHeight: imgMax, maxWidth: size === 'sm' ? 100 : 160, objectFit: 'contain', display: 'block' }} />
       ) : (
         <span style={{
-          color: brand?.color || '#2C3E50', fontWeight: 900, letterSpacing: '-0.3px',
+          color: brand?.color || 'var(--c-muted)', fontWeight: 900, letterSpacing: '-0.3px',
           fontSize: size === 'sm' ? '0.8rem' : '1.05rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
         }}>
           {brand?.name || name}

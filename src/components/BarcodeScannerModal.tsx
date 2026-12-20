@@ -54,53 +54,53 @@ export default function BarcodeScannerModal({ onClose, onSuccess }: BarcodeScann
   return (
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-scanner" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      background: 'rgba(0,0,0,0.85)', zIndex: 1200,
+      background: 'var(--c-scrim)', zIndex: 1200,
       display: 'flex', alignItems: 'center', justifyContent: 'center',
       backdropFilter: 'blur(10px)', padding: '20px'
     }}>
       <div style={{
-        background: 'linear-gradient(180deg, var(--bg-panel-solid) 0%, #051A18 100%)',
+        background: 'var(--bg-panel-solid)',
         width: '100%', maxWidth: '400px',
         borderRadius: '32px', padding: '0', position: 'relative',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
-        boxShadow: '0 20px 60px rgba(0,0,0,0.8)',
-        border: '1px solid rgba(255,255,255,0.05)',
+        boxShadow: 'var(--shadow-card)',
+        border: '1px solid var(--c-rule)',
         overflow: 'hidden'
       }}>
         <div style={{ padding: '24px', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <button aria-label={t('common.close')} onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', borderRadius: '50%', padding: '8px', cursor: 'pointer', backdropFilter: 'blur(5px)', zIndex: 10 }}>
+          <button aria-label={t('common.close')} onClick={onClose} style={{ position: 'absolute', top: '16px', right: '16px', background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '8px', cursor: 'pointer', backdropFilter: 'blur(5px)', zIndex: 10 }}>
             <X size={20} />
           </button>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '24px' }}>
             <ScanLine color="var(--primary)" size={24} />
-            <h2 id="titolo-scanner" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'white' }}>{t('scanner.product_title')}</h2>
+            <h2 id="titolo-scanner" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700, color: 'var(--c-text)' }}>{t('scanner.product_title')}</h2>
           </div>
           
           {loading ? (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', padding: '60px 0' }}>
               <Loader2 className="animate-spin" size={56} color="var(--primary)" />
               <div style={{ textAlign: 'center' }}>
-                <div style={{ color: 'white', fontWeight: 600, fontSize: '1.1rem', marginBottom: '4px' }}>{t('scanner.db_search')}</div>
+                <div style={{ color: 'var(--c-text)', fontWeight: 600, fontSize: '1.1rem', marginBottom: '4px' }}>{t('scanner.db_search')}</div>
                 <div style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('scanner.db_search_sub')}</div>
               </div>
             </div>
           ) : hasCameraError ? (
              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', padding: '40px 0', textAlign: 'center' }}>
-                <div style={{ background: 'rgba(255,69,58,0.1)', padding: '16px', borderRadius: '50%' }}>
-                  <X size={32} color="#FF453A" />
+                <div style={{ background: 'var(--c-bar)', padding: '16px', borderRadius: '50%' }}>
+                  <X size={32} color="var(--c-text)" />
                 </div>
-                <div style={{ color: 'white', fontWeight: 600 }}>{t('scanner.camera_error')}</div>
+                <div style={{ color: 'var(--c-text)', fontWeight: 600 }}>{t('scanner.camera_error')}</div>
                 <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('scanner.camera_error_sub')}</div>
              </div>
           ) : (
-            <div style={{ width: '100%', position: 'relative', borderRadius: '24px', overflow: 'hidden', background: '#000', border: '2px solid rgba(255,255,255,0.1)', aspectRatio: '1/1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '100%', position: 'relative', borderRadius: '24px', overflow: 'hidden', background: 'var(--c-bg)', border: '2px solid var(--c-rule)', aspectRatio: '1/1', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <div id="reader" style={{ width: '100%', height: '100%' }}></div>
               
               {/* Premium Overlay Scanner */}
               <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5 }}>
                 {/* Dark overlay with transparent center */}
-                <div style={{ position: 'absolute', inset: 0, border: '50px solid rgba(0,0,0,0.6)' }}></div>
+                <div style={{ position: 'absolute', inset: 0, border: '50px solid var(--c-rule)' }}></div>
                 
                 {/* Glowing target corners */}
                 <div style={{ position: 'absolute', top: '48px', left: '48px', width: '30px', height: '30px', borderTop: '3px solid var(--primary)', borderLeft: '3px solid var(--primary)', borderRadius: '4px 0 0 0', filter: 'drop-shadow(0 0 8px var(--primary))' }}></div>

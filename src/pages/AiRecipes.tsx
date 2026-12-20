@@ -114,11 +114,11 @@ export default function AiRecipes() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '120px', minHeight: '100%', color: 'white' }}>
+    <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', minHeight: '100%', color: 'var(--c-text)' }}>
       
       {/* HEADER */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-        <div style={{ background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', padding: '10px', borderRadius: '14px', color: 'black' }}>
+        <div style={{ background: 'var(--c-accent)', padding: '10px', borderRadius: '14px', color: 'var(--c-accent-ink)' }}>
           <Sparkles size={24} />
         </div>
         <div>
@@ -140,23 +140,23 @@ export default function AiRecipes() {
               <span>{t('recipes.people')}</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <button onClick={() => setPeopleCount(Math.max(1, peopleCount - 1))} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '40px', height: '40px', borderRadius: '12px', fontSize: '1.2rem' }}>-</button>
+              <button onClick={() => setPeopleCount(Math.max(1, peopleCount - 1))} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '40px', height: '40px', borderRadius: '12px', fontSize: '1.2rem' }}>-</button>
               <span style={{ fontSize: '1.5rem', fontWeight: 700, width: '20px', textAlign: 'center' }}>{peopleCount}</span>
-              <button onClick={() => setPeopleCount(peopleCount + 1)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '40px', height: '40px', borderRadius: '12px', fontSize: '1.2rem' }}>+</button>
+              <button onClick={() => setPeopleCount(peopleCount + 1)} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '40px', height: '40px', borderRadius: '12px', fontSize: '1.2rem' }}>+</button>
             </div>
           </div>
 
           {/* Priorità ingredienti */}
           <div style={{ marginBottom: '20px' }}>
             <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('recipes.priority')}</label>
-            <div style={{ display: 'flex', gap: '8px', background: 'rgba(255,255,255,0.05)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', gap: '8px', background: 'var(--c-surface)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)' }}>
               <button 
                 type="button" 
                 onClick={() => setPriority('IN_SCADENZA')}
                 style={{
                   flex: 1, padding: '10px', borderRadius: '8px', border: 'none',
-                  background: priority === 'IN_SCADENZA' ? 'rgba(255, 107, 91, 0.2)' : 'transparent',
-                  color: priority === 'IN_SCADENZA' ? 'var(--accent)' : 'white', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
+                  background: priority === 'IN_SCADENZA' ? 'var(--c-accent)' : 'transparent',
+                  color: priority === 'IN_SCADENZA' ? 'var(--c-accent-ink)' : 'var(--c-text)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -167,8 +167,8 @@ export default function AiRecipes() {
                 onClick={() => setPriority('TUTTI')}
                 style={{
                   flex: 1, padding: '10px', borderRadius: '8px', border: 'none',
-                  background: priority === 'TUTTI' ? 'rgba(255,255,255,0.1)' : 'transparent',
-                  color: 'white', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
+                  background: priority === 'TUTTI' ? 'var(--c-surface)' : 'transparent',
+                  color: 'var(--c-text)', fontWeight: 600, fontSize: '0.85rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -180,14 +180,14 @@ export default function AiRecipes() {
           {/* Livello Ricetta */}
           <div style={{ marginBottom: '32px' }}>
             <label style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('recipes.level')}</label>
-            <div style={{ display: 'flex', gap: '8px', background: 'rgba(255,255,255,0.05)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)' }}>
+            <div style={{ display: 'flex', gap: '8px', background: 'var(--c-surface)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)' }}>
               <button 
                 type="button" 
                 onClick={() => setDifficulty('FACILE')}
                 style={{
                   flex: 1, padding: '8px', borderRadius: '8px', border: 'none',
-                  background: difficulty === 'FACILE' ? 'rgba(255,255,255,0.1)' : 'transparent',
-                  color: 'white', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
+                  background: difficulty === 'FACILE' ? 'var(--c-surface)' : 'transparent',
+                  color: 'var(--c-text)', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -198,8 +198,8 @@ export default function AiRecipes() {
                 onClick={() => setDifficulty('MEDIO')}
                 style={{
                   flex: 1, padding: '8px', borderRadius: '8px', border: 'none',
-                  background: difficulty === 'MEDIO' ? 'rgba(255,255,255,0.1)' : 'transparent',
-                  color: 'white', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
+                  background: difficulty === 'MEDIO' ? 'var(--c-surface)' : 'transparent',
+                  color: 'var(--c-text)', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -210,8 +210,8 @@ export default function AiRecipes() {
                 onClick={() => setDifficulty('STELLATO')}
                 style={{
                   flex: 1, padding: '8px', borderRadius: '8px', border: 'none',
-                  background: difficulty === 'STELLATO' ? 'rgba(255, 215, 0, 0.2)' : 'transparent',
-                  color: difficulty === 'STELLATO' ? '#FFD700' : 'white', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
+                  background: difficulty === 'STELLATO' ? 'var(--c-surface)' : 'transparent',
+                  color: difficulty === 'STELLATO' ? 'var(--c-accent)' : 'var(--c-text)', fontWeight: 600, fontSize: '0.8rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -222,13 +222,13 @@ export default function AiRecipes() {
 
           {restanti === 0 ? (
             // Credito della settimana finito: si spiega quando torna, il PRO e' solo un'opzione
-            <div role="status" style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px', textAlign: 'center' }}>
+            <div role="status" style={{ background: 'var(--c-surface)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px', textAlign: 'center' }}>
               <p style={{ margin: '0 0 4px', fontWeight: 700 }}>{t('recipes.free_used')}</p>
               <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('recipes.free_used_sub')}</p>
               {!inNativeApp() && (
                 <button
                   onClick={() => navigate('/pro')}
-                  style={{ marginTop: '14px', padding: '10px 18px', borderRadius: '12px', border: '1px solid #FFD700', background: 'transparent', color: '#FFD700', fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ marginTop: '14px', padding: '10px 18px', borderRadius: '12px', border: '1px solid var(--c-accent)', background: 'transparent', color: 'var(--c-accent)', fontSize: '0.95rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   {t('recipes.free_pro')}
                 </button>
@@ -240,10 +240,10 @@ export default function AiRecipes() {
                 onClick={generateRecipe}
                 style={{
                   width: '100%', padding: '16px', borderRadius: '16px', border: 'none',
-                  background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-                  color: 'black', fontSize: '1.1rem', fontWeight: 700,
+                  background: 'var(--c-accent)',
+                  color: 'var(--c-accent-ink)', fontSize: '1.1rem', fontWeight: 700,
                   display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                  cursor: 'pointer', boxShadow: '0 4px 20px rgba(255, 215, 0, 0.3)'
+                  cursor: 'pointer', boxShadow: 'none'
                 }}
               >
                 <Utensils size={20} /> {t('recipes.generate')}
@@ -261,7 +261,7 @@ export default function AiRecipes() {
       {/* LOADING */}
       {loading && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 0', gap: '16px' }}>
-          <Sparkles size={48} color="#FFD700" style={{ animation: 'pulse 1.5s infinite' }} />
+          <Sparkles size={48} color="var(--c-accent)" style={{ animation: 'pulse 1.5s infinite' }} />
           <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>{t('recipes.generating')}</p>
         </div>
       )}
@@ -276,7 +276,7 @@ export default function AiRecipes() {
                 restava a girare per sempre sotto ogni ricetta. Ora i tre stati
                 - carico, riuscita, fallita - sono uno solo e si escludono. */}
             {fotoPiatto !== 'assente' && (
-              <div style={{ width: '100%', height: '220px', position: 'relative', background: '#111' }}>
+              <div style={{ width: '100%', height: '220px', position: 'relative', background: 'var(--c-bg)' }}>
                 {fotoPiatto === 'carico' && (
                   <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted)' }}>
                     <Sparkles size={24} className="animate-spin" />
@@ -292,15 +292,15 @@ export default function AiRecipes() {
                 />
                 {/* AI Act art. 50: l'immagine e' sintetica, va detto */}
                 {fotoPiatto === 'pronta' && (
-                  <span style={{ position: 'absolute', right: 8, bottom: 8, zIndex: 3, fontSize: '0.7rem', background: 'rgba(0,0,0,0.7)', color: '#fff', padding: '2px 8px', borderRadius: 8 }}>
+                  <span style={{ position: 'absolute', right: 8, bottom: 8, zIndex: 3, fontSize: '0.7rem', background: 'var(--c-scrim)', color: 'var(--c-text)', padding: '2px 8px', borderRadius: 8 }}>
                     {t('recipes.ai_image')}
                   </span>
                 )}
               </div>
             )}
 
-            <div style={{ padding: '24px', borderBottom: '1px solid var(--border)', background: 'rgba(255, 215, 0, 0.05)' }}>
-              <h2 style={{ margin: '0 0 16px 0', fontSize: '1.6rem', color: '#FFD700' }}>{recipe.title}</h2>
+            <div style={{ padding: '24px', borderBottom: '1px solid var(--border)', background: 'var(--c-surface)' }}>
+              <h2 style={{ margin: '0 0 16px 0', fontSize: '1.6rem', color: 'var(--c-accent)' }}>{recipe.title}</h2>
               <div style={{ display: 'flex', gap: '16px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>
                   <Clock size={16} /> {recipe.prep_time_minutes} min
@@ -315,15 +315,15 @@ export default function AiRecipes() {
               <h4 style={{ color: 'var(--text-muted)', marginBottom: '12px' }}>{t('recipes.from_fridge')}</h4>
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px 0' }}>
                 {recipe.ingredients_used.map((ing: any, i: number) => (
-                  <li key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px dashed rgba(255,255,255,0.1)' }}>
+                  <li key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: '1px dashed var(--c-rule)' }}>
                     <span>{ing.name}</span>
-                    <span style={{ color: '#32D74B', fontWeight: 600 }}>- {ing.quantity_deducted} {ing.unit}</span>
+                    <span style={{ color: 'var(--c-brand)', fontWeight: 600 }}>- {ing.quantity_deducted} {ing.unit}</span>
                   </li>
                 ))}
               </ul>
 
               <h4 style={{ color: 'var(--text-muted)', marginBottom: '12px' }}>{t('recipes.to_buy')}</h4>
-              <p style={{ fontSize: '0.9rem', color: 'rgba(255,255,255,0.8)', marginBottom: '24px' }}>
+              <p style={{ fontSize: '0.9rem', color: 'var(--c-text)', marginBottom: '24px' }}>
                 {recipe.extra_ingredients_needed.join(', ')}
               </p>
 
@@ -332,8 +332,8 @@ export default function AiRecipes() {
                 {recipe.steps.map((step: string, i: number) => (
                   <div key={i} style={{ display: 'flex', gap: '12px' }}>
                     <div style={{ 
-                      width: '24px', height: '24px', borderRadius: '50%', background: 'rgba(255,215,0,0.2)', 
-                      color: '#FFD700', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                      width: '24px', height: '24px', borderRadius: '50%', background: 'var(--c-surface)', 
+                      color: 'var(--c-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center',
                       fontSize: '0.8rem', fontWeight: 700, flexShrink: 0
                     }}>{i + 1}</div>
                     <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.5 }}>{step}</p>
@@ -347,9 +347,9 @@ export default function AiRecipes() {
             onClick={handleCookNow}
             style={{
               width: '100%', padding: '16px', borderRadius: '16px', border: 'none',
-              background: '#32D74B', color: 'black', fontSize: '1.1rem', fontWeight: 700,
+              background: 'var(--c-brand)', color: 'var(--c-accent-ink)', fontSize: '1.1rem', fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-              cursor: 'pointer', boxShadow: '0 4px 20px rgba(50, 215, 75, 0.3)'
+              cursor: 'pointer', boxShadow: 'none'
             }}
           >
             <CheckCircle2 size={20} /> {t('recipes.cook_now')}
@@ -360,14 +360,14 @@ export default function AiRecipes() {
       {/* SUCCESS */}
       {cooked && (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 0', gap: '16px', animation: 'slideUp 0.4s ease' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(50, 215, 75, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <CheckCircle2 size={48} color="#32D74B" />
+          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'var(--c-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <CheckCircle2 size={48} color="var(--c-brand)" />
           </div>
           <h2 style={{ margin: 0 }}>{t('recipes.enjoy')}</h2>
           <p style={{ color: 'var(--text-muted)', textAlign: 'center' }}>{t('recipes.enjoy_sub')}</p>
           <button 
             onClick={() => { setRecipe(null); setCooked(false); }}
-            style={{ marginTop: '24px', background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: '12px 24px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}
+            style={{ marginTop: '24px', background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', padding: '12px 24px', borderRadius: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}
           >
             {t('recipes.another')} <ChevronRight size={16} />
           </button>

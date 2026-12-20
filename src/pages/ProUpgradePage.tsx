@@ -103,29 +103,29 @@ export default function ProUpgradePage() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '120px', minHeight: '100%', color: 'white', background: 'radial-gradient(circle at 50% 0%, rgba(255,215,0,0.1) 0%, transparent 70%)' }}>
+    <div style={{ padding: '20px', paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))', minHeight: '100%', color: 'var(--c-text)', background: 'var(--c-surface)' }}>
       
       {/* HEADER */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '32px' }}>
         <button 
           onClick={() => navigate(-1)} 
-          style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
+          style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '40px', height: '40px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}
         >
           <ChevronLeft size={24} />
         </button>
         <div>
-          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0, color: '#FFD700', textShadow: '0 0 20px rgba(255,215,0,0.3)' }}>{t('pro.title')}</h1>
+          <h1 style={{ fontSize: '1.8rem', fontWeight: 800, margin: 0, color: 'var(--c-accent)', textShadow: 'none' }}>{t('pro.title')}</h1>
           <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: 0 }}>{t('pro.subtitle')}</p>
         </div>
       </div>
 
       <div style={{ textAlign: 'center', marginBottom: '40px' }}>
         <div style={{ 
-          width: '80px', height: '80px', borderRadius: '50%', background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)', 
+          width: '80px', height: '80px', borderRadius: '50%', background: 'var(--c-accent)', 
           display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 20px auto',
-          boxShadow: '0 0 30px rgba(255,215,0,0.4)'
+          boxShadow: 'none'
         }}>
-          <Star size={40} color="black" />
+          <Star size={40} color="var(--c-accent-ink)" />
         </div>
         <h2 style={{ fontSize: '1.5rem', marginBottom: '8px' }}>{t('pro.headline')}</h2>
         <p style={{ color: 'var(--text-muted)', lineHeight: '1.5', maxWidth: '300px', margin: '0 auto' }}>
@@ -136,9 +136,9 @@ export default function ProUpgradePage() {
       {/* FEATURES */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', marginBottom: '40px' }}>
         
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid rgba(255,215,0,0.2)' }}>
-          <div style={{ background: 'rgba(255,215,0,0.1)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
-            <Sparkles size={24} color="#FFD700" />
+        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid var(--c-rule)' }}>
+          <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
+            <Sparkles size={24} color="var(--c-accent)" />
           </div>
           <div>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_chef')}</h3>
@@ -146,13 +146,13 @@ export default function ProUpgradePage() {
           </div>
         </div>
 
-        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid rgba(255,215,0,0.2)', opacity: 0.7 }}>
-          <div style={{ background: 'rgba(255,215,0,0.1)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
-            <Users size={24} color="#FFD700" />
+        <div className="glass-panel" style={{ padding: '20px', borderRadius: '20px', display: 'flex', gap: '16px', border: '1px solid var(--c-rule)', opacity: 0.7 }}>
+          <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '14px', height: 'fit-content' }}>
+            <Users size={24} color="var(--c-accent)" />
           </div>
           <div>
             <h3 style={{ margin: '0 0 4px 0', fontSize: '1.1rem' }}>{t('pro.feat_family')}</h3>
-            <span style={{ fontSize: '0.7rem', background: '#FFD700', color: 'black', padding: '2px 6px', borderRadius: '8px', fontWeight: 700, marginBottom: '4px', display: 'inline-block' }}>{t('common.coming_soon')}</span>
+            <span style={{ fontSize: '0.7rem', background: 'var(--c-accent)', color: 'var(--c-accent-ink)', padding: '2px 6px', borderRadius: '8px', fontWeight: 700, marginBottom: '4px', display: 'inline-block' }}>{t('common.coming_soon')}</span>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: '1.4' }}>{t('pro.feat_family_sub')}</p>
           </div>
         </div>
@@ -162,15 +162,15 @@ export default function ProUpgradePage() {
       {/* CTA */}
       {attesaPagamento ? (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '24px' }}>
-          <Loader2 size={32} className="animate-spin" color="#FFD700" />
+          <Loader2 size={32} className="animate-spin" color="var(--c-accent)" />
           <p style={{ margin: 0, color: 'var(--text-muted)', textAlign: 'center' }}>
             {t('pro.activating')}
           </p>
         </div>
       ) : isPro ? (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '24px', background: 'rgba(50, 215, 75, 0.1)', borderRadius: '20px', border: '1px solid rgba(50, 215, 75, 0.3)' }}>
-          <CheckCircle2 size={40} color="#32D74B" />
-          <h3 style={{ margin: 0, color: '#32D74B' }}>{t('pro.already_pro')}</h3>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', padding: '24px', background: 'var(--c-surface)', borderRadius: '20px', border: '1px solid var(--c-rule)' }}>
+          <CheckCircle2 size={40} color="var(--c-brand)" />
+          <h3 style={{ margin: 0, color: 'var(--c-brand)' }}>{t('pro.already_pro')}</h3>
           <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--text-muted)', textAlign: 'center' }}>
             {t('pro.already_pro_sub')}
           </p>
@@ -180,8 +180,8 @@ export default function ProUpgradePage() {
             disabled={loading}
             style={{
               marginTop: '8px', width: '100%', padding: '14px', borderRadius: '14px',
-              border: '1px solid rgba(255,255,255,0.2)', background: 'transparent',
-              color: 'white', fontSize: '0.95rem', fontWeight: 600,
+              border: '1px solid var(--c-rule)', background: 'transparent',
+              color: 'var(--c-text)', fontSize: '0.95rem', fontWeight: 600,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer'
             }}
           >
@@ -191,7 +191,7 @@ export default function ProUpgradePage() {
             onClick={() => navigate('/')}
             style={{
               marginTop: '8px', width: '100%', padding: '16px', borderRadius: '14px', border: 'none',
-              background: '#32D74B', color: 'black', fontSize: '1rem', fontWeight: 800,
+              background: 'var(--c-brand)', color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 800,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer'
             }}
           >
@@ -199,7 +199,7 @@ export default function ProUpgradePage() {
           </button>
         </div>
       ) : niente_acquisto ? (
-        <div style={{ padding: '20px', background: 'rgba(255,255,255,0.05)', borderRadius: '20px', border: '1px solid rgba(255,255,255,0.1)', textAlign: 'center' }}>
+        <div style={{ padding: '20px', background: 'var(--c-surface)', borderRadius: '20px', border: '1px solid var(--c-rule)', textAlign: 'center' }}>
           <p style={{ margin: 0, color: 'var(--text-muted)', lineHeight: '1.5' }}>
             {t('pro.unavailable')}
           </p>
@@ -211,10 +211,10 @@ export default function ProUpgradePage() {
           disabled={loading}
           style={{
             width: '100%', padding: '18px', borderRadius: '16px', border: 'none',
-            background: 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
-            color: 'black', fontSize: '1.1rem', fontWeight: 800,
+            background: 'var(--c-accent)',
+            color: 'var(--c-accent-ink)', fontSize: '1.1rem', fontWeight: 800,
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-            cursor: 'pointer', boxShadow: '0 8px 30px rgba(255, 215, 0, 0.4)',
+            cursor: 'pointer', boxShadow: 'none',
             transition: 'transform 0.2s',
             transform: loading ? 'scale(0.98)' : 'scale(1)'
           }}
@@ -226,8 +226,8 @@ export default function ProUpgradePage() {
           disabled={loading}
           style={{
             width: '100%', marginTop: '12px', padding: '12px', borderRadius: '12px',
-            border: '1px solid rgba(255,215,0,0.35)', background: 'transparent',
-            color: '#FFD700', fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer'
+            border: '1px solid var(--c-rule)', background: 'transparent',
+            color: 'var(--c-accent)', fontSize: '0.9rem', fontWeight: 600, cursor: 'pointer'
           }}
         >
           {t('pro.cta_yearly')}

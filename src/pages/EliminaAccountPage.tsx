@@ -4,7 +4,7 @@ import { Trans, useTranslation } from 'react-i18next';
 // ponytail: pagina pubblica richiesta da Google Play (Sicurezza dei dati).
 // Deve restare leggibile anche a chi ha disinstallato l'app, quindi niente login.
 
-const MAIL = <a href="mailto:privacy@frigoradar.it" style={{ color: '#00FFAA' }}>privacy@frigoradar.it</a>;
+const MAIL = <a href="mailto:privacy@frigoradar.it" style={{ color: 'var(--c-accent)' }}>privacy@frigoradar.it</a>;
 
 export default function EliminaAccountPage() {
   const { t } = useTranslation();
@@ -12,11 +12,11 @@ export default function EliminaAccountPage() {
   return (
     <div style={{
       minHeight: '100dvh', padding: '32px 16px 60px', display: 'flex', justifyContent: 'center',
-      color: 'white', background: 'radial-gradient(circle at 50% 0%, rgba(0,255,170,0.08) 0%, transparent 60%)',
+      color: 'var(--c-text)', background: 'var(--c-surface)',
     }}>
       <div style={{ width: '100%', maxWidth: '620px', lineHeight: 1.6 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-          <Trash2 size={30} color="#00FFAA" />
+          <Trash2 size={30} color="var(--c-accent)" />
           <h1 style={{ margin: 0, fontSize: '1.5rem' }}>{t('delete_account.title')}</h1>
         </div>
 
@@ -47,6 +47,6 @@ export default function EliminaAccountPage() {
   );
 }
 
-const h2: React.CSSProperties = { fontSize: '1.05rem', marginTop: '28px', marginBottom: '8px', color: '#00FFAA' };
+const h2: React.CSSProperties = { fontSize: '1.05rem', marginTop: '28px', marginBottom: '8px', color: 'var(--c-accent)' };
 const p: React.CSSProperties = { margin: 0, color: 'var(--text-muted)' };
-const a: React.CSSProperties = { color: '#00FFAA' };
+const a: React.CSSProperties = { color: 'var(--c-accent)' };

@@ -246,7 +246,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
   return (
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-scontrino" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      background: 'rgba(0,0,0,0.85)', zIndex: 1200,
+      background: 'var(--c-scrim)', zIndex: 1200,
       display: 'flex', alignItems: 'flex-end',
       backdropFilter: 'blur(5px)'
     }}>
@@ -255,7 +255,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
         borderTopLeftRadius: '24px', borderTopRightRadius: '24px',
         padding: '24px', paddingBottom: 'calc(24px + env(safe-area-inset-bottom))',
         display: 'flex', flexDirection: 'column',
-        boxShadow: '0 -10px 40px rgba(0,0,0,0.5)',
+        boxShadow: 'var(--shadow-card)',
         animation: 'slideUp 0.3s ease-out'
       }}>
         
@@ -264,7 +264,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
             <Receipt size={24} color="var(--primary)" />
             {step === 'camera' ? t('receipt.title') : t('receipt.cart_title')}
           </h3>
-          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
+          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
             <X size={20} />
           </button>
         </div>
@@ -279,7 +279,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
             <label 
               style={{
                 width: '100%', maxWidth: '300px', height: '200px',
-                background: 'rgba(0, 255, 170, 0.1)',
+                background: 'var(--c-surface)',
                 border: '2px dashed var(--primary)', borderRadius: '24px',
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '16px',
                 cursor: 'pointer', transition: 'all 0.2s', color: 'var(--primary)'
@@ -307,16 +307,16 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
         {step === 'review' && (
           <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {allSaved && (
-              <div style={{ background: 'rgba(50, 215, 75, 0.15)', border: '1px solid #32D74B', color: '#32D74B', padding: '16px', borderRadius: '16px', textAlign: 'center', marginBottom: '10px' }}>
+              <div style={{ background: 'var(--c-surface)', border: '1px solid var(--c-brand)', color: 'var(--c-brand)', padding: '16px', borderRadius: '16px', textAlign: 'center', marginBottom: '10px' }}>
                 <h4 style={{ margin: '0 0 8px 0', fontSize: '1.1rem' }}>🎉 {t('receipt.all_saved')}</h4>
                 <p style={{ margin: 0, fontSize: '0.9rem' }}>{t('receipt.all_saved_sub')}</p>
-                <button onClick={onClose} style={{ marginTop: '12px', background: '#32D74B', color: 'black', border: 'none', padding: '8px 16px', borderRadius: '20px', fontWeight: 700, cursor: 'pointer' }}>{t('common.close')}</button>
+                <button onClick={onClose} style={{ marginTop: '12px', background: 'var(--c-brand)', color: 'var(--c-accent-ink)', border: 'none', padding: '8px 16px', borderRadius: '20px', fontWeight: 700, cursor: 'pointer' }}>{t('common.close')}</button>
               </div>
             )}
 
             {!allSaved && (
                <>
-                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255, 170, 0, 0.1)', color: '#FFAA00', padding: '12px', borderRadius: '12px', marginBottom: '8px' }}>
+                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--c-surface)', color: 'var(--c-accent)', padding: '12px', borderRadius: '12px', marginBottom: '8px' }}>
                    <AlertTriangle size={20} />
                    <span style={{ fontSize: '0.85rem', lineHeight: '1.3' }}>{t('receipt.approve_hint')}</span>
                  </div>
@@ -327,7 +327,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
                    style={{
                      width: '100%',
                      background: 'var(--primary)',
-                     color: 'black',
+                     color: 'var(--c-accent-ink)',
                      border: 'none',
                      padding: '16px',
                      borderRadius: '16px',
@@ -339,7 +339,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
                      gap: '10px',
                      cursor: scanning ? 'not-allowed' : 'pointer',
                      marginBottom: '16px',
-                     boxShadow: '0 8px 24px rgba(0, 255, 170, 0.2)'
+                     boxShadow: 'none'
                    }}
                  >
                    {scanning ? <Loader2 size={24} className="animate-spin" /> : <Check size={24} />}
@@ -350,14 +350,14 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
 
             {items.map((item, index) => (
               <div key={index} style={{ 
-                background: item.status === 'saved' ? 'rgba(50, 215, 75, 0.05)' : 'rgba(255,255,255,0.05)', 
-                border: item.status === 'saved' ? '1px solid rgba(50, 215, 75, 0.2)' : '1px solid rgba(255,255,255,0.1)',
+                background: item.status === 'saved' ? 'var(--c-surface)' : 'var(--c-surface)', 
+                border: item.status === 'saved' ? '1px solid var(--c-rule)' : '1px solid var(--c-rule)',
                 padding: '16px', borderRadius: '16px', opacity: item.status === 'saved' ? 0.6 : 1,
                 display: 'flex', flexDirection: 'column', gap: '12px'
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                   <div style={{ flex: 1, paddingRight: '12px' }}>
-                    <h4 style={{ margin: '0 0 4px 0', fontSize: '1rem', color: 'white' }}>{item.name || item.raw_name}</h4>
+                    <h4 style={{ margin: '0 0 4px 0', fontSize: '1rem', color: 'var(--c-text)' }}>{item.name || item.raw_name}</h4>
                     <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                       {categoryLabel(item.category, t)} • {item.storage_type === 'FRIDGE' ? t('dashboard.fridge') : item.storage_type === 'FREEZER' ? t('dashboard.freezer') : t('dashboard.pantry')}
                     </p>
@@ -374,7 +374,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' }}>
                     <button 
                       onClick={() => handleQuickSave(index)}
-                      style={{ background: 'rgba(50, 215, 75, 0.15)', color: '#32D74B', border: '1px solid rgba(50, 215, 75, 0.3)', padding: '10px', borderRadius: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}
+                      style={{ background: 'var(--c-surface)', color: 'var(--c-brand)', border: '1px solid var(--c-rule)', padding: '10px', borderRadius: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', cursor: 'pointer' }}
                     >
                       <Check size={18} /> {t('receipt.quick_save')}
                     </button>
@@ -387,7 +387,7 @@ export default function ReceiptScannerModal({ onClose, onSaveItem }: ReceiptScan
                   </div>
                 )}
                 {item.status === 'saved' && (
-                  <div style={{ textAlign: 'center', color: '#32D74B', fontSize: '0.9rem', fontWeight: 600 }}>
+                  <div style={{ textAlign: 'center', color: 'var(--c-brand)', fontSize: '0.9rem', fontWeight: 600 }}>
                     {t('receipt.saved_in_fridge')}
                   </div>
                 )}

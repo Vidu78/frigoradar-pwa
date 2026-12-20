@@ -256,7 +256,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div style={{ padding: '20px', paddingBottom: '120px', maxWidth: '800px', margin: '0 auto', color: 'white' }}>
+    <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', maxWidth: '800px', margin: '0 auto', color: 'var(--c-text)' }}>
       
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px' }}>
         <div>
@@ -291,12 +291,12 @@ export default function Dashboard() {
             setInitialInputMode('photo');
             setShowAddModal(true);
           }}
-          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s', border: '1px solid rgba(46, 204, 113, 0.3)', background: 'linear-gradient(135deg, rgba(46, 204, 113, 0.1) 0%, rgba(39, 174, 96, 0.02) 100%)' }}
+          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s', border: '1px solid var(--c-rule)', background: 'var(--c-surface)' }}
         >
-          <div style={{ background: 'rgba(46, 204, 113, 0.2)', padding: '14px', borderRadius: '50%' }}>
-            <Camera size={28} color="#2ECC71" />
+          <div style={{ background: 'var(--c-surface)', padding: '14px', borderRadius: '50%' }}>
+            <Camera size={28} color="var(--c-brand)" />
           </div>
-          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: '#2ECC71' }}>{t('add_item.mode_photo')}</span>
+          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--c-brand)' }}>{t('add_item.mode_photo')}</span>
         </div>
         
         <div 
@@ -305,12 +305,12 @@ export default function Dashboard() {
             const event = new CustomEvent('openReceiptScanner');
             document.dispatchEvent(event);
           }}
-          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s', border: '1px solid rgba(255, 170, 0, 0.3)', background: 'linear-gradient(135deg, rgba(255, 170, 0, 0.1) 0%, rgba(255, 170, 0, 0.02) 100%)' }}
+          style={{ padding: '16px 8px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', cursor: 'pointer', transition: 'all 0.3s', border: '1px solid var(--c-rule)', background: 'var(--c-surface)' }}
         >
-          <div style={{ background: 'rgba(255, 170, 0, 0.2)', padding: '14px', borderRadius: '50%' }}>
-            <Receipt size={28} color="#FFAA00" />
+          <div style={{ background: 'var(--c-surface)', padding: '14px', borderRadius: '50%' }}>
+            <Receipt size={28} color="var(--c-accent)" />
           </div>
-          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: '#FFAA00' }}>{t('dashboard.receipt')}</span>
+          <span style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--c-accent)' }}>{t('dashboard.receipt')}</span>
         </div>
       </div>
 
@@ -320,7 +320,7 @@ export default function Dashboard() {
           <Info size={24} color="#FF453A" style={{ flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
             <div style={{ color: '#FF453A', fontWeight: 600, fontSize: '0.95rem' }}>{t('dashboard.expiry_alert')}</div>
-            <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.85rem', marginTop: '2px' }}>{t('dashboard.expiry_alert_sub', { count: urgentCount })}</div>
+            <div style={{ color: 'var(--c-text)', fontSize: '0.85rem', marginTop: '2px' }}>{t('dashboard.expiry_alert_sub', { count: urgentCount })}</div>
           </div>
           <span style={{ color: '#FF453A', fontWeight: 700, fontSize: '0.8rem', whiteSpace: 'nowrap' }}>{soloUrgenti ? t('dashboard.show_all') : t('dashboard.show_urgent')}</span>
         </button>
@@ -336,7 +336,7 @@ export default function Dashboard() {
             placeholder={t('dashboard.search')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ width: '100%', background: 'rgba(0,0,0,0.2)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px 16px 16px 48px', color: 'white', outline: 'none' }}
+            style={{ width: '100%', background: 'var(--c-bar)', border: '1px solid var(--border)', borderRadius: '16px', padding: '16px 16px 16px 48px', color: 'var(--c-text)', outline: 'none' }}
           />
         </div>
       </div>
@@ -347,15 +347,15 @@ export default function Dashboard() {
           onClick={() => { setActiveTab('FRIDGE'); setSoloUrgenti(false); }}
           style={{
             flex: 1, padding: '10px 4px', borderRadius: '8px', border: 'none',
-            background: activeTab === 'FRIDGE' ? 'rgba(255,255,255,0.1)' : 'transparent',
-            color: activeTab === 'FRIDGE' ? 'white' : 'var(--text-muted)',
+            background: activeTab === 'FRIDGE' ? 'var(--c-surface)' : 'transparent',
+            color: activeTab === 'FRIDGE' ? 'var(--c-text)' : 'var(--text-muted)',
             fontWeight: activeTab === 'FRIDGE' ? 600 : 400,
             transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
           }}
         >
           <Refrigerator size={16} />
           <span style={{ fontSize: '0.9rem' }}>{t('dashboard.fridge')}</span>
-          <span style={{ background: activeTab === 'FRIDGE' ? 'var(--primary)' : 'rgba(255,255,255,0.1)', color: activeTab === 'FRIDGE' ? 'black' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
+          <span style={{ background: activeTab === 'FRIDGE' ? 'var(--primary)' : 'var(--c-surface)', color: activeTab === 'FRIDGE' ? 'var(--c-accent-ink)' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
             {counts.FRIDGE}
           </span>
         </button>
@@ -363,15 +363,15 @@ export default function Dashboard() {
           onClick={() => { setActiveTab('FREEZER'); setSoloUrgenti(false); }}
           style={{
             flex: 1, padding: '10px 4px', borderRadius: '8px', border: 'none',
-            background: activeTab === 'FREEZER' ? 'rgba(100, 200, 255, 0.15)' : 'transparent',
-            color: activeTab === 'FREEZER' ? '#64C8FF' : 'var(--text-muted)',
+            background: activeTab === 'FREEZER' ? 'var(--c-surface)' : 'transparent',
+            color: activeTab === 'FREEZER' ? 'var(--c-muted)' : 'var(--text-muted)',
             fontWeight: activeTab === 'FREEZER' ? 600 : 400,
             transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
           }}
         >
           <Box size={16} />
           <span style={{ fontSize: '0.9rem' }}>{t('dashboard.freezer')}</span>
-          <span style={{ background: activeTab === 'FREEZER' ? '#64C8FF' : 'rgba(255,255,255,0.1)', color: activeTab === 'FREEZER' ? 'black' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
+          <span style={{ background: activeTab === 'FREEZER' ? 'var(--c-surface)' : 'var(--c-surface)', color: activeTab === 'FREEZER' ? 'var(--c-accent-ink)' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
             {counts.FREEZER}
           </span>
         </button>
@@ -379,15 +379,15 @@ export default function Dashboard() {
           onClick={() => { setActiveTab('PANTRY'); setSoloUrgenti(false); }}
           style={{
             flex: 1, padding: '10px 4px', borderRadius: '8px', border: 'none',
-            background: activeTab === 'PANTRY' ? 'rgba(255, 170, 0, 0.15)' : 'transparent',
-            color: activeTab === 'PANTRY' ? '#FFAA00' : 'var(--text-muted)',
+            background: activeTab === 'PANTRY' ? 'var(--c-surface)' : 'transparent',
+            color: activeTab === 'PANTRY' ? 'var(--c-accent)' : 'var(--text-muted)',
             fontWeight: activeTab === 'PANTRY' ? 600 : 400,
             transition: 'all 0.2s', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px'
           }}
         >
           <Box size={16} />
           <span style={{ fontSize: '0.9rem' }}>{t('dashboard.pantry')}</span>
-          <span style={{ background: activeTab === 'PANTRY' ? '#FFAA00' : 'rgba(255,255,255,0.1)', color: activeTab === 'PANTRY' ? 'black' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
+          <span style={{ background: activeTab === 'PANTRY' ? 'var(--c-accent)' : 'var(--c-surface)', color: activeTab === 'PANTRY' ? 'var(--c-accent-ink)' : 'inherit', padding: '2px 6px', borderRadius: '10px', fontSize: '0.7rem', fontWeight: 700 }}>
             {counts.PANTRY}
           </span>
         </button>
@@ -404,23 +404,23 @@ export default function Dashboard() {
           </p>
         ) : filteredItems.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <div style={{ width: '80px', height: '80px', background: 'rgba(0,255,170,0.1)', borderRadius: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px auto', boxShadow: '0 0 30px rgba(0,255,170,0.2)' }}>
-              <Receipt size={40} color="#00FFAA" />
+            <div style={{ width: '80px', height: '80px', background: 'var(--c-surface)', borderRadius: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px auto', boxShadow: 'none' }}>
+              <Receipt size={40} color="var(--c-accent)" />
             </div>
-            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 12px 0', color: 'white' }}>{t('dashboard.empty')}</h3>
+            <h3 style={{ fontSize: '1.4rem', fontWeight: 800, margin: '0 0 12px 0', color: 'var(--c-text)' }}>{t('dashboard.empty')}</h3>
             <p style={{ fontSize: '1rem', color: 'var(--text-muted)', margin: '0 0 32px 0', lineHeight: '1.5', maxWidth: '300px' }}>
-              <Trans i18nKey="dashboard.empty_hint" components={{ strong: <strong style={{ color: 'white' }} /> }} />
+              <Trans i18nKey="dashboard.empty_hint" components={{ strong: <strong style={{ color: 'var(--c-text)' }} /> }} />
             </p>
             <button 
               onClick={() => {
                 document.dispatchEvent(new CustomEvent('openReceiptScanner'));
               }}
               style={{
-                background: 'var(--primary)', color: 'black',
+                background: 'var(--primary)', color: 'var(--c-accent-ink)',
                 border: 'none', padding: '16px 24px', borderRadius: '20px',
                 fontSize: '1.1rem', fontWeight: 800, cursor: 'pointer',
                 display: 'flex', alignItems: 'center', gap: '10px',
-                boxShadow: '0 8px 24px rgba(0,255,170,0.3)',
+                boxShadow: 'none',
                 transition: 'transform 0.2s'
               }}
             >
@@ -439,15 +439,15 @@ export default function Dashboard() {
                   {/* Category Section Header */}
                   <div style={{ 
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-                    padding: '6px 12px', background: 'rgba(255,255,255,0.03)', borderRadius: '10px',
-                    border: '1px solid rgba(255,255,255,0.05)', color: 'rgba(255,255,255,0.6)'
+                    padding: '6px 12px', background: 'var(--c-surface)', borderRadius: '10px',
+                    border: '1px solid var(--c-rule)', color: 'var(--c-muted)'
                   }}>
                     <span style={{ fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span>{emoji}</span> {categoryLabel(catName, t)}
                     </span>
                     <span style={{ 
-                      fontSize: '0.75rem', fontWeight: 700, background: 'rgba(255,255,255,0.1)', 
-                      padding: '2px 8px', borderRadius: '20px', color: 'white'
+                      fontSize: '0.75rem', fontWeight: 700, background: 'var(--c-surface)', 
+                      padding: '2px 8px', borderRadius: '20px', color: 'var(--c-text)'
                     }}>
                       {catItems.length}
                     </span>
@@ -472,19 +472,19 @@ export default function Dashboard() {
                           cursor: 'pointer', position: 'relative'
                         }}>
                           
-                          <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', borderRadius: '12px', overflow: 'hidden', background: 'rgba(255,255,255,0.05)' }}>
+                          <div style={{ position: 'relative', width: '100%', aspectRatio: '1/1', borderRadius: '12px', overflow: 'hidden', background: 'var(--c-surface)' }}>
                             {item.image_url ? (
                               <StorageImage value={item.image_url} bucket="product_images" alt={item.custom_name || ''} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                             ) : (
                               <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                                {item.location === 'FREEZER' ? <Box size={32} color="#64C8FF" opacity={0.6} /> : 
-                                 item.location === 'PANTRY' ? <Box size={32} color="#FFAA00" opacity={0.6} /> :
+                                {item.location === 'FREEZER' ? <Box size={32} color="var(--c-muted)" opacity={0.6} /> : 
+                                 item.location === 'PANTRY' ? <Box size={32} color="var(--c-accent)" opacity={0.6} /> :
                                  <Refrigerator size={32} color="var(--primary)" opacity={0.6} />}
                               </div>
                             )}
                             
                             {/* Badge Quantità */}
-                            <div style={{ position: 'absolute', top: '6px', right: '6px', background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(4px)', padding: '2px 8px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', color: 'white', fontSize: '0.8rem', fontWeight: 800 }}>
+                            <div style={{ position: 'absolute', top: '6px', right: '6px', background: 'var(--c-scrim)', backdropFilter: 'blur(4px)', padding: '2px 8px', borderRadius: '12px', border: '1px solid var(--c-rule)', color: 'var(--c-text)', fontSize: '0.8rem', fontWeight: 800 }}>
                               {item.unit === 'kg' || item.unit === 'l' ? Number(item.quantity).toFixed(1) : item.quantity}
                               <span style={{ fontSize: '0.6rem', marginLeft: '2px', fontWeight: 600 }}>{item.unit || 'pz'}</span>
                             </div>
@@ -501,14 +501,14 @@ export default function Dashboard() {
                           </div>
                           
                           {/* Pulsanti +/- rapidi integrati nella card */}
-                          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', background: 'rgba(0,0,0,0.2)', borderRadius: '12px', padding: '2px' }} onClick={e => e.stopPropagation()}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 'auto', background: 'var(--c-bar)', borderRadius: '12px', padding: '2px' }} onClick={e => e.stopPropagation()}>
                             <button 
                               onClick={() => {
                                 const step = item.unit === 'kg' || item.unit === 'l' ? 0.1 : 1;
                                 const minVal = item.unit === 'kg' || item.unit === 'l' ? 0.1 : 1;
                                 updateItemQuantity(item.id, Math.max(minVal, parseFloat((item.quantity - step).toFixed(2))));
                               }} 
-                              style={{ flex: 1, background: 'none', border: 'none', color: 'white', padding: '8px 0', cursor: 'pointer', borderRadius: '10px' }}
+                              style={{ flex: 1, background: 'none', border: 'none', color: 'var(--c-text)', padding: '8px 0', cursor: 'pointer', borderRadius: '10px' }}
                             >
                               <Minus size={16} style={{ margin: '0 auto' }} />
                             </button>
@@ -517,7 +517,7 @@ export default function Dashboard() {
                                 const step = item.unit === 'kg' || item.unit === 'l' ? 0.1 : 1;
                                 updateItemQuantity(item.id, parseFloat((item.quantity + step).toFixed(2)));
                               }} 
-                              style={{ flex: 1, background: 'none', border: 'none', color: 'white', padding: '8px 0', cursor: 'pointer', borderRadius: '10px' }}
+                              style={{ flex: 1, background: 'none', border: 'none', color: 'var(--c-text)', padding: '8px 0', cursor: 'pointer', borderRadius: '10px' }}
                             >
                               <Plus size={16} style={{ margin: '0 auto' }} />
                             </button>

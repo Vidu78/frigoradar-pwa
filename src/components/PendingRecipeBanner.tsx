@@ -20,25 +20,25 @@ export default function PendingRecipeBanner() {
           top: '20px',
           left: '20px',
           right: '20px',
-          background: 'rgba(50, 215, 75, 0.9)',
+          background: 'var(--c-brand)',
           backdropFilter: 'blur(10px)',
           borderRadius: '16px',
           padding: '16px',
           display: 'flex',
           alignItems: 'center',
           gap: '12px',
-          boxShadow: '0 10px 30px rgba(50, 215, 75, 0.3)',
+          boxShadow: 'none',
           zIndex: 90,
           cursor: 'pointer',
           animation: 'slideDown 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
         }}
       >
-        <div style={{ background: 'rgba(0,0,0,0.2)', padding: '10px', borderRadius: '50%', display: 'flex' }}>
-          <UtensilsCrossed size={20} color="black" />
+        <div style={{ background: 'var(--c-bar)', padding: '10px', borderRadius: '50%', display: 'flex' }}>
+          <UtensilsCrossed size={20} color="var(--c-accent-ink)" />
         </div>
         <div style={{ flex: 1 }}>
-          <h4 style={{ margin: 0, color: 'black', fontSize: '1rem', fontWeight: 700 }}>{t('cook.title')}</h4>
-          <p style={{ margin: 0, color: 'rgba(0,0,0,0.7)', fontSize: '0.85rem', fontWeight: 500 }}>
+          <h4 style={{ margin: 0, color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 700 }}>{t('cook.title')}</h4>
+          <p style={{ margin: 0, color: 'var(--c-accent-ink)', fontSize: '0.85rem', fontWeight: 500 }}>
             {t('cook.banner_sub', { title: pendingRecipe.title })}
           </p>
         </div>

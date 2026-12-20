@@ -215,10 +215,10 @@ export default function Profile() {
   };
 
   return (
-    <div style={{ padding: '20px', color: 'white', paddingBottom: '120px' }}>
+    <div style={{ padding: '20px', color: 'var(--c-text)', paddingBottom: 'var(--fab-space)' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '32px' }}>
         <h1 style={{ fontSize: '2.2rem', fontWeight: 800, margin: 0, letterSpacing: '-0.5px' }}>{t('profile.title')}</h1>
-        <button onClick={() => setShowPreferencesModal(true)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: '8px 16px', borderRadius: '20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem' }}>
+        <button onClick={() => setShowPreferencesModal(true)} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', padding: '8px 16px', borderRadius: '20px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem' }}>
           <Globe size={18} />
           {i18n.language.toUpperCase().substring(0, 2)}
         </button>
@@ -252,18 +252,18 @@ export default function Profile() {
       <div className="glass-panel" style={{ padding: '8px', borderRadius: '24px', marginBottom: '24px' }}>
         
         {/* Notifiche */}
-        <button onClick={() => setShowNotificationsModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => setShowNotificationsModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', borderBottom: '1px solid var(--c-rule)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(50, 215, 75, 0.1)', padding: '10px', borderRadius: '12px' }}><Bell size={20} color="#32D74B" /></div>
+            <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '12px' }}><Bell size={20} color="var(--c-brand)" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.notifications')}</span>
           </div>
           <ChevronRight size={20} color="var(--text-muted)" />
         </button>
 
         {/* Condivisione Familiare */}
-        <button onClick={() => document.dispatchEvent(new CustomEvent('changeTab', { detail: 'family' }))} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => document.dispatchEvent(new CustomEvent('changeTab', { detail: 'family' }))} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', borderBottom: '1px solid var(--c-rule)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(0, 255, 170, 0.1)', padding: '10px', borderRadius: '12px' }}><Users size={20} color="#00FFAA" /></div>
+            <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '12px' }}><Users size={20} color="var(--c-accent)" /></div>
             <div style={{ textAlign: 'left' }}>
               <div style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.family')}</div>
               <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('profile.family_sub')}</div>
@@ -273,45 +273,45 @@ export default function Profile() {
         </button>
 
         {/* Storico Scontrini */}
-        <button onClick={() => setShowReceiptsModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => setShowReceiptsModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', borderBottom: '1px solid var(--c-rule)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(255, 159, 10, 0.1)', padding: '10px', borderRadius: '12px' }}><Receipt size={20} color="#FF9F0A" /></div>
+            <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '12px' }}><Receipt size={20} color="var(--c-accent)" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.receipts')}</span>
           </div>
           <ChevronRight size={20} color="var(--text-muted)" />
         </button>
 
         {/* Guida all'Uso */}
-        <button onClick={() => navigate('/onboarding')} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => navigate('/onboarding')} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', borderBottom: '1px solid var(--c-rule)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(52, 152, 219, 0.1)', padding: '10px', borderRadius: '12px' }}><LifeBuoy size={20} color="#3498DB" /></div>
+            <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '12px' }}><LifeBuoy size={20} color="var(--c-muted)" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.guide')}</span>
           </div>
           <ChevronRight size={20} color="var(--text-muted)" />
         </button>
 
         {/* Preferenze */}
-        <button onClick={() => setShowPreferencesModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => setShowPreferencesModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', borderBottom: '1px solid var(--c-rule)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(255, 215, 0, 0.1)', padding: '10px', borderRadius: '12px' }}><Palette size={20} color="#FFD700" /></div>
+            <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '12px' }}><Palette size={20} color="var(--c-accent)" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.preferences')}</span>
           </div>
           <ChevronRight size={20} color="var(--text-muted)" />
         </button>
 
         {/* Supporto */}
-        <button onClick={() => window.location.href = 'mailto:info@vincenzodurante.it'} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => window.location.href = 'mailto:info@vincenzodurante.it'} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer', borderBottom: '1px solid var(--c-rule)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(255, 69, 58, 0.1)', padding: '10px', borderRadius: '12px' }}><LifeBuoy size={20} color="#FF453A" /></div>
+            <div style={{ background: 'var(--c-bar)', padding: '10px', borderRadius: '12px' }}><LifeBuoy size={20} color="var(--c-text)" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.support')}</span>
           </div>
           <ChevronRight size={20} color="var(--text-muted)" />
         </button>
 
         {/* Impostazioni */}
-        <button onClick={() => setShowSettingsModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer' }}>
+        <button onClick={() => setShowSettingsModal(true)} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'var(--c-text)', cursor: 'pointer' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <div style={{ background: 'rgba(255, 255, 255, 0.05)', padding: '10px', borderRadius: '12px' }}><Settings size={20} color="white" /></div>
+            <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '12px' }}><Settings size={20} color="var(--c-text)" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.settings')}</span>
           </div>
           <ChevronRight size={20} color="var(--text-muted)" />
@@ -335,8 +335,8 @@ export default function Profile() {
           disabled={registeringPasskey}
           style={{
             width: '100%', padding: '16px', borderRadius: '16px', border: 'none',
-            background: 'linear-gradient(135deg, #2ECC71 0%, #27AE60 100%)',
-            color: 'white', fontSize: '1rem', fontWeight: 700,
+            background: 'var(--c-brand)',
+            color: 'var(--c-text)', fontSize: '1rem', fontWeight: 700,
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
             cursor: 'pointer', opacity: registeringPasskey ? 0.7 : 1
           }}
@@ -345,7 +345,7 @@ export default function Profile() {
         </button>
 
         {passkeySuccess && (
-          <div style={{ color: '#32D74B', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', justifyContent: 'center', marginTop: '12px' }}>
+          <div style={{ color: 'var(--c-brand)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', justifyContent: 'center', marginTop: '12px' }}>
             <CheckCircle2 size={16} /> {t('profile.passkey_ok')}
           </div>
         )}
@@ -375,7 +375,7 @@ export default function Profile() {
             disabled={saving}
             style={{
               padding: '16px', borderRadius: '16px', border: 'none',
-              background: 'var(--primary)', color: 'black', fontSize: '1rem', fontWeight: 700,
+              background: 'var(--primary)', color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 700,
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
               cursor: 'pointer', opacity: saving ? 0.7 : 1
             }}
@@ -384,7 +384,7 @@ export default function Profile() {
           </button>
           
           {success && (
-            <div style={{ color: '#32D74B', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', justifyContent: 'center' }}>
+            <div style={{ color: 'var(--c-brand)', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.9rem', justifyContent: 'center' }}>
               <CheckCircle2 size={16} /> {t('profile.updated')}
             </div>
           )}
@@ -395,8 +395,8 @@ export default function Profile() {
         onClick={handleLogout}
         disabled={loading}
         style={{ 
-          width: '100%', background: 'rgba(255, 69, 58, 0.1)', border: '1px solid rgba(255, 69, 58, 0.2)', 
-          color: '#FF453A', padding: '16px', borderRadius: '24px', fontSize: '1rem', fontWeight: 600, 
+          width: '100%', background: 'var(--c-bar)', border: '1px solid var(--c-field)', 
+          color: 'var(--c-text)', padding: '16px', borderRadius: '24px', fontSize: '1rem', fontWeight: 600, 
           cursor: 'pointer', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '12px' 
         }}>
         {loading ? <Loader2 className="animate-spin" /> : (
@@ -410,20 +410,20 @@ export default function Profile() {
       {/* --- MODALS --- */}
       {/* NOTIFICATIONS MODAL */}
       {showNotificationsModal && (
-        <Dialogo onClose={() => setShowNotificationsModal(false)} labelledBy="titolo-notifiche" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowNotificationsModal(false)} labelledBy="titolo-notifiche" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'var(--c-scrim)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', borderRadius: '24px', padding: '24px', position: 'relative' }}>
-            <button aria-label={t('common.close')} onClick={() => setShowNotificationsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
+            <button aria-label={t('common.close')} onClick={() => setShowNotificationsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'var(--c-text)', cursor: 'pointer' }}><X size={24} /></button>
             <h2 id="titolo-notifiche" style={{ marginTop: 0, marginBottom: '16px' }}>{t('profile.notifications')}</h2>
             <p style={{ color: 'var(--text-muted)' }}>{t('profile.notifications_sub')}</p>
             
             <div style={{ 
-              background: 'rgba(255,255,255,0.05)', padding: '20px', borderRadius: '16px', 
+              background: 'var(--c-surface)', padding: '20px', borderRadius: '16px', 
               marginBottom: '24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              border: '1px solid rgba(255,255,255,0.1)'
+              border: '1px solid var(--c-rule)'
             }}>
               <div>
                 <div style={{ fontWeight: 600, fontSize: '1.05rem', marginBottom: '4px' }}>{t('profile.expiry_alerts')}</div>
-                <div style={{ fontSize: '0.85rem', color: isPushEnabled ? '#00FFAA' : 'var(--text-muted)' }}>
+                <div style={{ fontSize: '0.85rem', color: isPushEnabled ? 'var(--c-accent)' : 'var(--text-muted)' }}>
                   {pushStatus}
                 </div>
               </div>
@@ -438,18 +438,18 @@ export default function Profile() {
                 style={{
                   position: 'relative', width: '56px', height: '32px', 
                   borderRadius: '32px', border: 'none',
-                  background: isPushEnabled ? 'linear-gradient(135deg, #00FFAA 0%, #00CC88 100%)' : 'rgba(255,255,255,0.1)',
+                  background: isPushEnabled ? 'var(--c-accent)' : 'var(--c-surface)',
                   cursor: isTogglingPush ? 'not-allowed' : 'pointer',
                   transition: 'background 0.4s ease, opacity 0.3s',
-                  boxShadow: isPushEnabled ? '0 0 15px rgba(0, 255, 170, 0.4)' : 'inset 0 2px 4px rgba(0,0,0,0.3)',
+                  boxShadow: isPushEnabled ? 'none' : 'none',
                   opacity: isTogglingPush ? 0.7 : 1
                 }}
               >
                 <div style={{
                   position: 'absolute', top: '2px', left: isPushEnabled ? '26px' : '2px',
                   width: '28px', height: '28px', borderRadius: '50%',
-                  background: '#FFFFFF',
-                  boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
+                  background: 'var(--c-card)',
+                  boxShadow: 'var(--shadow-card)',
                   transition: 'left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
                 }} />
               </button>
@@ -467,10 +467,10 @@ export default function Profile() {
 
       {/* RECEIPTS MODAL */}
       {showReceiptsModal && (
-        <Dialogo onClose={() => setShowReceiptsModal(false)} labelledBy="titolo-scontrini" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowReceiptsModal(false)} labelledBy="titolo-scontrini" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'var(--c-scrim)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', maxHeight: '80vh', borderRadius: '24px', padding: '24px', position: 'relative', display: 'flex', flexDirection: 'column' }}>
-            <button aria-label={t('common.close')} onClick={() => setShowReceiptsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
-            <h2 id="titolo-scontrini" style={{ marginTop: 0, marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}><Receipt size={24} color="#FF9F0A"/> {t('profile.my_receipts')}</h2>
+            <button aria-label={t('common.close')} onClick={() => setShowReceiptsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'var(--c-text)', cursor: 'pointer' }}><X size={24} /></button>
+            <h2 id="titolo-scontrini" style={{ marginTop: 0, marginBottom: '24px', display: 'flex', alignItems: 'center', gap: '8px' }}><Receipt size={24} color="var(--c-accent)"/> {t('profile.my_receipts')}</h2>
             
             <div style={{ flex: 1, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               {loadingReceipts ? (
@@ -479,17 +479,17 @@ export default function Profile() {
                 <div style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '40px 0' }}>{t('profile.no_receipts')}</div>
               ) : (
                 receipts.map(r => (
-                  <div key={r.id} style={{ background: 'rgba(255,255,255,0.05)', padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px' }}>
+                  <div key={r.id} style={{ background: 'var(--c-surface)', padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px' }}>
                     {r.image_url ? (
                       <StorageImage value={r.image_url} bucket="receipts" alt={t('dashboard.receipt')} openOnClick style={{ width: '60px', height: '60px', objectFit: 'cover', borderRadius: '12px', cursor: 'pointer' }} />
                     ) : (
-                      <div style={{ width: '60px', height: '60px', background: 'rgba(255,255,255,0.1)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Receipt size={24} opacity={0.5} /></div>
+                      <div style={{ width: '60px', height: '60px', background: 'var(--c-surface)', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Receipt size={24} opacity={0.5} /></div>
                     )}
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: 600, fontSize: '1rem' }}>{r.store_name || t('nav.shopping')}</div>
                       <div style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{new Date(r.created_at).toLocaleDateString(i18n.language)} • {t('profile.items_count', { count: r.items_count })}</div>
                     </div>
-                    <div style={{ fontWeight: 800, color: 'white' }}>
+                    <div style={{ fontWeight: 800, color: 'var(--c-text)' }}>
                       €{r.total_amount ? r.total_amount.toFixed(2) : "0.00"}
                     </div>
                   </div>
@@ -502,29 +502,29 @@ export default function Profile() {
 
       {/* PREFERENCES MODAL */}
       {showPreferencesModal && (
-        <Dialogo onClose={() => setShowPreferencesModal(false)} labelledBy="titolo-preferenze" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowPreferencesModal(false)} labelledBy="titolo-preferenze" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'var(--c-scrim)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', borderRadius: '24px', padding: '24px', position: 'relative' }}>
-            <button aria-label={t('common.close')} onClick={() => setShowPreferencesModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
+            <button aria-label={t('common.close')} onClick={() => setShowPreferencesModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'var(--c-text)', cursor: 'pointer' }}><X size={24} /></button>
             <h2 id="titolo-preferenze" style={{ marginTop: 0, marginBottom: '24px' }}>{t('profile.preferences')}</h2>
             
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid var(--c-rule)' }}>
               <label htmlFor="profilo-lingua">{t('profile.language')}</label>
               <select 
                 id="profilo-lingua"
                 value={i18n.language.substring(0, 2)} 
                 onChange={(e) => i18n.changeLanguage(e.target.value)}
-                style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', padding: '8px 16px', borderRadius: '20px', outline: 'none' }}
+                style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', padding: '8px 16px', borderRadius: '20px', outline: 'none' }}
               >
-                <option value="it" style={{ color: 'black' }}>Italiano</option>
-                <option value="en" style={{ color: 'black' }}>English</option>
-                <option value="es" style={{ color: 'black' }}>Español</option>
-                <option value="fr" style={{ color: 'black' }}>Français</option>
-                <option value="de" style={{ color: 'black' }}>Deutsch</option>
-                <option value="zh" style={{ color: 'black' }}>中文</option>
-                <option value="ja" style={{ color: 'black' }}>日本語</option>
-                <option value="ar" style={{ color: 'black' }}>العربية</option>
-                <option value="hi" style={{ color: 'black' }}>हिन्दी</option>
-                <option value="ka" style={{ color: 'black' }}>ქართული</option>
+                <option value="it" style={{ color: 'var(--c-accent-ink)' }}>Italiano</option>
+                <option value="en" style={{ color: 'var(--c-accent-ink)' }}>English</option>
+                <option value="es" style={{ color: 'var(--c-accent-ink)' }}>Español</option>
+                <option value="fr" style={{ color: 'var(--c-accent-ink)' }}>Français</option>
+                <option value="de" style={{ color: 'var(--c-accent-ink)' }}>Deutsch</option>
+                <option value="zh" style={{ color: 'var(--c-accent-ink)' }}>中文</option>
+                <option value="ja" style={{ color: 'var(--c-accent-ink)' }}>日本語</option>
+                <option value="ar" style={{ color: 'var(--c-accent-ink)' }}>العربية</option>
+                <option value="hi" style={{ color: 'var(--c-accent-ink)' }}>हिन्दी</option>
+                <option value="ka" style={{ color: 'var(--c-accent-ink)' }}>ქართული</option>
               </select>
             </div>
             
@@ -538,17 +538,17 @@ export default function Profile() {
 
       {/* SETTINGS MODAL */}
       {showSettingsModal && (
-        <Dialogo onClose={() => setShowSettingsModal(false)} labelledBy="titolo-impostazioni" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
+        <Dialogo onClose={() => setShowSettingsModal(false)} labelledBy="titolo-impostazioni" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'var(--c-scrim)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
           <div style={{ background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px', borderRadius: '24px', padding: '24px', position: 'relative' }}>
-            <button aria-label={t('common.close')} onClick={() => setShowSettingsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
+            <button aria-label={t('common.close')} onClick={() => setShowSettingsModal(false)} style={{ position: 'absolute', top: '16px', right: '16px', background: 'transparent', border: 'none', color: 'var(--c-text)', cursor: 'pointer' }}><X size={24} /></button>
             <h2 id="titolo-impostazioni" style={{ marginTop: 0, marginBottom: '24px' }}>{t('profile.settings')}</h2>
             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>{t('profile.settings_sub')}</p>
             
-            <button onClick={handleExportCsv} style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid rgba(255,255,255,0.2)', background: 'transparent', color: 'white', cursor: 'pointer', marginBottom: '12px' }}>
+            <button onClick={handleExportCsv} style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--c-rule)', background: 'transparent', color: 'var(--c-text)', cursor: 'pointer', marginBottom: '12px' }}>
               {t('profile.export_csv')}
             </button>
             
-            <button onClick={handleDeleteAccount} disabled={deleting} style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid rgba(255,69,58,0.5)', background: 'rgba(255,69,58,0.1)', color: '#FF453A', cursor: 'pointer', opacity: deleting ? 0.6 : 1 }}>
+            <button onClick={handleDeleteAccount} disabled={deleting} style={{ width: '100%', padding: '16px', borderRadius: '12px', border: '1px solid var(--c-field)', background: 'var(--c-bar)', color: 'var(--c-text)', cursor: 'pointer', opacity: deleting ? 0.6 : 1 }}>
               {deleting ? <Loader2 size={18} className="animate-spin" /> : t('profile.delete_account')}
             </button>
           </div>

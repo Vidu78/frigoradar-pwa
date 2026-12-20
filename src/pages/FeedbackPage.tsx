@@ -58,7 +58,7 @@ export default function FeedbackPage() {
     return (
       <div style={wrap}>
         <div style={{ ...card, textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '14px' }}>
-          <CheckCircle2 size={48} color="#32D74B" />
+          <CheckCircle2 size={48} color="var(--c-brand)" />
           <h1 style={{ margin: 0, fontSize: '1.4rem' }}>{t('feedback.thanks')}</h1>
           <p style={{ margin: 0, color: 'var(--text-muted)', lineHeight: 1.5 }}>
             {t('feedback.thanks_sub')}
@@ -72,7 +72,7 @@ export default function FeedbackPage() {
     <div style={wrap}>
       <form onSubmit={invia} style={card}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
-          <MessageSquareHeart size={32} color="#00FFAA" />
+          <MessageSquareHeart size={32} color="var(--c-accent)" />
           <div>
             <h1 style={{ margin: 0, fontSize: '1.4rem' }}>{t('feedback.title')}</h1>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted)' }}>
@@ -106,9 +106,9 @@ export default function FeedbackPage() {
                       borderRadius: '999px',
                       fontSize: '0.85rem',
                       cursor: 'pointer',
-                      border: scelto ? '1px solid #00FFAA' : '1px solid rgba(255,255,255,0.15)',
-                      background: scelto ? 'rgba(0,255,170,0.15)' : 'transparent',
-                      color: scelto ? '#00FFAA' : 'var(--text-muted)',
+                      border: scelto ? '1px solid var(--c-accent)' : '1px solid var(--c-rule)',
+                      background: scelto ? 'var(--c-surface)' : 'transparent',
+                      color: scelto ? 'var(--c-accent)' : 'var(--text-muted)',
                     }}
                   >
                     {t(`feedback.choice_${s}`)}
@@ -148,9 +148,9 @@ export default function FeedbackPage() {
                   fontSize: '1.1rem',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: voto === n ? '1px solid #00FFAA' : '1px solid rgba(255,255,255,0.15)',
-                  background: voto === n ? 'rgba(0,255,170,0.15)' : 'transparent',
-                  color: voto === n ? '#00FFAA' : 'var(--text-muted)',
+                  border: voto === n ? '1px solid var(--c-accent)' : '1px solid var(--c-rule)',
+                  background: voto === n ? 'var(--c-surface)' : 'transparent',
+                  color: voto === n ? 'var(--c-accent)' : 'var(--text-muted)',
                 }}
               >
                 {n}
@@ -172,7 +172,7 @@ export default function FeedbackPage() {
         </div>
 
         {errore && (
-          <div style={{ padding: '12px', borderRadius: '10px', background: 'rgba(255,99,71,0.1)', color: '#FF6B5B', fontSize: '0.9rem' }}>
+          <div style={{ padding: '12px', borderRadius: '10px', background: 'var(--c-bar)', color: 'var(--c-text)', fontSize: '0.9rem' }}>
             {errore}
           </div>
         )}
@@ -182,7 +182,7 @@ export default function FeedbackPage() {
           disabled={loading}
           style={{
             width: '100%', padding: '16px', borderRadius: '14px', border: 'none',
-            background: '#00FFAA', color: '#051A18', fontSize: '1rem', fontWeight: 800,
+            background: 'var(--c-accent)', color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 800,
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer',
           }}
         >
@@ -200,7 +200,7 @@ export default function FeedbackPage() {
 
 const wrap: React.CSSProperties = {
   minHeight: '100dvh', padding: '24px 16px 60px', display: 'flex', justifyContent: 'center',
-  color: 'white', background: 'radial-gradient(circle at 50% 0%, rgba(0,255,170,0.08) 0%, transparent 60%)',
+  color: 'var(--c-text)', background: 'var(--c-surface)',
 };
 
 const card: React.CSSProperties = {
@@ -213,6 +213,6 @@ const etichetta: React.CSSProperties = {
 
 const campo: React.CSSProperties = {
   width: '100%', padding: '13px 14px', borderRadius: '12px', fontSize: '0.95rem',
-  background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', color: 'white',
+  background: 'var(--c-surface)', border: '1px solid var(--c-rule)', color: 'var(--c-text)',
   boxSizing: 'border-box',
 };

@@ -33,18 +33,18 @@ export default function BarcodeAssociationModal({ scannedData, candidates, onClo
   return (
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-associa" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      background: 'rgba(0,0,0,0.8)', zIndex: 1100,
+      background: 'var(--c-scrim)', zIndex: 1100,
       display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px',
       backdropFilter: 'blur(5px)'
     }}>
       <div style={{
         background: 'var(--bg-panel-solid)', width: '100%', maxWidth: '400px',
         borderRadius: '24px', overflow: 'hidden',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.5)'
+        boxShadow: 'var(--shadow-card)'
       }}>
-        <div style={{ padding: '20px', borderBottom: '1px solid rgba(255,255,255,0.05)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '20px', borderBottom: '1px solid var(--c-rule)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h3 id="titolo-associa" style={{ margin: 0, fontSize: '1.2rem', fontWeight: 700 }}>{t('barcode_assoc.title')}</h3>
-          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'white', cursor: 'pointer' }}><X size={24} /></button>
+          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--c-text)', cursor: 'pointer' }}><X size={24} /></button>
         </div>
 
         <div style={{ padding: '20px' }}>
@@ -52,8 +52,8 @@ export default function BarcodeAssociationModal({ scannedData, candidates, onClo
             {scannedData.imageUrl ? (
               <img src={scannedData.imageUrl} alt="" style={{ width: '60px', height: '60px', borderRadius: '12px', objectFit: 'cover' }} />
             ) : (
-              <div style={{ width: '60px', height: '60px', borderRadius: '12px', background: 'rgba(255,255,255,0.1)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <ImageIcon size={24} color="rgba(255,255,255,0.5)" />
+              <div style={{ width: '60px', height: '60px', borderRadius: '12px', background: 'var(--c-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <ImageIcon size={24} color="var(--c-muted)" />
               </div>
             )}
             <div>
@@ -65,7 +65,7 @@ export default function BarcodeAssociationModal({ scannedData, candidates, onClo
           <button 
             onClick={onAddNew}
             style={{
-              width: '100%', padding: '14px', background: 'var(--primary)', color: 'black',
+              width: '100%', padding: '14px', background: 'var(--primary)', color: 'var(--c-accent-ink)',
               border: 'none', borderRadius: '16px', fontWeight: 700, fontSize: '1rem',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', cursor: 'pointer', marginBottom: '24px'
             }}
@@ -84,13 +84,13 @@ export default function BarcodeAssociationModal({ scannedData, candidates, onClo
                     disabled={associating !== null}
                     style={{
                       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-                      padding: '12px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)',
-                      borderRadius: '12px', color: 'white', cursor: associating === c.id ? 'wait' : 'pointer',
+                      padding: '12px', background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
+                      borderRadius: '12px', color: 'var(--c-text)', cursor: associating === c.id ? 'wait' : 'pointer',
                       textAlign: 'left'
                     }}
                   >
                     <div style={{ flex: 1, paddingRight: '8px' }}>
-                      <div style={{ fontWeight: 600, color: 'white' }}>{c.custom_name || c.name}</div>
+                      <div style={{ fontWeight: 600, color: 'var(--c-text)' }}>{c.custom_name || c.name}</div>
                       <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{c.category} • {c.location}</div>
                     </div>
                     {associating === c.id ? <div className="animate-spin" style={{ width: '20px', height: '20px', border: '2px solid var(--primary)', borderTopColor: 'transparent', borderRadius: '50%', flexShrink: 0 }} /> : <LinkIcon size={18} color="var(--primary)" style={{ flexShrink: 0 }} />}

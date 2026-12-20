@@ -353,7 +353,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
   return (
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-aggiungi" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      background: 'rgba(0,0,0,0.8)', zIndex: 1000,
+      background: 'var(--c-scrim)', zIndex: 1000,
       display: 'flex', alignItems: 'flex-end',
       backdropFilter: 'blur(5px)'
     }}>
@@ -366,7 +366,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
         borderTopLeftRadius: '24px', borderTopRightRadius: '24px',
         paddingTop: '24px',
         borderTop: '1px solid var(--border)',
-        boxShadow: '0 -10px 40px rgba(0,0,0,0.5)',
+        boxShadow: 'var(--shadow-card)',
         animation: 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
       }}>
         
@@ -376,7 +376,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
             <h3 id="titolo-aggiungi" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600 }}>
               {initialData?.barcode ? t('add_item.title_confirm', 'Conferma Prodotto') : t('add_item.title_add', 'Aggiungi Prodotto')}
             </h3>
-            <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
+            <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
               <X size={20} />
             </button>
           </div>
@@ -388,13 +388,13 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
 
         {initialData?.category && (
           <div style={{ display: 'flex', gap: '8px', marginBottom: '20px' }}>
-            <div style={{ background: 'rgba(255,255,255,0.1)', padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>
+            <div style={{ background: 'var(--c-surface)', padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600, color: 'var(--text-muted)' }}>
               {categoryLabel(initialData.category, t)}
             </div>
             {initialData.health_score && initialData.health_score !== 'Sconosciuto' && (
               <div style={{ 
-                background: initialData.health_score === 'Sano' ? 'rgba(50, 215, 75, 0.15)' : (initialData.health_score === 'Moderato' ? 'rgba(255, 159, 10, 0.15)' : 'rgba(255, 69, 58, 0.15)'), 
-                color: initialData.health_score === 'Sano' ? '#32D74B' : (initialData.health_score === 'Moderato' ? '#FF9F0A' : '#FF453A'),
+                background: 'var(--c-bar)',
+                color: initialData.health_score === 'Sano' ? 'var(--c-brand)' : (initialData.health_score === 'Moderato' ? 'var(--c-muted)' : 'var(--c-text)'),
                 padding: '4px 10px', borderRadius: '8px', fontSize: '0.8rem', fontWeight: 600 
               }}>
                 {healthLabel(initialData.health_score, t)}
@@ -407,14 +407,14 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
           
           {/* Toggle Modalità: Manuale / Foto AI / Prodotti a Peso */}
           <div>
-            <div style={{ display: 'flex', gap: '6px', background: 'rgba(255,255,255,0.05)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '12px' }}>
+            <div style={{ display: 'flex', gap: '6px', background: 'var(--c-surface)', padding: '4px', borderRadius: '12px', border: '1px solid var(--border)', marginBottom: '12px' }}>
               <button 
                 type="button" 
                 onClick={() => setInputMode('manual')}
                 style={{
                   flex: 1, padding: '8px 4px', borderRadius: '8px', border: 'none',
-                  background: inputMode === 'manual' ? 'rgba(255,255,255,0.12)' : 'transparent',
-                  color: 'white', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
+                  background: inputMode === 'manual' ? 'var(--c-surface)' : 'transparent',
+                  color: 'var(--c-text)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -425,8 +425,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 onClick={() => setInputMode('photo')}
                 style={{
                   flex: 1, padding: '8px 4px', borderRadius: '8px', border: 'none',
-                  background: inputMode === 'photo' ? 'rgba(46, 204, 113, 0.2)' : 'transparent',
-                  color: inputMode === 'photo' ? '#2ECC71' : 'rgba(255,255,255,0.7)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
+                  background: inputMode === 'photo' ? 'var(--c-surface)' : 'transparent',
+                  color: inputMode === 'photo' ? 'var(--c-brand)' : 'var(--c-muted)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -437,8 +437,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 onClick={() => setInputMode('produce')}
                 style={{
                   flex: 1, padding: '8px 4px', borderRadius: '8px', border: 'none',
-                  background: inputMode === 'produce' ? 'rgba(34, 197, 94, 0.25)' : 'transparent',
-                  color: inputMode === 'produce' ? '#22C55E' : 'rgba(255,255,255,0.7)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
+                  background: inputMode === 'produce' ? 'var(--c-surface)' : 'transparent',
+                  color: inputMode === 'produce' ? 'var(--c-brand)' : 'var(--c-muted)', fontWeight: 600, fontSize: '0.75rem', cursor: 'pointer',
                   transition: 'all 0.2s'
                 }}
               >
@@ -454,8 +454,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               style={{
                 padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px',
                 cursor: 'pointer', transition: 'all 0.3s',
-                background: 'linear-gradient(135deg, rgba(46, 204, 113, 0.15) 0%, rgba(39, 174, 96, 0.05) 100%)',
-                border: '1px solid rgba(46, 204, 113, 0.3)',
+                background: 'var(--c-surface)',
+                border: '1px solid var(--c-rule)',
                 borderRadius: '16px',
               }}
             >
@@ -468,10 +468,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 style={{ display: 'none' }}
                 disabled={scanning}
               />
-              <div style={{ background: 'rgba(46, 204, 113, 0.2)', padding: '12px', borderRadius: '50%', color: '#2ECC71' }}>
+              <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '50%', color: 'var(--c-brand)' }}>
                 {scanning ? <Loader2 size={24} className="animate-spin" /> : <Camera size={24} />}
               </div>
-              <span style={{ fontWeight: 600, color: '#2ECC71', fontSize: '0.9rem' }}>
+              <span style={{ fontWeight: 600, color: 'var(--c-brand)', fontSize: '0.9rem' }}>
                 {scanning ? t('add_item.scanning', 'Lettura immagine in corso...') : t('add_item.photo_prompt', 'Scatta Foto alla Scadenza')}
               </span>
               <span style={{ color: 'var(--text-muted)', fontSize: '0.75rem', textAlign: 'center' }}>
@@ -486,18 +486,18 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               
               {/* Search bar prodotti */}
               <div style={{
-                background: 'rgba(255,255,255,0.04)', border: '1.5px solid rgba(255,255,255,0.1)',
+                background: 'var(--c-surface)', border: '1.5px solid var(--c-rule)',
                 borderRadius: '14px', padding: '6px 14px',
                 display: 'flex', alignItems: 'center', gap: '10px'
               }}>
-                <Search size={18} color="rgba(255,255,255,0.4)" />
+                <Search size={18} color="var(--c-muted)" />
                 <input
                   type="text"
                   aria-label={t('add_item.produce_search', 'Cerca frutto o verdura...')}
                   placeholder={t('add_item.produce_search', 'Cerca frutto o verdura...')}
                   value={produceSearch}
                   onChange={e => setProduceSearch(e.target.value)}
-                  style={{ flex: 1, background: 'transparent', border: 'none', color: 'white', fontSize: '0.95rem', padding: '10px 0', outline: 'none' }}
+                  style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--c-text)', fontSize: '0.95rem', padding: '10px 0', outline: 'none' }}
                 />
               </div>
 
@@ -514,17 +514,17 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                       onClick={() => { setProduceItem(item); setProduceSearch(''); }}
                       style={{
                         padding: '10px 4px', borderRadius: '12px',
-                        border: `1.5px solid ${isSel ? '#22C55E' : 'rgba(255,255,255,0.08)'}`,
-                        background: isSel ? 'rgba(34,197,94,0.2)' : 'rgba(255,255,255,0.03)',
+                        border: `1.5px solid ${isSel ? 'var(--c-brand)' : 'var(--c-rule)'}`,
+                        background: isSel ? 'var(--c-surface)' : 'var(--c-surface)',
                         cursor: 'pointer', display: 'flex', flexDirection: 'column',
                         alignItems: 'center', gap: '4px',
                         transform: isSel ? 'scale(1.05)' : 'scale(1)',
                         transition: 'all 0.2s',
-                        boxShadow: isSel ? '0 4px 12px rgba(34,197,94,0.25)' : 'none'
+                        boxShadow: isSel ? 'none' : 'none'
                       }}
                     >
                       <span style={{ fontSize: '1.5rem' }}>{item.emoji}</span>
-                      <span style={{ color: isSel ? '#22C55E' : 'rgba(255,255,255,0.7)', fontSize: '0.65rem', fontWeight: 600, textAlign: 'center', lineHeight: 1.2 }}>
+                      <span style={{ color: isSel ? 'var(--c-brand)' : 'var(--c-muted)', fontSize: '0.65rem', fontWeight: 600, textAlign: 'center', lineHeight: 1.2 }}>
                         {t(`produce.${item.id}`)}
                       </span>
                     </button>
@@ -535,33 +535,33 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               {/* Peso selezionato */}
               {produceItem && (
                 <div style={{
-                  background: 'rgba(34,197,94,0.08)', border: '1px solid rgba(34,197,94,0.2)',
+                  background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
                   borderRadius: '16px', padding: '16px'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
                     <span style={{ fontSize: '1.4rem' }}>{produceItem.emoji}</span>
                     <div>
-                      <div style={{ fontWeight: 700, color: 'white', fontSize: '1rem' }}>{t(`produce.${produceItem.id}`)}</div>
-                      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem' }}>{t('add_item.estimated_expiry', { count: produceItem.days })}</div>
+                      <div style={{ fontWeight: 700, color: 'var(--c-text)', fontSize: '1rem' }}>{t(`produce.${produceItem.id}`)}</div>
+                      <div style={{ color: 'var(--c-muted)', fontSize: '0.75rem' }}>{t('add_item.estimated_expiry', { count: produceItem.days })}</div>
                     </div>
                   </div>
 
                   {/* Scan etichetta peso AI */}
                   <label htmlFor="produce-weight-scan" style={{
                     display: 'flex', alignItems: 'center', gap: '10px',
-                    background: 'rgba(34,197,94,0.15)', border: '1.5px dashed rgba(34,197,94,0.5)',
+                    background: 'var(--c-surface)', border: '1.5px dashed var(--c-brand)',
                     borderRadius: '12px', padding: '12px', cursor: 'pointer', marginBottom: '10px'
                   }}>
                     <input type="file" accept="image/*" capture="environment" id="produce-weight-scan"
                       onChange={handleProduceWeightScan} style={{ display: 'none' }} disabled={produceWeightScanning} />
-                    <div style={{ background: 'rgba(34,197,94,0.2)', padding: '8px', borderRadius: '50%', color: '#22C55E' }}>
+                    <div style={{ background: 'var(--c-surface)', padding: '8px', borderRadius: '50%', color: 'var(--c-brand)' }}>
                       {produceWeightScanning ? <Loader2 size={18} className="animate-spin" /> : <Camera size={18} />}
                     </div>
                     <div>
-                      <div style={{ color: '#22C55E', fontWeight: 700, fontSize: '0.85rem' }}>
+                      <div style={{ color: 'var(--c-brand)', fontWeight: 700, fontSize: '0.85rem' }}>
                         {produceWeightScanning ? t('add_item.scanning', 'Lettura...') : t('add_item.produce_scan_label', 'Fotografa etichetta del banco')}
                       </div>
-                      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.72rem' }}>
+                      <div style={{ color: 'var(--c-muted)', fontSize: '0.72rem' }}>
                         {t('add_item.produce_scan_sub', "L'AI leggerà il peso automaticamente")}
                       </div>
                     </div>
@@ -570,10 +570,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   {/* Input peso manuale */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <div style={{
-                      flex: 1, background: 'rgba(255,255,255,0.05)', border: `1.5px solid ${produceWeight ? 'rgba(34,197,94,0.6)' : 'rgba(255,255,255,0.1)'}`,
+                      flex: 1, background: 'var(--c-surface)', border: `1.5px solid ${produceWeight ? 'var(--c-brand)' : 'var(--c-rule)'}`,
                       borderRadius: '12px', padding: '6px 14px', display: 'flex', alignItems: 'center', gap: '8px'
                     }}>
-                      <Weight size={18} color={produceWeight ? '#22C55E' : 'rgba(255,255,255,0.3)'} />
+                      <Weight size={18} color={produceWeight ? 'var(--c-brand)' : 'var(--c-muted)'} />
                       <input
                         type="number"
                         step="0.01"
@@ -581,10 +581,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                         placeholder={t('add_item.produce_weight_placeholder', 'es. 0.550')}
                         value={produceWeight}
                         onChange={e => setProduceWeight(e.target.value)}
-                        style={{ flex: 1, background: 'transparent', border: 'none', color: 'white', fontSize: '1.1rem', fontWeight: 700, outline: 'none', padding: '8px 0' }}
+                        style={{ flex: 1, background: 'transparent', border: 'none', color: 'var(--c-text)', fontSize: '1.1rem', fontWeight: 700, outline: 'none', padding: '8px 0' }}
                       />
                     </div>
-                    <div style={{ color: 'rgba(255,255,255,0.5)', fontWeight: 700, fontSize: '1rem' }}>kg</div>
+                    <div style={{ color: 'var(--c-muted)', fontWeight: 700, fontSize: '1rem' }}>kg</div>
                   </div>
                 </div>
               )}
@@ -596,12 +596,12 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 disabled={!produceItem || !produceWeight}
                 style={{
                   width: '100%', padding: '16px',
-                  background: (produceItem && produceWeight) ? 'linear-gradient(135deg, #22C55E 0%, #16A34A 100%)' : 'rgba(255,255,255,0.08)',
+                  background: (produceItem && produceWeight) ? 'var(--c-brand)' : 'var(--c-surface)',
                   border: 'none', borderRadius: '16px',
-                  color: (produceItem && produceWeight) ? '#000' : 'rgba(255,255,255,0.3)',
+                  color: (produceItem && produceWeight) ? 'var(--c-accent-ink)' : 'var(--c-muted)',
                   fontWeight: 800, fontSize: '1rem',
                   cursor: (produceItem && produceWeight) ? 'pointer' : 'not-allowed',
-                  boxShadow: (produceItem && produceWeight) ? '0 8px 24px rgba(34,197,94,0.35)' : 'none',
+                  boxShadow: (produceItem && produceWeight) ? 'none' : 'none',
                   transition: 'all 0.3s'
                 }}
               >
@@ -632,10 +632,10 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               value={category}
               onChange={(e) => setCategory(e.target.value)}
               className="input-field"
-              style={{ background: 'var(--bg-panel)', color: 'white', border: '1px solid var(--border)', width: '100%', height: '45px', borderRadius: '12px', padding: '0 12px' }}
+              style={{ background: 'var(--bg-panel)', color: 'var(--c-text)', border: '1px solid var(--border)', width: '100%', height: '45px', borderRadius: '12px', padding: '0 12px' }}
             >
               {CATEGORIES.map(cat => (
-                <option key={cat} value={cat} style={{ background: '#1c1c1e', color: 'white' }}>{categoryLabel(cat, t)}</option>
+                <option key={cat} value={cat} style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{categoryLabel(cat, t)}</option>
               ))}
             </select>
           </div>
@@ -677,7 +677,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   />
                 </div>
                 {isExpiryEstimated && (
-                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginTop: '6px', fontSize: '0.75rem', color: '#FF9F0A', lineHeight: 1.35 }}>
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', marginTop: '6px', fontSize: '0.75rem', color: 'var(--c-accent)', lineHeight: 1.35 }}>
                     <AlertTriangle size={13} style={{ flexShrink: 0, marginTop: '1px' }} />
                     <span>{t('add_item.estimated_date_warning')}</span>
                   </div>
@@ -687,9 +687,9 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 <label 
                   htmlFor="modal-photo-input"
                   style={{
-                    background: 'rgba(46, 204, 113, 0.15)',
-                    border: '1px solid rgba(46, 204, 113, 0.3)',
-                    color: '#2ECC71',
+                    background: 'var(--c-surface)',
+                    border: '1px solid var(--c-rule)',
+                    color: 'var(--c-brand)',
                     borderRadius: '12px',
                     width: '42px',
                     display: 'flex',
@@ -717,8 +717,8 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
           {/* Alert Scadenza Barcode */}
           {inputMode !== 'produce' && initialData?.barcode && (
             <div style={{
-              background: 'linear-gradient(135deg, rgba(255, 170, 0, 0.15) 0%, rgba(255, 170, 0, 0.05) 100%)',
-              borderLeft: '4px solid #FFAA00',
+              background: 'var(--c-surface)',
+              borderLeft: '4px solid var(--c-accent)',
               padding: '12px 16px',
               borderRadius: '0 12px 12px 0',
               marginTop: '-4px',
@@ -726,9 +726,9 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               gap: '12px',
               alignItems: 'flex-start'
             }}>
-              <div style={{ color: '#FFAA00', marginTop: '2px' }}><Calendar size={20} /></div>
-              <div style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.9)', lineHeight: '1.4' }}>
-                <strong style={{ color: '#FFAA00', display: 'block', marginBottom: '2px' }}>{t('add_item.verify_expiry', 'Verifica la Scadenza')}</strong>
+              <div style={{ color: 'var(--c-accent)', marginTop: '2px' }}><Calendar size={20} /></div>
+              <div style={{ fontSize: '0.85rem', color: 'var(--c-text)', lineHeight: '1.4' }}>
+                <strong style={{ color: 'var(--c-accent)', display: 'block', marginBottom: '2px' }}>{t('add_item.verify_expiry', 'Verifica la Scadenza')}</strong>
                 {t('add_item.verify_expiry_desc', 'I codici a barre non contengono la data di scadenza esatta. Controllala sulla confezione.')}
               </div>
             </div>
@@ -740,9 +740,9 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
               <label htmlFor="campo-quantity" style={{ display: 'block', marginBottom: '8px', color: 'var(--text-muted)', fontSize: '0.9rem' }}>{t('add_item.quantity', 'Quantità')}</label>
               {unit === 'pz' ? (
                 <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-panel)', borderRadius: '12px', padding: '4px', border: '1px solid var(--border)' }}>
-                  <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'white', fontSize: '1.2rem', cursor: 'pointer' }}>-</button>
+                  <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', cursor: 'pointer' }}>-</button>
                   <span style={{ fontWeight: 600, fontSize: '1.1rem', padding: '0 10px', minWidth: '30px', textAlign: 'center' }}>{quantity}</span>
-                  <button type="button" onClick={() => setQuantity(quantity + 1)} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'white', fontSize: '1.2rem', cursor: 'pointer' }}>+</button>
+                  <button type="button" onClick={() => setQuantity(quantity + 1)} style={{ flex: 1, padding: '10px', background: 'none', border: 'none', color: 'var(--c-text)', fontSize: '1.2rem', cursor: 'pointer' }}>+</button>
                 </div>
               ) : (
                 <input id="campo-quantity" 
@@ -769,12 +769,12 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                   else if (newUnit === 'kg' && quantity === 1) setQuantity(0.5);
                 }}
                 className="input-field"
-                style={{ background: 'var(--bg-panel)', color: 'white', border: '1px solid var(--border)', width: '100%', height: '48px', borderRadius: '12px', padding: '0 12px' }}
+                style={{ background: 'var(--bg-panel)', color: 'var(--c-text)', border: '1px solid var(--border)', width: '100%', height: '48px', borderRadius: '12px', padding: '0 12px' }}
               >
-                <option value="pz" style={{ background: '#1c1c1e', color: 'white' }}>{t('add_item.unit_pz', 'Pezzi (pz)')}</option>
-                <option value="kg" style={{ background: '#1c1c1e', color: 'white' }}>{t('add_item.unit_kg', 'Chili (kg)')}</option>
-                <option value="g" style={{ background: '#1c1c1e', color: 'white' }}>{t('add_item.unit_g', 'Grammi (g)')}</option>
-                <option value="l" style={{ background: '#1c1c1e', color: 'white' }}>{t('add_item.unit_l', 'Litri (l)')}</option>
+                <option value="pz" style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{t('add_item.unit_pz', 'Pezzi (pz)')}</option>
+                <option value="kg" style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{t('add_item.unit_kg', 'Chili (kg)')}</option>
+                <option value="g" style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{t('add_item.unit_g', 'Grammi (g)')}</option>
+                <option value="l" style={{ background: 'var(--c-bg)', color: 'var(--c-text)' }}>{t('add_item.unit_l', 'Litri (l)')}</option>
               </select>
             </div>
           </div>}
@@ -787,7 +787,7 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 onClick={() => setLocation('FRIDGE')}
                 style={{ 
                   padding: '12px 8px', borderRadius: '12px', border: '1px solid',
-                  background: location === 'FRIDGE' ? 'rgba(0, 255, 170, 0.15)' : 'var(--bg-panel)',
+                  background: location === 'FRIDGE' ? 'var(--c-surface)' : 'var(--bg-panel)',
                   borderColor: location === 'FRIDGE' ? 'var(--primary)' : 'var(--border)',
                   color: location === 'FRIDGE' ? 'var(--primary)' : 'var(--text-muted)',
                   display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'all 0.2s'
@@ -802,9 +802,9 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 onClick={() => setLocation('FREEZER')}
                 style={{ 
                   padding: '12px 8px', borderRadius: '12px', border: '1px solid',
-                  background: location === 'FREEZER' ? 'rgba(100, 200, 255, 0.15)' : 'var(--bg-panel)',
-                  borderColor: location === 'FREEZER' ? '#64C8FF' : 'var(--border)',
-                  color: location === 'FREEZER' ? '#64C8FF' : 'var(--text-muted)',
+                  background: location === 'FREEZER' ? 'var(--c-surface)' : 'var(--bg-panel)',
+                  borderColor: location === 'FREEZER' ? 'var(--c-rule)' : 'var(--border)',
+                  color: location === 'FREEZER' ? 'var(--c-muted)' : 'var(--text-muted)',
                   display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'all 0.2s'
                 }}
               >
@@ -817,9 +817,9 @@ export default function AddItemModal({ initialData, initialInputMode, onSave, on
                 onClick={() => setLocation('PANTRY')}
                 style={{ 
                   padding: '12px 8px', borderRadius: '12px', border: '1px solid',
-                  background: location === 'PANTRY' ? 'rgba(255, 170, 0, 0.15)' : 'var(--bg-panel)',
-                  borderColor: location === 'PANTRY' ? '#FFAA00' : 'var(--border)',
-                  color: location === 'PANTRY' ? '#FFAA00' : 'var(--text-muted)',
+                  background: location === 'PANTRY' ? 'var(--c-surface)' : 'var(--bg-panel)',
+                  borderColor: location === 'PANTRY' ? 'var(--c-accent)' : 'var(--border)',
+                  color: location === 'PANTRY' ? 'var(--c-accent)' : 'var(--text-muted)',
                   display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px', transition: 'all 0.2s'
                 }}
               >

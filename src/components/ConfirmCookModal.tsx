@@ -60,15 +60,15 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
     return (
       <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-cucinato" style={{
         position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-        background: 'rgba(0,0,0,0.8)', zIndex: 1000,
+        background: 'var(--c-scrim)', zIndex: 1000,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         backdropFilter: 'blur(5px)'
       }}>
         <div style={{ textAlign: 'center', animation: 'slideUp 0.4s ease' }}>
-          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'rgba(50, 215, 75, 0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
-            <CheckCircle2 size={48} color="#32D74B" />
+          <div style={{ width: '80px', height: '80px', borderRadius: '50%', background: 'var(--c-surface)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto' }}>
+            <CheckCircle2 size={48} color="var(--c-brand)" />
           </div>
-          <h2 id="titolo-cucinato" style={{ color: 'white', margin: 0 }}>{t('cook.done_title')}</h2>
+          <h2 id="titolo-cucinato" style={{ color: 'var(--c-text)', margin: 0 }}>{t('cook.done_title')}</h2>
           <p style={{ color: 'var(--text-muted)' }}>{t('cook.done_sub')}</p>
         </div>
       </div>
@@ -78,7 +78,7 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
   return (
     <div {...dialogo} role="dialog" aria-modal="true" aria-labelledby="titolo-cucina" style={{
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-      background: 'rgba(0,0,0,0.8)', zIndex: 1000,
+      background: 'var(--c-scrim)', zIndex: 1000,
       display: 'flex', alignItems: 'flex-end',
       backdropFilter: 'blur(5px)'
     }}>
@@ -87,15 +87,15 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
         width: '100%', borderTopLeftRadius: '24px', borderTopRightRadius: '24px',
         padding: '24px', paddingBottom: 'calc(24px + env(safe-area-inset-bottom))',
         borderTop: '1px solid var(--border)',
-        boxShadow: '0 -10px 40px rgba(0,0,0,0.5)',
+        boxShadow: 'var(--shadow-card)',
         animation: 'slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1)'
       }}>
         
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-          <h3 id="titolo-cucina" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600, color: 'white' }}>
+          <h3 id="titolo-cucina" style={{ margin: 0, fontSize: '1.3rem', fontWeight: 600, color: 'var(--c-text)' }}>
             {t('cook.title')}
           </h3>
-          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
+          <button aria-label={t('common.close')} onClick={onClose} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', borderRadius: '50%', padding: '8px', cursor: 'pointer' }}>
             <X size={20} />
           </button>
         </div>
@@ -111,16 +111,16 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
           {ingredients.map((ing, idx) => (
             <div key={idx} style={{ 
               display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
-              background: 'rgba(255,255,255,0.05)', padding: '12px', borderRadius: '12px' 
+              background: 'var(--c-surface)', padding: '12px', borderRadius: '12px' 
             }}>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
-                <span style={{ color: 'white', fontWeight: 500 }}>{ing.name}</span>
+                <span style={{ color: 'var(--c-text)', fontWeight: 500 }}>{ing.name}</span>
                 <span style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>{ing.unit || 'pz'}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <button onClick={() => handleUpdateQty(idx, -1)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '32px', height: '32px', borderRadius: '8px', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>-</button>
-                <span style={{ color: 'white', fontWeight: 700, width: '20px', textAlign: 'center' }}>{ing.quantity_deducted}</span>
-                <button onClick={() => handleUpdateQty(idx, 1)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: 'white', width: '32px', height: '32px', borderRadius: '8px', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>+</button>
+                <button onClick={() => handleUpdateQty(idx, -1)} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '32px', height: '32px', borderRadius: '8px', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>-</button>
+                <span style={{ color: 'var(--c-text)', fontWeight: 700, width: '20px', textAlign: 'center' }}>{ing.quantity_deducted}</span>
+                <button onClick={() => handleUpdateQty(idx, 1)} style={{ background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', width: '32px', height: '32px', borderRadius: '8px', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>+</button>
               </div>
             </div>
           ))}
@@ -131,8 +131,8 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
             onClick={handleDiscard}
             disabled={saving}
             style={{
-              flex: 1, padding: '16px', borderRadius: '16px', border: '1px solid rgba(255, 69, 58, 0.5)',
-              background: 'transparent', color: '#FF453A', fontSize: '1rem', fontWeight: 600,
+              flex: 1, padding: '16px', borderRadius: '16px', border: '1px solid var(--c-field)',
+              background: 'transparent', color: 'var(--c-text)', fontSize: '1rem', fontWeight: 600,
               cursor: 'pointer'
             }}
           >
@@ -143,7 +143,7 @@ export default function ConfirmCookModal({ recipe, onClose }: ConfirmCookModalPr
             disabled={saving}
             style={{
               flex: 2, padding: '16px', borderRadius: '16px', border: 'none',
-              background: '#32D74B', color: 'black', fontSize: '1rem', fontWeight: 700,
+              background: 'var(--c-brand)', color: 'var(--c-accent-ink)', fontSize: '1rem', fontWeight: 700,
               cursor: 'pointer', display: 'flex', justifyContent: 'center'
             }}
           >

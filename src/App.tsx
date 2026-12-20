@@ -93,15 +93,15 @@ const AppContainer = () => {
 
       {/* PWA Install Banner */}
       {deferredPrompt && (
-        <div style={{ background: 'linear-gradient(135deg, var(--primary) 0%, #27AE60 100%)', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 1000, position: 'relative', flexShrink: 0 }}>
-          <button type="button" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'black', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'left', cursor: 'pointer' }} onClick={handleInstallApp}>
+        <div style={{ background: 'var(--primary)', padding: '12px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', zIndex: 1000, position: 'relative', flexShrink: 0 }}>
+          <button type="button" style={{ display: 'flex', alignItems: 'center', gap: '12px', color: 'var(--c-accent-ink)', background: 'none', border: 'none', padding: 0, font: 'inherit', textAlign: 'left', cursor: 'pointer' }} onClick={handleInstallApp}>
             <Download size={20} />
             <div style={{ display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>{t('app.install_title')}</span>
               <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>{t('app.install_sub')}</span>
             </div>
           </button>
-          <button aria-label={t('common.close')} onClick={() => setDeferredPrompt(null)} style={{ background: 'rgba(0,0,0,0.1)', border: 'none', color: 'black', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
+          <button aria-label={t('common.close')} onClick={() => setDeferredPrompt(null)} style={{ background: 'var(--c-bar)', border: 'none', color: 'var(--c-accent-ink)', width: '28px', height: '28px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer' }}>
             <X size={16} />
           </button>
         </div>
@@ -125,7 +125,7 @@ const AppContainer = () => {
       {showActionSheet && (
         <Dialogo onClose={() => setShowActionSheet(false)} labelledBy="titolo-aggiunta" style={{
           position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-          background: 'rgba(0,0,0,0.6)', backdropFilter: 'blur(4px)',
+          background: 'var(--c-scrim)', backdropFilter: 'blur(4px)',
           zIndex: 1000, display: 'flex', alignItems: 'flex-end'
         }} onClick={() => setShowActionSheet(false)}>
           <div style={{
@@ -137,10 +137,10 @@ const AppContainer = () => {
             <h3 id="titolo-aggiunta" style={{ margin: '0 0 16px 0', textAlign: 'center', fontSize: '1.1rem' }}>{t('app.add_mode_title')}</h3>
             
             <button onClick={() => { setShowActionSheet(false); setShowReceiptScanner(true); }} style={{
-              background: 'rgba(255,255,255,0.05)', border: '1px solid var(--primary)', color: 'white',
+              background: 'var(--c-surface)', border: '1px solid var(--primary)', color: 'var(--c-text)',
               padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
-              <div style={{ background: 'var(--primary)', padding: '10px', borderRadius: '50%', color: 'black' }}><Receipt size={24} /></div>
+              <div style={{ background: 'var(--primary)', padding: '10px', borderRadius: '50%', color: 'var(--c-accent-ink)' }}><Receipt size={24} /></div>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_receipt')}</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('app.mode_receipt_sub')}</div>
@@ -148,10 +148,10 @@ const AppContainer = () => {
             </button>
             
             <button onClick={() => { setShowActionSheet(false); setAddMode('photo'); setShowAddModal(true); }} style={{
-              background: 'rgba(255,255,255,0.05)', border: 'none', color: 'white',
+              background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
               padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
-              <div style={{ background: 'rgba(46, 204, 113, 0.2)', padding: '10px', borderRadius: '50%', color: '#2ECC71' }}><Camera size={24} /></div>
+              <div style={{ background: 'var(--c-surface)', padding: '10px', borderRadius: '50%', color: 'var(--c-brand)' }}><Camera size={24} /></div>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_photo')}</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('app.mode_photo_sub')}</div>
@@ -159,10 +159,10 @@ const AppContainer = () => {
             </button>
 
             <button onClick={() => { setShowActionSheet(false); setAddMode('manual'); setShowAddModal(true); }} style={{
-              background: 'rgba(255,255,255,0.05)', border: 'none', color: 'white',
+              background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)',
               padding: '16px', borderRadius: '16px', display: 'flex', alignItems: 'center', gap: '16px', cursor: 'pointer'
             }}>
-              <div style={{ background: 'rgba(255, 107, 91, 0.2)', padding: '10px', borderRadius: '50%', color: 'var(--accent)' }}><PlusIcon size={24} /></div>
+              <div style={{ background: 'var(--c-bar)', padding: '10px', borderRadius: '50%', color: 'var(--accent)' }}><PlusIcon size={24} /></div>
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontWeight: 700, fontSize: '1rem' }}>{t('app.mode_manual')}</div>
                 <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{t('app.mode_manual_sub')}</div>
@@ -217,7 +217,7 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   if (loading || guestPending || (!session && inNativeApp() && !guestTried)) {
     return (
       <div style={{ height: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Loader2 className="animate-spin" size={40} color="#00FFAA" />
+        <Loader2 className="animate-spin" size={40} color="var(--c-accent)" />
       </div>
     );
   }
@@ -255,7 +255,7 @@ function App() {
       <PremiumDialog />
       <Suspense fallback={
         <div style={{ height: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <Loader2 className="animate-spin" size={40} color="#00FFAA" />
+          <Loader2 className="animate-spin" size={40} color="var(--c-accent)" />
         </div>
       }>
       {/* stesso flex di #root: le pagine restano impaginate come prima */}

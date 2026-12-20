@@ -17,7 +17,7 @@ export default function SavingsStats() {
   const barStyle = {
     width: '100%',
     height: '12px',
-    background: 'rgba(255,255,255,0.1)',
+    background: 'var(--c-surface)',
     borderRadius: '10px',
     overflow: 'hidden',
     marginTop: '12px',
@@ -27,7 +27,7 @@ export default function SavingsStats() {
   const fillStyle = {
     width: `${savedPercentage}%`,
     height: '100%',
-    background: 'linear-gradient(90deg, #32D74B 0%, #28a745 100%)',
+    background: 'var(--c-brand)',
     borderRadius: '10px',
     transition: 'width 1s cubic-bezier(0.4, 0, 0.2, 1)'
   };
@@ -42,21 +42,21 @@ export default function SavingsStats() {
 
   return (
     <div style={{ 
-      background: 'linear-gradient(135deg, rgba(50, 215, 75, 0.12) 0%, rgba(15, 25, 20, 0.9) 100%)', 
-      padding: '24px', borderRadius: '24px', border: '1px solid rgba(50, 215, 75, 0.25)',
-      marginBottom: '24px', boxShadow: '0 12px 35px rgba(0,0,0,0.3)'
+      background: 'var(--c-surface)', 
+      padding: '24px', borderRadius: '24px', border: '1px solid var(--c-rule)',
+      marginBottom: '24px', boxShadow: 'var(--shadow-card)'
     }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
         <div>
           <h3 style={{ margin: '0 0 4px 0', fontSize: '0.9rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-            <PiggyBank size={18} color="#32D74B" /> {t('stats.estimated_savings')}
+            <PiggyBank size={18} color="var(--c-brand)" /> {t('stats.estimated_savings')}
           </h3>
-          <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#32D74B', letterSpacing: '-0.5px' }}>
+          <div style={{ fontSize: '2.4rem', fontWeight: 900, color: 'var(--c-brand)', letterSpacing: '-0.5px' }}>
             €{stats.saved.toFixed(2)}
           </div>
         </div>
-        <div style={{ background: 'rgba(50, 215, 75, 0.2)', padding: '12px', borderRadius: '18px', border: '1px solid rgba(50, 215, 75, 0.3)' }}>
-          <TrendingUp size={24} color="#32D74B" />
+        <div style={{ background: 'var(--c-surface)', padding: '12px', borderRadius: '18px', border: '1px solid var(--c-rule)' }}>
+          <TrendingUp size={24} color="var(--c-brand)" />
         </div>
       </div>
 
@@ -66,14 +66,14 @@ export default function SavingsStats() {
       </div>
       
       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '20px' }}>
-        <span style={{ fontWeight: 600, color: '#32D74B' }}>{savedPercentage.toFixed(0)}% Salvato</span>
+        <span style={{ fontWeight: 600, color: 'var(--c-brand)' }}>{savedPercentage.toFixed(0)}% Salvato</span>
         <span style={{ color: '#FF6B5B', fontWeight: 600 }}>€{stats.wasted.toFixed(2)} {t('stats.wasted')}</span>
       </div>
 
       {/* KPI METRICS GRID */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px' }}>
-        <div style={{ background: 'rgba(0,0,0,0.4)', padding: '14px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#00FFAA', fontSize: '0.8rem', fontWeight: 600 }}>
+        <div style={{ background: 'var(--c-bar)', padding: '14px', borderRadius: '16px', border: '1px solid var(--c-rule)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--c-accent)', fontSize: '0.8rem', fontWeight: 600 }}>
             <Leaf size={16} /> {t('stats.eco_impact')}
           </div>
           <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#white', marginTop: '4px' }}>
@@ -81,8 +81,8 @@ export default function SavingsStats() {
           </div>
         </div>
 
-        <div style={{ background: 'rgba(0,0,0,0.4)', padding: '14px', borderRadius: '16px', border: '1px solid rgba(255,255,255,0.05)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#FFD700', fontSize: '0.8rem', fontWeight: 600 }}>
+        <div style={{ background: 'var(--c-bar)', padding: '14px', borderRadius: '16px', border: '1px solid var(--c-rule)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--c-accent)', fontSize: '0.8rem', fontWeight: 600 }}>
             <TrendingUp size={16} /> {t('stats.year_projection')}
           </div>
           <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#white', marginTop: '4px' }}>
@@ -93,10 +93,10 @@ export default function SavingsStats() {
       <p style={{ margin: '8px 0 0', fontSize: '0.75rem', color: 'var(--text-muted)' }}>{t('stats.estimate_note')}</p>
 
       {/* Gamification Badge */}
-      <div style={{ marginTop: '12px', background: 'rgba(50, 215, 75, 0.08)', padding: '12px 16px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1px solid rgba(50, 215, 75, 0.15)' }}>
+      <div style={{ marginTop: '12px', background: 'var(--c-surface)', padding: '12px 16px', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', border: '1px solid var(--c-rule)' }}>
         <div style={{ fontSize: '0.85rem' }}>
           <span style={{ opacity: 0.7 }}>{t('stats.badge')}: </span>
-          <strong style={{ color: '#00FFAA' }}>
+          <strong style={{ color: 'var(--c-accent)' }}>
             {savedPercentage > 80 ? `🏆 ${t('stats.badge_master')}` : savedPercentage > 50 ? `🌿 ${t('stats.badge_expert')}` : `🌱 ${t('stats.badge_keeper')}`}
           </strong>
         </div>

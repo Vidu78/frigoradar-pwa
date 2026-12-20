@@ -26,7 +26,7 @@ export default function OfflineBanner() {
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 9998,
       display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
       padding: 'calc(env(safe-area-inset-top, 0px) + 8px) 16px 8px',
-      background: 'rgba(255, 159, 10, 0.95)', color: '#000',
+      background: 'var(--c-accent)', color: 'var(--c-accent-ink)',
       fontSize: '0.8rem', fontWeight: 600
     }}>
       <WifiOff size={16} aria-hidden="true" />
