@@ -1,14 +1,13 @@
 import { useState } from 'react';
 import { useAuthStore } from '../store/authStore';
-import { PiggyBank, Leaf, TrendingUp, Lock } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { PiggyBank, Leaf, TrendingUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { nascondiPro } from '../lib/nativeApp';
 
+// Visibile a tutti, PRO o no: sono i numeri veri dell'utente (valore dei
+// prodotti segnati come consumati o buttati), niente di inventato.
 export default function SavingsStats() {
   const { t } = useTranslation();
-  const { stats, isPro, session } = useAuthStore();
-  const navigate = useNavigate();
+  const { stats, session } = useAuthStore();
   const [adesso] = useState(() => Date.now());
 
   const total = stats.saved + stats.wasted;
@@ -40,35 +39,6 @@ export default function SavingsStats() {
   // ha l'account (almeno 30 giorni, per non gonfiare i primi giorni) per 365.
   const giorni = Math.max(30, (adesso - new Date(session?.user?.created_at ?? adesso).getTime()) / 86_400_000);
   const estimatedAnnualSavings = (stats.saved / giorni * 365).toFixed(0);
-
-  // nell'app iOS niente invito al PRO: non si puo' comprare li'
-  if (nascondiPro(isPro)) return null;
-
-  if (!isPro) {
-    return (
-      <div 
-        onClick={() => navigate('/pro')}
-        style={{ 
-          background: 'var(--bg-panel)', padding: '20px', borderRadius: '24px', 
-          border: '1px solid var(--border)', position: 'relative', overflow: 'hidden',
-          cursor: 'pointer', marginBottom: '24px', display: 'flex', gap: '16px', alignItems: 'center'
-        }}
-      >
-        <div style={{ position: 'absolute', inset: 0, backdropFilter: 'blur(8px)', zIndex: 5, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(255, 215, 0, 0.2)', color: '#FFD700', padding: '8px 16px', borderRadius: '20px', fontWeight: 600 }}>
-             <Lock size={16} /> {t('stats.unlock')}
-           </div>
-        </div>
-        
-        {/* Fake content for blur */}
-        <div style={{ width: '50px', height: '50px', borderRadius: '50%', background: '#32D74B', filter: 'blur(4px)' }} />
-        <div>
-          <div style={{ width: '120px', height: '14px', background: 'rgba(255,255,255,0.2)', borderRadius: '4px', filter: 'blur(2px)' }} />
-          <div style={{ width: '180px', height: '24px', background: 'rgba(255,255,255,0.3)', borderRadius: '4px', filter: 'blur(3px)', marginTop: '8px' }} />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div style={{ 
@@ -129,9 +99,6 @@ export default function SavingsStats() {
           <strong style={{ color: '#00FFAA' }}>
             {savedPercentage > 80 ? `🏆 ${t('stats.badge_master')}` : savedPercentage > 50 ? `🌿 ${t('stats.badge_expert')}` : `🌱 ${t('stats.badge_keeper')}`}
           </strong>
-        </div>
-        <div style={{ background: 'rgba(0,255,170,0.2)', color: '#00FFAA', padding: '4px 10px', borderRadius: '12px', fontSize: '0.75rem', fontWeight: 700 }}>
-          PRO STATS
         </div>
       </div>
     </div>
