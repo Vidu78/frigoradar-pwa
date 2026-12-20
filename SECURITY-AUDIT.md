@@ -37,3 +37,67 @@ dalle policy esistenti. Nessuna tabella, endpoint, bucket o dipendenza nuova.
 - Scelta supermercati in `user_metadata.supermercati` (solo preferenze, nessun permesso dipende da lì).
 - `Permissions-Policy`: `geolocation=(self)` (prima `()`); la posizione si chiede solo al tocco.
 - Testi delle offerte resi da React (escape automatico); link "Vai" con `rel="noopener noreferrer"`.
+
+## 20/12/2026 — Audit sicurezza + correttezza (branch `audit-dicembre-2026`)
+
+Trovato (checklist 20 punti + revisione bug): tre "OK" sopra non reggevano piu' —
+**#12 anti abuso**, **#16 upload** (limiti bucket mai verificati), **#20 dipendenze**.
+
+| Rischio | Problema | Correzione | Commit |
+|---|---|---|---|
+| ALTO | `refund_ai_credit` eseguibile da ogni utente → AI illimitata senza PRO | rimborso solo dal server col service role (`refund_ai_credit_server`), vecchia funzione eliminata | `049f58b` + SQL |
+| ALTO | `analyzeProduct` senza tetto ne' limite di input | input 200 caratteri, 200 ricerche/giorno per utente (`consume_ai_lookup`) | `049f58b` + SQL |
+| ALTO | Webhook Stripe: 200 anche se il piano non si salva | 500 → Stripe riprova; eventi vecchi riletti da Stripe; niente PRO con `payment_status = unpaid` | `b9cfca6` |
+| MEDIO | `deleteAccount` non disdiceva Stripe e cancellava il frigo condiviso | disdetta degli abbonamenti intestati all'email; household cancellata solo se unico membro; inviti tolti | `d52e909` |
+| MEDIO | Portale Stripe apribile da ogni membro della famiglia | solo se l'email del cliente Stripe e' quella di chi chiama | `360189b` |
+| MEDIO | Codice invito 6 caratteri `Math.random` (forzabile) | 10 caratteri `crypto.getRandomValues` | `f9ac257` |
+| MEDIO | Push "sta per scadere" ogni giorno per sempre sugli scaduti; edge function apribile con la anon key | finestra oggi..+2, una push per prodotto; 401 se il token non e' `service_role` | `0b7bfc3` |
+| MEDIO | SW nuovo mai attivato con l'app aperta | `skipWaiting()` | `57a1852` |
+| MEDIO | Offline/errore DB mostrati come riusciti (statistiche doppie, ricetta persa) | errori propagati, toast `common.save_error` | `2259cd9` |
+| MEDIO-BASSO | `generateRecipe`: campi senza limite (prompt fino a 4 MB) | campi tagliati, persone 1-12 | `9bad325` |
+| MEDIO-BASSO | `feedback_tester` scrivibile senza freno | trigger: massimo 30 l'ora | SQL |
+| BASSO | `details: error.message` al client | tolto da 5 endpoint | `9bad325`, `d52e909` |
+| BASSO | Update carte/sconti fedelta' senza `with check` | policy con `with check` | SQL |
+| BASSO | RPC eseguibili da `anon` | `revoke` espliciti da `anon` | SQL |
+| BASSO | `react-router` 7.18.2 (1 high, 1 moderate) | 7.18.8; `npm audit --omit=dev`: 0 | `d313af1` |
+| BASSO | PRO al tetto giornaliero invitato a comprare il PRO | avviso dedicato in 10 lingue | `6a1211b` |
+| BASSO | Pulizia offerte scadute fallita in silenzio | esito nel log del cron | `d39866a` |
+
+Verifiche: `tsc` app e api 0 errori, `npm run build` ok, `node test/offerte.test.ts` ok,
+`oxlint` 0 errori (4 warning gia' presenti).
+
+### Ancora da fare (titolare)
+
+1. **SQL** `supabase/migrations/20261220_audit_sicurezza.sql` nell'editor SQL di Supabase,
+   **prima** del deploy (chiude subito il buco dei crediti). Se va dopo: nel frattempo i
+   rimborsi AI falliscono (solo log) e il tetto di `analyzeProduct` non e' attivo.
+   La sezione 6 (vincolo codici invito >= 10) va lanciata solo 7-10 giorni dopo il deploy.
+2. **Deploy** Vercel del branch dopo il merge.
+3. **Edge function**: `supabase functions deploy check_expirations` (non parte col deploy Vercel).
+4. **Dashboard Supabase** → Authentication: attivare CAPTCHA (Turnstile) su iscrizione e
+   ospiti, oppure "Confirm email"; abbassare il rate limit delle iscrizioni. Oggi
+   `mailer_autoconfirm: true` = account usa-e-getta con 7 giorni di prova (Turnstile
+   richiede anche codice client + `VITE_TURNSTILE_SITE_KEY`).
+5. **Dashboard Stripe** → Webhook: aggiungere l'evento `checkout.session.async_payment_succeeded`
+   (serve solo se si attivano metodi di pagamento asincroni come SEPA).
+
+### DA VERIFICARE
+
+- Policy di `push_subscriptions` e `storage.objects`, limiti dei bucket `receipts` e
+  `product_images`: query di controllo (sola lettura) in fondo al file SQL.
+- `deleteAccount` trova gli abbonamenti per email del cliente Stripe: un utente che ha
+  cambiato email dopo l'acquisto non verrebbe disdetto in automatico.
+- Il SW tiene in cache 7 giorni le GET di Supabase (dati personali, carte fedelta'):
+  scelta voluta per l'offline, svuotata al logout. Decisione del titolare.
+- `npm audit` sulle dipendenze di sviluppo (vite, ecc.): avvisi solo sul server di sviluppo,
+  non nel bundle pubblicato.
+
+### Non corretti (scelta)
+
+- Frigo condiviso + personale mescolati nella lista (bug probabile): cambia cosa vede
+  l'utente, serve una decisione di prodotto.
+- Date `new Date('YYYY-MM-DD')` nei fusi negativi (America): in Italia nessun effetto,
+  tocca il calcolo delle scadenze.
+- `cronOfferte` in parallelo e `cronNotifiche` a blocchi da 1000: oggi lontani dai limiti.
+- 31 chiavi `offers.*` presenti solo in inglese: le altre lingue mostrano il testo
+  italiano di riserva.
