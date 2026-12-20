@@ -538,7 +538,8 @@
     "exhausted": "本周的 AI 额度已用完。",
     "body": "仍可通过条形码或手动添加商品，没有限制。PRO 用户的扫描和食谱不限次数。",
     "discover_pro": "了解 PRO",
-    "continue_free": "继续免费使用"
+    "continue_free": "继续免费使用",
+    "daily_cap": "今天的 AI 使用次数已达上限。请明天再试：条形码和手动添加仍然不受限制。"
   },
   "feedback": {
     "title": "你对 FrigoRadar 的看法",

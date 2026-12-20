@@ -543,7 +543,8 @@
     "exhausted": "Hai finito i crediti AI di questa settimana.",
     "body": "Puoi continuare ad aggiungere prodotti col barcode o a mano: quelli non hanno limiti. Con PRO scansioni e ricette sono illimitate.",
     "discover_pro": "Scopri PRO",
-    "continue_free": "Continua gratis"
+    "continue_free": "Continua gratis",
+    "daily_cap": "Hai raggiunto il limite giornaliero dell'AI. Riprova domani: barcode e inserimento a mano funzionano senza limiti."
   },
   "feedback": {
     "title": "Il tuo parere su FrigoRadar",

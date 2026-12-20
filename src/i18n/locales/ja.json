@@ -538,7 +538,8 @@
     "exhausted": "今週の AI クレジットを使い切りました。",
     "body": "バーコードや手動での追加は無制限に使えます。PRO ならスキャンもレシピも無制限です。",
     "discover_pro": "PRO を見る",
-    "continue_free": "無料で続ける"
+    "continue_free": "無料で続ける",
+    "daily_cap": "本日のAI利用上限に達しました。明日もう一度お試しください。バーコードと手入力は引き続き無制限です。"
   },
   "feedback": {
     "title": "FrigoRadar へのご意見",

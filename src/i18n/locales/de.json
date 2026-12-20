@@ -543,7 +543,8 @@
     "exhausted": "Du hast dein KI-Guthaben für diese Woche aufgebraucht.",
     "body": "Du kannst weiter Produkte per Barcode oder manuell hinzufügen: ohne Limit. Mit PRO sind Scans und Rezepte unbegrenzt.",
     "discover_pro": "PRO entdecken",
-    "continue_free": "Kostenlos weiter"
+    "continue_free": "Kostenlos weiter",
+    "daily_cap": "Du hast das heutige KI-Limit erreicht. Versuche es morgen erneut: Barcode und manuelle Eingabe funktionieren weiterhin ohne Limit."
   },
   "feedback": {
     "title": "Deine Meinung zu FrigoRadar",

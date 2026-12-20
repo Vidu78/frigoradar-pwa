@@ -543,7 +543,8 @@
     "exhausted": "You've used all your AI credits for this week.",
     "body": "You can keep adding products by barcode or by hand: those have no limits. With PRO, scans and recipes are unlimited.",
     "discover_pro": "Discover PRO",
-    "continue_free": "Continue for free"
+    "continue_free": "Continue for free",
+    "daily_cap": "You've reached today's AI limit. Try again tomorrow: barcode and manual entry still work without limits."
   },
   "feedback": {
     "title": "Your opinion on FrigoRadar",

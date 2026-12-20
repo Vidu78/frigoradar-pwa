@@ -543,7 +543,8 @@
     "exhausted": "Vous avez utilisé tous vos crédits IA de la semaine.",
     "body": "Vous pouvez continuer à ajouter des produits par code-barres ou à la main : sans limite. Avec PRO, scans et recettes sont illimités.",
     "discover_pro": "Découvrir PRO",
-    "continue_free": "Continuer gratuitement"
+    "continue_free": "Continuer gratuitement",
+    "daily_cap": "Vous avez atteint la limite IA du jour. Réessayez demain : le code-barres et la saisie manuelle restent sans limite."
   },
   "feedback": {
     "title": "Votre avis sur FrigoRadar",

@@ -31,6 +31,18 @@ export async function limiteRaggiunto(res: Response): Promise<boolean> {
     return true;
   }
 
+  // Tetto giornaliero anti-abuso: vale anche per i PRO, quindi niente invito al PRO.
+  if (dati.reason === 'daily_cap') {
+    await useDialogStore.getState().showDialog({
+      title: i18n.t('credits.title'),
+      message: i18n.t('credits.daily_cap'),
+      type: 'info',
+      isAlert: true,
+      confirmText: 'Ok',
+    });
+    return true;
+  }
+
   // App iOS: il PRO li' non si vende, quindi solo l'avviso, senza invito all'acquisto
   if (navigator.userAgent.includes('FrigoRadarApp')) {
     await useDialogStore.getState().showDialog({
