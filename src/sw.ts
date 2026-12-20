@@ -58,6 +58,10 @@ self.addEventListener('message', (event) => {
     self.skipWaiting();
   }
 });
+// Con registerType 'autoUpdate' nessuno manda SKIP_WAITING (register.js non
+// ascolta 'waiting'): il SW nuovo restava in attesa finche' l'app non veniva
+// chiusa del tutto. Si attiva da solo e register.js ricarica la pagina.
+self.skipWaiting();
 clientsClaim();
 
 // Listen for Push events
