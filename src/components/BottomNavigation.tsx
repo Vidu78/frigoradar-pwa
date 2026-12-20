@@ -1,4 +1,4 @@
-import { Refrigerator, User, ChefHat, ShoppingCart, CreditCard, Users } from 'lucide-react';
+import { Refrigerator, User, ChefHat, ShoppingCart, CreditCard, Users, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 export type TabType = 'fridge' | 'shopping' | 'recipes' | 'profile' | 'family' | 'loyalty';
@@ -9,106 +9,88 @@ interface BottomNavigationProps {
   onAddClick?: () => void;
 }
 
-// Prima la barra aveva due gruppi, 2 voci a sinistra e 3 a destra, ognuno con
-// uno "space-around" sulla propria meta': le icone finivano a distanze diverse
-// e la barra sembrava storta. Ora le voci sono una lista sola, tre per lato,
-// tutte della stessa larghezza, e la condivisione del frigo e' finalmente
-// raggiungibile senza passare dal profilo.
-const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string; colore: string }[] = [
-  { tab: 'fridge',   icona: Refrigerator, etichetta: 'nav.fridge',   colore: '#00FFAA' },
-  { tab: 'shopping', icona: ShoppingCart, etichetta: 'nav.shopping', colore: '#00FFAA' },
-  { tab: 'family',   icona: Users,        etichetta: 'nav.family',   colore: '#00FFAA' },
-  { tab: 'recipes',  icona: ChefHat,      etichetta: 'nav.recipes',  colore: '#FFD700' },
-  { tab: 'loyalty',  icona: CreditCard,   etichetta: 'nav.loyalty',  colore: '#FFD700' },
-  { tab: 'profile',  icona: User,         etichetta: 'nav.profile',  colore: '#00FFAA' },
+// Le voci sono una lista sola, tutte della stessa larghezza: la condivisione
+// del frigo e' raggiungibile senza passare dal profilo.
+const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string }[] = [
+  { tab: 'fridge',   icona: Refrigerator, etichetta: 'nav.fridge' },
+  { tab: 'shopping', icona: ShoppingCart, etichetta: 'nav.shopping' },
+  { tab: 'family',   icona: Users,        etichetta: 'nav.family' },
+  { tab: 'recipes',  icona: ChefHat,      etichetta: 'nav.recipes' },
+  { tab: 'loyalty',  icona: CreditCard,   etichetta: 'nav.loyalty' },
+  { tab: 'profile',  icona: User,         etichetta: 'nav.profile' },
 ];
 
-
+// Bancarella: barra piena in fondo, scheda attiva = pillola pesca.
+// Etichette a 13 px (prima 9,5 px). Il "+" non sta piu' in mezzo alla barra:
+// e' il pulsante Aggiungi galleggiante sopra la barra, a destra.
 export default function BottomNavigation({ activeTab, onTabChange, onAddClick }: BottomNavigationProps) {
   const { t } = useTranslation();
   // Ricette AI ora ha la ricetta gratis settimanale: la scheda c'e' per tutti, anche su iOS
   const voci = VOCI;
-  const META = Math.ceil(voci.length / 2);
-
-  const voce = ({ tab, icona: Icona, etichetta, colore }: typeof VOCI[number]) => {
-    const attiva = activeTab === tab;
-    return (
-      <button
-        key={tab}
-        onClick={() => onTabChange(tab)}
-        aria-label={t(etichetta)}
-        aria-current={attiva ? 'page' : undefined}
-        style={{
-          flex: 1,
-          minWidth: 0,
-          background: 'transparent',
-          border: 'none',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '4px',
-          padding: 0,
-          cursor: 'pointer',
-          color: attiva ? colore : 'rgba(255,255,255,0.6)', // 0.4 era 3,8:1, sotto AA
-          transition: 'color 0.3s',
-        }}
-      >
-        <Icona size={21} strokeWidth={attiva ? 2.5 : 2} />
-        <span style={{
-          fontSize: '9.5px',
-          fontWeight: attiva ? 700 : 500,
-          maxWidth: '100%',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-        }}>{t(etichetta)}</span>
-      </button>
-    );
-  };
 
   return (
-    <nav
-      style={{
-        position: 'fixed',
-        bottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
-        left: '20px',
-        right: '20px',
-        height: '74px',
-        borderRadius: '24px',
-        background: 'linear-gradient(145deg, rgba(40, 42, 45, 0.95) 0%, rgba(15, 16, 18, 0.98) 100%)',
-        boxShadow: '0 20px 40px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1), inset 0 -1px 0 rgba(0,0,0,0.5)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        zIndex: 100,
-        display: 'flex',
-        alignItems: 'center',
-        padding: '0 8px',
-        border: '1px solid rgba(255,255,255,0.05)',
-      }}
-    >
-      {voci.slice(0, META).map(voce)}
-
-      {/* Il piu' sta al centro e non entra nel conto delle voci: larghezza fissa,
-          cosi' i due lati restano identici qualunque sia la lingua. */}
-      <div style={{ flex: '0 0 68px', display: 'flex', justifyContent: 'center', position: 'relative', top: '-15px' }}>
-        <button
-          onClick={onAddClick}
-          style={{
-            width: '60px', height: '60px', borderRadius: '30px', border: 'none',
-            background: 'linear-gradient(135deg, #00FFAA 0%, #00CC88 100%)',
-            color: '#000', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 10px 20px rgba(0, 255, 170, 0.4)',
-            transition: 'transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-          }}
-          onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
-          onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    <>
+      {onAddClick && (
+        <button type="button" className="fab" onClick={onAddClick}>
+          <Plus size={22} strokeWidth={2.4} aria-hidden="true" />
+          {t('dashboard.add_item')}
         </button>
-      </div>
-
-      {voci.slice(META).map(voce)}
-    </nav>
+      )}
+      <nav
+        style={{
+          flexShrink: 0,
+          display: 'grid',
+          gridTemplateColumns: `repeat(${voci.length}, minmax(0, 1fr))`,
+          height: 'calc(var(--nav-h) + env(safe-area-inset-bottom, 0px))',
+          padding: '6px 4px calc(6px + env(safe-area-inset-bottom, 0px))',
+          background: 'var(--c-bar)',
+          zIndex: 100,
+        }}
+      >
+        {voci.map(({ tab, icona: Icona, etichetta }) => {
+          const attiva = activeTab === tab;
+          return (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => onTabChange(tab)}
+              aria-current={attiva ? 'page' : undefined}
+              style={{
+                minWidth: 0,
+                background: 'transparent',
+                border: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '3px',
+                padding: 0,
+                cursor: 'pointer',
+                color: attiva ? 'var(--c-text)' : 'var(--c-muted)',
+              }}
+            >
+              <span style={{
+                display: 'grid', placeItems: 'center', width: '48px', height: '28px',
+                borderRadius: 'var(--radius-pill)',
+                background: attiva ? 'var(--c-accent)' : 'transparent',
+                color: attiva ? 'var(--c-accent-ink)' : 'inherit',
+                transition: 'background-color var(--dur-micro) ease-out',
+              }}>
+                <Icona size={20} strokeWidth={attiva ? 2.3 : 1.9} aria-hidden="true" />
+              </span>
+              <span style={{
+                fontSize: '13px',
+                lineHeight: 1.15,
+                fontWeight: attiva ? 700 : 600,
+                maxWidth: '100%',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}>{t(etichetta)}</span>
+            </button>
+          );
+        })}
+      </nav>
+    </>
   );
 }
