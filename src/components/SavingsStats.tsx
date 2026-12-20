@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useAuthStore } from '../store/authStore';
 import { PiggyBank, Leaf, TrendingUp, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -8,6 +9,7 @@ export default function SavingsStats() {
   const { t } = useTranslation();
   const { stats, isPro, session } = useAuthStore();
   const navigate = useNavigate();
+  const [adesso] = useState(() => Date.now());
 
   const total = stats.saved + stats.wasted;
   const savedPercentage = total > 0 ? (stats.saved / total) * 100 : 0;
@@ -36,7 +38,7 @@ export default function SavingsStats() {
   const co2SavedKg = (stats.saved * 0.45).toFixed(1);
   // Proiezione solo dai dati dell'utente: risparmio medio al giorno da quando
   // ha l'account (almeno 30 giorni, per non gonfiare i primi giorni) per 365.
-  const giorni = Math.max(30, (Date.now() - new Date(session?.user?.created_at ?? Date.now()).getTime()) / 86_400_000);
+  const giorni = Math.max(30, (adesso - new Date(session?.user?.created_at ?? adesso).getTime()) / 86_400_000);
   const estimatedAnnualSavings = (stats.saved / giorni * 365).toFixed(0);
 
   // nell'app iOS niente invito al PRO: non si puo' comprare li'
