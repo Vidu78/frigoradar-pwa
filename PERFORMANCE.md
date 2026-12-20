@@ -54,7 +54,7 @@ curl -sI https://app.frigoradar.it/assets/inesistente.js       # atteso: 404
 ## Da fare
 
 1. **Region delle funzioni**: oggi `iad1` (Washington). Se il progetto Supabase è a Francoforte, `"regions": ["fra1"]` in `vercel.json` (−90/100 ms a chiamata DB dal server). DA VERIFICARE la region nel pannello Supabase.
-2. **Font Inter da Google Fonts** (`src/index.css:1`): 3 richieste in catena e IP dell'utente a Google (anche tema privacy, vedi CONFORMITA.md). Ospitarlo in locale (`@fontsource/inter`), poi togliere i domini Google dalla CSP e la regola font da `src/sw.ts`.
+2. ~~Font Inter da Google Fonts~~ **FATTO (20/12/2026, restyle Bancarella)**: Gabarito e Manrope ospitati in `public/fonts/` (woff2 variabili, sottoinsieme latino, 34 + 25 KB), `@font-face` con `font-display: swap` e `unicode-range`, `<link rel=preload>` in `index.html`, precache del service worker (`globPatterns` con `woff2`). Nessuna richiesta a Google: domini tolti dalla CSP (`font-src 'self'`) e regola font tolta da `src/sw.ts`. Le lingue non latine (ar, hi, ja, ka, zh) usano il font di sistema.
 3. **Immagine OG 1200×630** vera (marchio + frase), poi tornare a `twitter:card` `summary_large_image`.
 4. **Loghi pesanti**: `public/brands/ip.svg` 69 KB e `acquaesapone.svg` 51 KB (probabile raster incorporato): sostituire con SVG puliti o WebP.
 5. **Icona maskable**: `purpose: 'any maskable'` combinato è sconsigliato; controllare il margine di sicurezza dell'icona prima di passare a `maskable` separato.
