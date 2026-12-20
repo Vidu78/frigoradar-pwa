@@ -3,8 +3,9 @@
 import assert from 'node:assert/strict';
 import { senzaCredito } from '../lib/geminiCredito.ts';
 
-// 429 RESOURCE_EXHAUSTED: quota o credito prepagato finito
-assert.equal(senzaCredito({ status: 429, message: '[429 Too Many Requests] Resource has been exhausted (e.g. check quota).' }), true);
+// 429 generico = limite al minuto di un modello: no, si prova il modello dopo
+assert.equal(senzaCredito({ status: 429, message: '[429 Too Many Requests] Resource has been exhausted (e.g. check quota).' }), false);
+// 429 che parla di credito prepagato: si'
 assert.equal(senzaCredito({ status: 429, message: 'Your prepayment credits are depleted.' }), true);
 
 // 402 pagamento richiesto
@@ -25,7 +26,10 @@ assert.equal(senzaCredito({ status: 404, message: 'model not found' }), false);
 
 // Senza status (rete): solo se il testo parla di credito
 assert.equal(senzaCredito({ message: 'fetch failed' }), false);
-assert.equal(senzaCredito({ message: 'RESOURCE_EXHAUSTED' }), true);
+assert.equal(senzaCredito({ message: 'RESOURCE_EXHAUSTED' }), false);
+assert.equal(senzaCredito({ message: 'Your prepayment credits are depleted' }), true);
+// Il caso vero del 20/12/2026
+assert.equal(senzaCredito({ status: 402, message: '[402 Payment Required] Your prepayment credits are depleted.' }), true);
 assert.equal(senzaCredito(null), false);
 
 console.log('geminiCredito: ok');

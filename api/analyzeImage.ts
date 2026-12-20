@@ -95,7 +95,9 @@ ${istruzioneLingua(language)}
     return res.status(200).json(parsedData);
 
   } catch (error: any) {
-    await rimborsaCredito(utente, 'scan');
+    // Rimborso solo se Gemini non ha risposto: dopo una risposta i token sono pagati
+    // e il tetto giornaliero (unico freno per i PRO) deve contare.
+    if (error?.aiOccupata) await rimborsaCredito(utente, 'scan');
     console.error('Gemini Image Error:', error);
     // 503 = Google occupato, riprovabile: il client dice "riprova", non "errore".
     if (error?.aiOccupata) {

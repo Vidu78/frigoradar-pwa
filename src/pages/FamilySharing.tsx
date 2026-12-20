@@ -64,6 +64,8 @@ export default function FamilySharing() {
       });
 
       if (updateError) throw updateError;
+      // Token nuovo con il family_id nuovo: il server (AI PRO di famiglia) lo legge da li'
+      await supabase.auth.refreshSession();
 
       // Aggiorna l'inventario per caricare il frigo personale dell'utente
       await fetchItems();
@@ -132,7 +134,9 @@ export default function FamilySharing() {
       });
 
       if (updateError) throw updateError;
-      
+      // Token nuovo con il family_id nuovo: senza, l'AI del PRO di famiglia arriva solo al refresh (fino a 1 ora)
+      await supabase.auth.refreshSession();
+
       await fetchItems();
       showToast(t('family.joined'), 'success');
       setSuccess(t('family.joined'));

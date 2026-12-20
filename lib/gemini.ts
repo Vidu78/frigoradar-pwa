@@ -22,8 +22,9 @@ const MODELLI = (process.env.GEMINI_MODELLI || [
 ].join(',')).split(',').map(m => m.trim()).filter(Boolean);
 
 // Errori che passano da soli: il primo modello riprova una volta, poi si cambia.
-// Il 429 non c'e': e' quota o credito finito, lo gestisce senzaCredito().
-const TRANSITORI = new Set([500, 502, 503, 504]);
+// Il 429 c'e': di solito e' il limite al minuto di un solo modello. Il credito
+// finito lo riconosce prima senzaCredito().
+const TRANSITORI = new Set([429, 500, 502, 503, 504]);
 const ATTESA_MS = 1500;
 
 export async function generaTesto(

@@ -14,7 +14,12 @@ registerSW({ immediate: true });
 // App Android (TWA): il referrer android-app:// c'e' solo qui, all'avvio. Va letto
 // subito: la pagina PRO e' lazy e, se si apre dopo il login Google, il referrer e'
 // gia' Supabase e il checkout Stripe ricompariva dentro l'app (vietato da Play).
-if (document.referrer.startsWith('android-app://')) sessionStorage.setItem('twa', '1');
+// App Android (TWA): riconosciuta dal referrer o da ?twa=1 (launchUrl della prossima build).
+// localStorage e non sessionStorage: aperta da una notifica il referrer manca, e li'
+// il blocco a pagamento con Stripe violerebbe le regole di Google Play.
+// ponytail: TWA e Chrome condividono lo storage, quindi chi ha l'app vede anche Chrome
+// senza blocco; l'AI resta comunque solo PRO lato server.
+if (document.referrer.startsWith('android-app://') || new URLSearchParams(location.search).has('twa')) localStorage.setItem('twa', '1');
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

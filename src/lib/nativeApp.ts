@@ -14,7 +14,7 @@ export function askNativeApp(msg: Record<string, unknown>): void {
 // TODO(1.2.0 StoreKit / Play Billing): quando l'acquisto in-app c'e', anche le
 // app degli store possono avere prova e "Passa a PRO" come il web.
 export const nienteAcquisto = (): boolean =>
-  inNativeApp() || (typeof sessionStorage !== 'undefined' && sessionStorage.getItem('twa') === '1');
+  inNativeApp() || (typeof localStorage !== 'undefined' && localStorage.getItem('twa') === '1');
 
 // Schede che nelle app degli store chi non e' PRO non vede proprio.
 export const TAB_SOLO_PRO = ['recipes'];
