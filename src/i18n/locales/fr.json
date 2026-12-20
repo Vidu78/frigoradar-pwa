@@ -30,7 +30,10 @@
     "expiry_alert_sub": "Vous avez {{count}} produits qui périment ou sont périmés.",
     "wasted": "Marqué comme jeté : compte dans le gaspillage",
     "show_urgent": "Voir",
-    "show_all": "Tous"
+    "show_all": "Tous",
+    "no_results": "Aucun produit trouvé.",
+    "zone_empty": "Rien dans cette zone.",
+    "none_urgent": "Rien ne va expirer : tout est sous contrôle."
   },
   "profile": {
     "title": "Profil",

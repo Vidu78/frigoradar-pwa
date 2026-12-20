@@ -30,7 +30,10 @@
     "expiry_alert_sub": "有 {{count}} 件商品即将过期或已过期。",
     "wasted": "已标记为丢弃：计入浪费",
     "show_urgent": "查看",
-    "show_all": "全部"
+    "show_all": "全部",
+    "no_results": "未找到商品。",
+    "zone_empty": "此区域没有物品。",
+    "none_urgent": "没有即将过期的物品：一切尽在掌握。"
   },
   "profile": {
     "title": "个人资料",

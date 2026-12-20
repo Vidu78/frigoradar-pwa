@@ -30,7 +30,10 @@
     "expiry_alert_sub": "You have {{count}} products expiring or expired.",
     "wasted": "Marked as thrown away: counts as waste",
     "show_urgent": "Show",
-    "show_all": "All"
+    "show_all": "All",
+    "no_results": "No products found.",
+    "zone_empty": "Nothing in this area.",
+    "none_urgent": "Nothing about to expire: all under control."
   },
   "profile": {
     "title": "Profile",

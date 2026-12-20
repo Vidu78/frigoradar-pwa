@@ -30,7 +30,10 @@
     "expiry_alert_sub": "期限間近または期限切れの商品が {{count}} 件あります。",
     "wasted": "廃棄として記録：フードロスに加算",
     "show_urgent": "表示",
-    "show_all": "すべて"
+    "show_all": "すべて",
+    "no_results": "商品が見つかりません。",
+    "zone_empty": "この場所には何もありません。",
+    "none_urgent": "期限が近いものはありません。すべて順調です。"
   },
   "profile": {
     "title": "プロフィール",

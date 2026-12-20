@@ -422,6 +422,11 @@ export default function Dashboard() {
       <div>
         {loading && items.length === 0 ? (
           <div style={{ display: 'flex', justifyContent: 'center', padding: '40px' }}><Loader2 className="animate-spin" /></div>
+        ) : filteredItems.length === 0 && items.length > 0 ? (
+          // "Il frigo e' vuoto" solo se lo e' davvero: qui e' vuota la zona, il filtro o la ricerca
+          <p style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '32px 16px', margin: 0 }}>
+            {searchQuery ? t('dashboard.no_results') : soloUrgenti ? t('dashboard.none_urgent') : t('dashboard.zone_empty')}
+          </p>
         ) : filteredItems.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '40px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
             <div style={{ width: '80px', height: '80px', background: 'rgba(0,255,170,0.1)', borderRadius: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px auto', boxShadow: '0 0 30px rgba(0,255,170,0.2)' }}>

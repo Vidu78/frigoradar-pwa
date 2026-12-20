@@ -30,7 +30,10 @@
     "expiry_alert_sub": "{{count}} Produkte laufen bald ab oder sind abgelaufen.",
     "wasted": "Als weggeworfen markiert: zählt als Verschwendung",
     "show_urgent": "Zeigen",
-    "show_all": "Alle"
+    "show_all": "Alle",
+    "no_results": "Keine Produkte gefunden.",
+    "zone_empty": "Nichts in diesem Bereich.",
+    "none_urgent": "Nichts läuft bald ab: alles im Griff."
   },
   "profile": {
     "title": "Profil",

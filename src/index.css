@@ -2,6 +2,7 @@
 
 :root {
   --bg-dark: #051A18;
+  --bg-main: var(--bg-dark); /* usata da Onboarding, prima non esisteva: sfondo trasparente */
   --bg-panel: rgba(11, 61, 59, 0.6);
   --bg-panel-solid: #0B3D3B;
   --primary: #2ECC71;

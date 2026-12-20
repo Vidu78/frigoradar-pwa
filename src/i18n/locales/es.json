@@ -30,7 +30,10 @@
     "expiry_alert_sub": "Tienes {{count}} productos por caducar o caducados.",
     "wasted": "Marcado como tirado: cuenta como desperdicio",
     "show_urgent": "Ver",
-    "show_all": "Todos"
+    "show_all": "Todos",
+    "no_results": "No se ha encontrado ningún producto.",
+    "zone_empty": "No hay nada en esta zona.",
+    "none_urgent": "Nada a punto de caducar: todo bajo control."
   },
   "profile": {
     "title": "Perfil",

@@ -30,7 +30,10 @@
     "expiry_alert_sub": "Hai {{count}} prodotti in scadenza o scaduti.",
     "wasted": "Segnato come buttato: conta nello spreco",
     "show_urgent": "Mostra",
-    "show_all": "Tutti"
+    "show_all": "Tutti",
+    "no_results": "Nessun prodotto trovato.",
+    "zone_empty": "Niente in questa zona.",
+    "none_urgent": "Niente in scadenza: tutto sotto controllo."
   },
   "profile": {
     "title": "Profilo",
