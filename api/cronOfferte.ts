@@ -37,7 +37,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
-  await fetch(`${url}/rest/v1/offerte?valida_al=lt.${oggi}`, { method: 'DELETE', headers: h }).catch(() => {});
+  // Se la pulizia fallisce va saputo: le scadute non si vedono ma la tabella cresce.
+  const pulizia = await fetch(`${url}/rest/v1/offerte?valida_al=lt.${oggi}`, { method: 'DELETE', headers: h }).catch(() => null);
+  if (!pulizia?.ok) esiti._pulizia = `errore ${pulizia?.status ?? 'rete'}`;
 
   console.error(`offerte: ${JSON.stringify(esiti)}`);
   return res.status(200).json(esiti);
