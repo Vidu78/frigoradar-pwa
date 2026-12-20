@@ -14,12 +14,12 @@ interface BottomNavigationProps {
 // e la barra sembrava storta. Ora le voci sono una lista sola, tre per lato,
 // tutte della stessa larghezza, e la condivisione del frigo e' finalmente
 // raggiungibile senza passare dal profilo.
-const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string; colore: string; tour?: string }[] = [
+const VOCI: { tab: TabType; icona: typeof Refrigerator; etichetta: string; colore: string }[] = [
   { tab: 'fridge',   icona: Refrigerator, etichetta: 'nav.fridge',   colore: '#00FFAA' },
-  { tab: 'shopping', icona: ShoppingCart, etichetta: 'nav.shopping', colore: '#00FFAA', tour: 'nav-shopping' },
-  { tab: 'family',   icona: Users,        etichetta: 'nav.family',   colore: '#00FFAA', tour: 'nav-family' },
-  { tab: 'recipes',  icona: ChefHat,      etichetta: 'nav.recipes',  colore: '#FFD700', tour: 'nav-recipes' },
-  { tab: 'loyalty',  icona: CreditCard,   etichetta: 'nav.loyalty',  colore: '#FFD700', tour: 'nav-loyalty' },
+  { tab: 'shopping', icona: ShoppingCart, etichetta: 'nav.shopping', colore: '#00FFAA' },
+  { tab: 'family',   icona: Users,        etichetta: 'nav.family',   colore: '#00FFAA' },
+  { tab: 'recipes',  icona: ChefHat,      etichetta: 'nav.recipes',  colore: '#FFD700' },
+  { tab: 'loyalty',  icona: CreditCard,   etichetta: 'nav.loyalty',  colore: '#FFD700' },
   { tab: 'profile',  icona: User,         etichetta: 'nav.profile',  colore: '#00FFAA' },
 ];
 
@@ -30,12 +30,11 @@ export default function BottomNavigation({ activeTab, onTabChange, onAddClick }:
   const voci = VOCI;
   const META = Math.ceil(voci.length / 2);
 
-  const voce = ({ tab, icona: Icona, etichetta, colore, tour }: typeof VOCI[number]) => {
+  const voce = ({ tab, icona: Icona, etichetta, colore }: typeof VOCI[number]) => {
     const attiva = activeTab === tab;
     return (
       <button
         key={tab}
-        data-tour={tour}
         onClick={() => onTabChange(tab)}
         aria-label={t(etichetta)}
         aria-current={attiva ? 'page' : undefined}
@@ -94,7 +93,6 @@ export default function BottomNavigation({ activeTab, onTabChange, onAddClick }:
           cosi' i due lati restano identici qualunque sia la lingua. */}
       <div style={{ flex: '0 0 68px', display: 'flex', justifyContent: 'center', position: 'relative', top: '-15px' }}>
         <button
-          data-tour="fab-button"
           onClick={onAddClick}
           style={{
             width: '60px', height: '60px', borderRadius: '30px', border: 'none',

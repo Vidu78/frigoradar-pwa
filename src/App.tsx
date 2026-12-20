@@ -247,9 +247,8 @@ function App() {
     initialize();
   }, [initialize]);
 
-  // Il tutorial vive nella Dashboard, dove stanno gli elementi che indica
-  // ([data-tour=...]). Qui ce n'era una seconda copia che partiva su qualunque
-  // rotta: puntava a bersagli inesistenti e ricompariva a ogni accesso.
+  // Il benvenuto e' solo /onboarding (3 schermate): il tour guidato a 6 passi
+  // sopra la Dashboard e' stato tolto il 21/12/2026.
 
   return (
     <Router>

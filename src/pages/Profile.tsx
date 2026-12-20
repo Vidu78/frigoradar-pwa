@@ -22,10 +22,6 @@ export default function Profile() {
   const [loading, setLoading] = useState(false);
   const { t, i18n } = useTranslation();
 
-  const openTutorial = () => {
-    document.dispatchEvent(new CustomEvent('openTutorial'));
-  };
-
   const [name, setName] = useState(session?.user?.user_metadata?.display_name || '');
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -286,7 +282,7 @@ export default function Profile() {
         </button>
 
         {/* Guida all'Uso */}
-        <button onClick={openTutorial} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
+        <button onClick={() => navigate('/onboarding')} style={{ width: '100%', background: 'transparent', border: 'none', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: 'white', cursor: 'pointer', borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
             <div style={{ background: 'rgba(52, 152, 219, 0.1)', padding: '10px', borderRadius: '12px' }}><LifeBuoy size={20} color="#3498DB" /></div>
             <span style={{ fontSize: '1.05rem', fontWeight: 500 }}>{t('profile.guide')}</span>

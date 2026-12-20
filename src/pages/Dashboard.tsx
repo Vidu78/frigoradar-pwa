@@ -7,7 +7,6 @@ import { LogOut, ScanBarcode, Refrigerator, Search, Plus, Minus, Loader2, Info, 
 import BarcodeScannerModal from '../components/BarcodeScannerModal';
 import AddItemModal from '../components/AddItemModal';
 import ProductDetailModal from '../components/ProductDetailModal';
-import WelcomeTutorialModal from '../components/WelcomeTutorialModal';
 import BarcodeAssociationModal from '../components/BarcodeAssociationModal';
 import { getExpirationStatus } from '../utils/expirationEngine';
 import { categoryLabel } from '../utils/labels';
@@ -44,7 +43,6 @@ export default function Dashboard() {
   const [aiProductData, setAiProductData] = useState<any>(null);
   const [initialInputMode, setInitialInputMode] = useState<'manual' | 'photo'>('manual');
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
-  const [showWelcomeTutorial, setShowWelcomeTutorial] = useState(false);
   const [showAssociationModal, setShowAssociationModal] = useState(false);
 
   // Tabs
@@ -54,31 +52,8 @@ export default function Dashboard() {
   useEffect(() => {
     if (session) {
       fetchItems();
-      // "Gia' visto" sta sull'account, non solo sul dispositivo: chi reinstalla
-      // la app o entra da un altro telefono non si rivede il tutorial da capo.
-      const visto = session.user?.user_metadata?.tutorial_seen === true
-        || localStorage.getItem('frigoradar_tutorial_seen') === 'true';
-      if (!visto) {
-        // eslint-disable-next-line react/set-state-in-effect
-        setShowWelcomeTutorial(true);
-      }
     }
-    
-    const handleOpenTutorial = () => setShowWelcomeTutorial(true);
-    document.addEventListener('openTutorial', handleOpenTutorial);
-    
-    return () => {
-      document.removeEventListener('openTutorial', handleOpenTutorial);
-    };
   }, [session, fetchItems]);
-
-  const handleTutorialComplete = () => {
-    // localStorage risponde subito, il metadata segue l'account fra i dispositivi.
-    localStorage.setItem('frigoradar_tutorial_seen', 'true');
-    void supabase.auth.updateUser({ data: { tutorial_seen: true } })
-      .catch(() => { /* resta il flag locale: il tutorial non si ripresenta ora */ });
-    setShowWelcomeTutorial(false);
-  };
 
   // Consumato o buttato si sceglie nella scheda (niente popup): le statistiche di spreco ora sono vere
   const handleDeleteWithStats = async (id: string, wasted = false) => {
@@ -621,10 +596,6 @@ export default function Dashboard() {
           }}
           onRefreshItem={fetchItems}
         />
-      )}
-
-      {showWelcomeTutorial && (
-        <WelcomeTutorialModal onComplete={handleTutorialComplete} />
       )}
 
       <style>{`

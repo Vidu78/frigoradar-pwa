@@ -5,40 +5,20 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/config';
 
+// Tre schermate e basta: cosa fa l'app, come entra il primo prodotto, come
+// arrivano gli avvisi. Prima erano 6 slide + un tour di 6 passi sulla Dashboard.
 const SLIDES = [
   {
-    emoji: '🧠',
     gradient: 'linear-gradient(135deg, #00FFAA22, #00997744)',
     accent: '#00FFAA',
-    id: 'future',
-    visual: (
-      <div style={{ position: 'relative', width: '100%', height: '160px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ fontSize: '80px', filter: 'drop-shadow(0 0 30px #00FFAA88)', animation: 'float 3s ease-in-out infinite' }}>🧠</div>
-        {['🥛', '🧀', '🥩', '🥦', '🍳'].map((e, i) => (
-          <div key={i} style={{
-            position: 'absolute', fontSize: '22px',
-            top: `${20 + Math.sin(i * 72 * Math.PI / 180) * 60}px`,
-            left: `${50 + Math.cos(i * 72 * Math.PI / 180) * 70}%`,
-            animation: `orbit${i} 4s linear infinite`,
-            opacity: 0.85
-          }}>{e}</div>
-        ))}
-      </div>
-    )
-  },
-  {
-    emoji: '🧾',
-    gradient: 'linear-gradient(135deg, #FF9F0A22, #FF9F0A44)',
-    accent: '#FF9F0A',
-    id: 'receipt',
+    id: 'intro',
     visual: (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '20px' }}>
-        <div style={{ fontSize: '70px', animation: 'float 3s ease-in-out infinite' }}>🧾</div>
-        <div style={{ fontSize: '32px', color: '#FF9F0A', fontWeight: 900 }}>→</div>
+        <div aria-hidden="true" style={{ fontSize: '70px', animation: 'float 3s ease-in-out infinite' }}>🧊</div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
           {[`🥛 ${i18n.t('onboarding.demo_milk')}`, `🧀 ${i18n.t('onboarding.demo_cheese')}`, `🥩 ${i18n.t('onboarding.demo_meat')}`].map((item, i) => (
             <div key={i} style={{
-              background: 'rgba(255,159,10,0.12)', border: '1px solid rgba(255,159,10,0.3)',
+              background: 'rgba(0,255,170,0.10)', border: '1px solid rgba(0,255,170,0.3)',
               borderRadius: '8px', padding: '6px 12px', color: 'white', fontSize: '0.8rem', fontWeight: 600,
               animation: `slideIn 0.4s ${i * 0.15}s both`
             }}>{item}</div>
@@ -48,103 +28,36 @@ const SLIDES = [
     )
   },
   {
-    emoji: '📸',
     gradient: 'linear-gradient(135deg, #64C8FF22, #64C8FF44)',
     accent: '#64C8FF',
-    id: 'photo',
+    id: 'add',
     visual: (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '16px' }}>
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '50px', marginBottom: '8px' }}>📷</div>
-          <div style={{ fontSize: '0.7rem', color: '#64C8FF', fontWeight: 700 }}>{i18n.t('onboarding.demo_barcode')}</div>
-        </div>
-        <div style={{ width: '1px', height: '80px', background: 'rgba(255,255,255,0.1)' }} />
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '50px', marginBottom: '8px' }}>🏷️</div>
-          <div style={{ fontSize: '0.7rem', color: '#64C8FF', fontWeight: 700 }}>{i18n.t('onboarding.demo_expiry')}</div>
-        </div>
-        <div style={{ width: '1px', height: '80px', background: 'rgba(255,255,255,0.1)' }} />
-        <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '50px', marginBottom: '8px' }}>🥦</div>
-          <div style={{ fontSize: '0.7rem', color: '#64C8FF', fontWeight: 700 }}>{i18n.t('onboarding.demo_weight')}</div>
-        </div>
-      </div>
-    )
-  },
-  {
-    emoji: '👨‍🍳',
-    gradient: 'linear-gradient(135deg, #FF453A22, #FF453A44)',
-    accent: '#FF453A',
-    id: 'chef',
-    visual: (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '12px' }}>
-        <div style={{ fontSize: '60px', animation: 'float 3s ease-in-out infinite' }}>👨‍🍳</div>
-        <div style={{
-          background: 'rgba(255,69,58,0.15)', border: '1px solid rgba(255,69,58,0.3)',
-          borderRadius: '12px', padding: '10px 16px', maxWidth: '220px', textAlign: 'center'
-        }}>
-          <div style={{ color: '#FF453A', fontWeight: 800, fontSize: '0.8rem', marginBottom: '4px' }}>💡 {i18n.t('onboarding.demo_idea')}</div>
-          <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.75rem' }}>
-            {i18n.t('onboarding.demo_recipe')}
+        {[['📷', 'demo_barcode'], ['🧾', 'demo_photo'], ['✍️', 'demo_manual']].map(([emoji, chiave], i) => (
+          <div key={chiave} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+            {i > 0 && <div style={{ width: '1px', height: '80px', background: 'rgba(255,255,255,0.1)' }} />}
+            <div style={{ textAlign: 'center' }}>
+              <div aria-hidden="true" style={{ fontSize: '50px', marginBottom: '8px' }}>{emoji}</div>
+              <div style={{ fontSize: '0.7rem', color: '#64C8FF', fontWeight: 700 }}>{i18n.t(`onboarding.${chiave}`)}</div>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     )
   },
   {
-    emoji: '💳',
-    gradient: 'linear-gradient(135deg, #FFD70022, #FFD70044)',
-    accent: '#FFD700',
-    id: 'loyalty',
+    gradient: 'linear-gradient(135deg, #FF9F0A22, #FF9F0A44)',
+    accent: '#FF9F0A',
+    id: 'alerts',
     visual: (
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '10px' }}>
-        {[
-          { name: 'Conad', color: '#E30613' },
-          { name: 'Esselunga', color: '#F7941D' },
-          { name: 'Coop', color: '#E2001A' },
-        ].map((card, i) => (
-          <div key={card.name} style={{
-            width: '200px', height: '36px', borderRadius: '8px',
-            background: `linear-gradient(135deg, ${card.color}, ${card.color}88)`,
-            display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-            padding: '0 12px', fontSize: '0.8rem', fontWeight: 700, color: 'white',
-            boxShadow: `0 4px 12px ${card.color}44`,
-            transform: `translateX(${(i - 1) * 8}px) rotate(${(i - 1) * 2}deg)`,
-            animation: `slideIn 0.4s ${i * 0.1}s both`
-          }}>
-            <span>{card.name}</span>
-            <span style={{ fontSize: '0.65rem', opacity: 0.8 }}>● ● ●</span>
-          </div>
-        ))}
-      </div>
-    )
-  },
-  {
-    emoji: '👨‍👩‍👧‍👦',
-    gradient: 'linear-gradient(135deg, #BF5AF222, #BF5AF244)',
-    accent: '#BF5AF2',
-    id: 'family',
-    visual: (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '0px', position: 'relative' }}>
-        {['👩', '🧑', '👦', '👧'].map((avatar, i) => (
+        {[`🔔 ${i18n.t('onboarding.demo_alert')}`, `✉️ ${i18n.t('onboarding.demo_weekly')}`].map((item, i) => (
           <div key={i} style={{
-            width: '56px', height: '56px', borderRadius: '50%',
-            background: `rgba(191,90,242,${0.1 + i * 0.05})`,
-            border: '2px solid rgba(191,90,242,0.5)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: '26px',
-            marginLeft: i > 0 ? '-12px' : '0',
-            zIndex: 4 - i,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.3)'
-          }}>{avatar}</div>
+            background: 'rgba(255,159,10,0.12)', border: '1px solid rgba(255,159,10,0.3)',
+            borderRadius: '12px', padding: '10px 16px', color: 'white', fontSize: '0.85rem', fontWeight: 600,
+            maxWidth: '260px', animation: `slideIn 0.4s ${i * 0.15}s both`
+          }}>{item}</div>
         ))}
-        <div style={{
-          marginLeft: '16px', background: 'rgba(191,90,242,0.15)', border: '1px solid rgba(191,90,242,0.4)',
-          borderRadius: '12px', padding: '10px 14px'
-        }}>
-          <div style={{ color: '#BF5AF2', fontWeight: 800, fontSize: '0.8rem' }}>🔗 {i18n.t('onboarding.demo_connected')}</div>
-          <div style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.7rem', marginTop: '2px' }}>{i18n.t('onboarding.demo_people')}</div>
-        </div>
       </div>
     )
   }

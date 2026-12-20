@@ -35,7 +35,7 @@ Prove: `tsc` app e api, `npm run build`, `node test/offerte.test.ts`, `npm run l
 
 ## 2. Verificato e a posto (con la prova)
 
-- Banner cookie non necessario nell'app: nessuno script di statistica o marketing, CSP live `script-src 'self'`. Memoria del browser solo tecnica (sessione Supabase, preferenze tutorial/notifiche, cache del service worker). Va comunque descritta nell'informativa.
+- Banner cookie non necessario nell'app: nessuno script di statistica o marketing, CSP live `script-src 'self'`. Memoria del browser solo tecnica (sessione Supabase, preferenze notifiche (il flag del tour guidato non si scrive più dal 21/12/2026), cache del service worker). Va comunque descritta nell'informativa.
 - `lang` dinamico e `dir="rtl"` per l'arabo (`src/i18n/config.ts`), `index.html` `lang="it"`; manifest ora con `lang: "it"`.
 - Fuoco visibile globale `:focus-visible` (8,56:1); `prefers-reduced-motion` rispettato; zoom non bloccato.
 - Permessi chiesti solo al tocco: posizione ("Trova i supermercati vicini"), notifiche, fotocamera. `Permissions-Policy: camera=(self), microphone=(), geolocation=(self)`.

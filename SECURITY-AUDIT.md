@@ -115,3 +115,5 @@ Nessuna tabella, endpoint, bucket o dipendenza nuova; nessun SQL.
   opt-out `user_metadata.email_scadenze`, stesso link firmato `api/stopEmail` e
   `List-Unsubscribe`; nomi dei prodotti con escape HTML. Tolto `e.message` dalla risposta
   del cron (resta nei log).
+- **Benvenuto a 3 schermate**: tolto il tour guidato (`WelcomeTutorialModal`), con esso
+  l'unico `dangerouslySetInnerHTML` (maschera SVG statica) e il flag `tutorial_seen`.
