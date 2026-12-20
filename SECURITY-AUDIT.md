@@ -101,3 +101,17 @@ Verifiche: `tsc` app e api 0 errori, `npm run build` ok, `node test/offerte.test
 - `cronOfferte` in parallelo e `cronNotifiche` a blocchi da 1000: oggi lontani dai limiti.
 - 31 chiavi `offers.*` presenti solo in inglese: le altre lingue mostrano il testo
   italiano di riserva.
+
+## 21/12/2026 — Scelte di prodotto (branch `prodotto-dicembre-2026`)
+
+Nessuna tabella, endpoint, bucket o dipendenza nuova; nessun SQL.
+
+- **Chef AI ai free** (`57a07da`): il limite resta solo nel database
+  (`consume_ai_credit('recipe')` in `api/generateRecipe`, 1 a settimana). Il client legge
+  `households` (gia' leggibile dai membri via RLS) solo per mostrare il contatore: se lo
+  falsifica vede un numero diverso, ma il server risponde comunque 402.
+- **Risparmio visibile a tutti** (`5473def`): solo lettura di `user_metadata`, niente di nuovo.
+- **Email del lunedi'** (`api/cronNotifiche`): stessa rotta protetta da `CRON_SECRET`, stesso
+  opt-out `user_metadata.email_scadenze`, stesso link firmato `api/stopEmail` e
+  `List-Unsubscribe`; nomi dei prodotti con escape HTML. Tolto `e.message` dalla risposta
+  del cron (resta nei log).
