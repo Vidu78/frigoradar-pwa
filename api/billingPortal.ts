@@ -29,14 +29,25 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .eq('id', householdId)
     .maybeSingle();
 
-  if (!household?.stripe_customer_id) {
-    return res.status(400).json({ error: 'Nessun abbonamento da gestire.' });
-  }
-
   try {
     const stripe = new Stripe(chiave);
+    // Il portale e' di chi paga, non di tutta la famiglia: un membro non vede
+    // carta e fatture di un altro, e chi esce dal frigo puo' ancora disdire.
+    const email = utente.email?.toLowerCase();
+    let cliente: string | undefined;
+    if (household?.stripe_customer_id && email) {
+      const c = await stripe.customers.retrieve(household.stripe_customer_id).catch(() => null);
+      if (c && !c.deleted && c.email?.toLowerCase() === email) cliente = c.id;
+    }
+    if (!cliente && utente.email) {
+      cliente = (await stripe.customers.list({ email: utente.email, limit: 1 })).data[0]?.id;
+    }
+    if (!cliente) {
+      return res.status(400).json({ error: 'Nessun abbonamento da gestire.' });
+    }
+
     const sessione = await stripe.billingPortal.sessions.create({
-      customer: household.stripe_customer_id,
+      customer: cliente,
       return_url: `https://${req.headers.host}/pro`,
       locale: 'it',
     });
