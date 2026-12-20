@@ -11,6 +11,14 @@ import { useDialog } from '../lib/useDialog';
 const GIALLO = 'var(--c-text)';
 const pannello = { background: 'var(--c-surface)', border: '2px solid transparent', borderRadius: 'var(--radius-card)', padding: '16px' } as const;
 
+// Un volantino che parte fra qualche giorno (es. MD dal 28) non deve sembrare
+// valido gia' oggi: in quel caso si dice "dal ... al ...".
+type TFn = ReturnType<typeof useTranslation>['t'];
+const periodo = (t: TFn, o: Offerta) =>
+  o.valida_dal && o.valida_dal > new Date().toLocaleDateString('sv-SE')
+    ? t('offers.from_to', { defaultValue: 'dal {{a}} al {{b}}', a: giornoMese(o.valida_dal), b: giornoMese(o.valida_al) })
+    : t('offers.until', { defaultValue: 'fino al {{d}}', d: giornoMese(o.valida_al) });
+
 // ---------- Avviso sotto la voce della lista ----------
 
 export function OffertaSuVoce({ trovate, prima }: { trovate: Offerta[]; prima: string | null }) {
@@ -22,7 +30,7 @@ export function OffertaSuVoce({ trovate, prima }: { trovate: Offerta[]; prima: s
       {o.catena === prima && <Star size={12} fill={GIALLO} color={GIALLO} aria-hidden="true" style={{ verticalAlign: '-1px', marginRight: 3 }} />}
       {nomeCatena(o.catena)}: <b className="num" style={{ fontSize: '1rem' }}>{euro(o.prezzo)}</b>
       {o.formato ? ` ${o.formato}` : ''}
-      {' '}<span style={{ color: 'var(--c-muted)' }}>{t('offers.until', { defaultValue: 'fino al {{d}}', d: giornoMese(o.valida_al) })}</span>
+      {' '}<span style={{ color: 'var(--c-muted)' }}>{periodo(t, o)}</span>
       <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--c-muted)', fontWeight: 500 }}>{o.nome}</span>
     </span>
   );
@@ -162,7 +170,7 @@ export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
                 <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>{o.nome}</div>
                 <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)' }}>
                   {o.catena === prima && <Star size={12} aria-hidden="true" fill={GIALLO} color={GIALLO} style={{ verticalAlign: '-1px', marginRight: 3 }} />}
-                  {nomeCatena(o.catena)}{o.formato ? `, ${o.formato}` : ''}, {t('offers.until', { defaultValue: 'fino al {{d}}', d: giornoMese(o.valida_al) })}
+                  {nomeCatena(o.catena)}{o.formato ? `, ${o.formato}` : ''}, {periodo(t, o)}
                 </div>
                 {inCasa > 0 && <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)', fontWeight: 600 }}>{t('shopping.already_have', { count: inCasa })}</div>}
               </div>

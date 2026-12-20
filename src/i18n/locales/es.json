@@ -611,6 +611,7 @@
     "change": "Cambiar",
     "on_list": "{{n}} productos de tu lista están en oferta",
     "no_flyer": "Folleto aún no conectado: solo tiendas cercanas",
-    "disclaimer": "Precios de los folletos, pueden cambiar: compruébalo en la tienda."
+    "disclaimer": "Precios de los folletos, pueden cambiar: compruébalo en la tienda.",
+    "from_to": "del {{a}} al {{b}}"
   }
 }

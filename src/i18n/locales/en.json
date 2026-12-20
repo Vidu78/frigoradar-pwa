@@ -617,6 +617,7 @@
     "change": "Change",
     "on_list": "{{n}} items on your list are on offer",
     "no_flyer": "Flyer not connected yet: nearby stores only",
-    "disclaimer": "Prices from the flyers, they may change: check in store."
+    "disclaimer": "Prices from the flyers, they may change: check in store.",
+    "from_to": "from {{a}} to {{b}}"
   }
 }

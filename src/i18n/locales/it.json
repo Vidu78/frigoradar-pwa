@@ -617,6 +617,7 @@
     "change": "Cambia",
     "on_list": "{{n}} prodotti della tua lista sono in offerta",
     "no_flyer": "Volantino non ancora collegato: solo negozi vicini",
-    "disclaimer": "Prezzi dai volantini, possono cambiare: verifica in negozio."
+    "disclaimer": "Prezzi dai volantini, possono cambiare: verifica in negozio.",
+    "from_to": "dal {{a}} al {{b}}"
   }
 }

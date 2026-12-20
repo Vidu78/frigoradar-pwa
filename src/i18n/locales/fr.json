@@ -611,6 +611,7 @@
     "change": "Modifier",
     "on_list": "{{n}} produits de votre liste sont en promotion",
     "no_flyer": "Prospectus pas encore relié : magasins proches uniquement",
-    "disclaimer": "Prix issus des prospectus, ils peuvent changer : vérifiez en magasin."
+    "disclaimer": "Prix issus des prospectus, ils peuvent changer : vérifiez en magasin.",
+    "from_to": "du {{a}} au {{b}}"
   }
 }

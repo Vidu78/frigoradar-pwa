@@ -611,6 +611,7 @@
     "change": "Ändern",
     "on_list": "{{n}} Produkte deiner Liste sind im Angebot",
     "no_flyer": "Prospekt noch nicht verbunden: nur Geschäfte in der Nähe",
-    "disclaimer": "Preise aus den Prospekten, sie können sich ändern: bitte im Geschäft prüfen."
+    "disclaimer": "Preise aus den Prospekten, sie können sich ändern: bitte im Geschäft prüfen.",
+    "from_to": "vom {{a}} bis {{b}}"
   }
 }
