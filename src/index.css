@@ -77,7 +77,8 @@
   box-sizing: border-box;
 }
 
-html { scrollbar-color: var(--c-muted) var(--c-bg); }
+/* controlli nativi (menu a tendina, date, barre) in tema scuro: le voci restano leggibili */
+html { color-scheme: dark; scrollbar-color: var(--c-muted) var(--c-bg); }
 
 body {
   font-family: var(--font-body);
@@ -282,6 +283,12 @@ button:disabled { cursor: not-allowed; }
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-up { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* finestre a foglio che salgono dal basso (prima definita solo in un componente) */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
 
 /* le icone di caricamento girano (la classe era usata ma non definita) */
 @keyframes spin { to { transform: rotate(360deg); } }
