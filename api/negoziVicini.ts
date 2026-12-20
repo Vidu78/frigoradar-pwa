@@ -24,6 +24,33 @@ const distanzaKm = (a: number, b: number, c: number, d: number) => {
   return 12742 * Math.asin(Math.sqrt(x));
 };
 
+// Overpass e' gratuito ma a volte cade (20/12/2026: il server tedesco dava 502
+// per ore): si prova il successivo. Un'istanza rotta puo' rispondere 200 con
+// una pagina HTML d'errore, quindi conta solo un JSON valido.
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.openstreetmap.fr/api/interpreter',
+  'https://overpass.private.coffee/api/interpreter',
+];
+async function chiediOverpass(q: string): Promise<{ elements?: any[] }> {
+  let ultimo: unknown;
+  for (const url of OVERPASS) {
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'FrigoRadar/1.3 (app.frigoradar.it)' },
+        body: 'data=' + encodeURIComponent(q),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!r.ok) throw new Error(`${url} ${r.status}`);
+      return (await r.json()) as { elements?: any[] };
+    } catch (e) {
+      ultimo = e;
+    }
+  }
+  throw ultimo;
+}
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!(await guard(req, res, true))) return;
 
@@ -36,14 +63,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const q = `[out:json][timeout:15];nwr["shop"="supermarket"](around:5000,${lat},${lon});out center tags 120;`;
   try {
-    const r = await fetch('https://overpass-api.de/api/interpreter', {
-      method: 'POST',
-      headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': 'FrigoRadar/1.3 (app.frigoradar.it)' },
-      body: 'data=' + encodeURIComponent(q),
-      signal: AbortSignal.timeout(20000),
-    });
-    if (!r.ok) throw new Error(`overpass ${r.status}`);
-    const { elements = [] } = (await r.json()) as { elements?: any[] };
+    const { elements = [] } = await chiediOverpass(q);
 
     const negozi = elements
       .map((e) => {
