@@ -1,63 +1,61 @@
 import { useState } from 'react';
 import { useAuthStore } from '../store/authStore';
-import { ChevronRight, CheckCircle2 } from 'lucide-react';
+import { ChevronRight, CheckCircle2, Refrigerator, Milk, Package, Beef, ScanBarcode, Receipt, PenLine, BellRing, Mail, Loader2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import i18n from '../i18n/config';
 
 // Tre schermate e basta: cosa fa l'app, come entra il primo prodotto, come
 // arrivano gli avvisi. Prima erano 6 slide + un tour di 6 passi sulla Dashboard.
+// Bancarella: niente sfumature ne' emoji, solo icone SVG e cartellini.
+const voce = (Icona: typeof Milk, testo: string, i: number) => (
+  <div key={i} style={{
+    display: 'flex', alignItems: 'center', gap: '10px',
+    background: 'var(--c-surface)', borderRadius: 'var(--radius-control)', padding: '10px 14px',
+    color: 'var(--c-text)', fontSize: '0.9rem', fontWeight: 700,
+    animation: `slideIn 0.3s ${i * 0.1}s both ease-out`
+  }}>
+    <Icona size={18} color="var(--c-muted)" aria-hidden="true" style={{ flexShrink: 0 }} />{testo}
+  </div>
+);
+
 const SLIDES = [
   {
-    gradient: 'linear-gradient(135deg, #00FFAA22, #00997744)',
-    accent: 'var(--c-accent)',
     id: 'intro',
     visual: (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '20px' }}>
-        <div aria-hidden="true" style={{ fontSize: '70px', animation: 'float 3s ease-in-out infinite' }}>🧊</div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-          {[`🥛 ${i18n.t('onboarding.demo_milk')}`, `🧀 ${i18n.t('onboarding.demo_cheese')}`, `🥩 ${i18n.t('onboarding.demo_meat')}`].map((item, i) => (
-            <div key={i} style={{
-              background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
-              borderRadius: '8px', padding: '6px 12px', color: 'var(--c-text)', fontSize: '0.8rem', fontWeight: 600,
-              animation: `slideIn 0.4s ${i * 0.15}s both`
-            }}>{item}</div>
-          ))}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '160px', gap: '16px' }}>
+        <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '84px', height: '84px', flexShrink: 0, borderRadius: 'var(--radius-card)', background: 'var(--c-brand)', color: 'var(--c-brand-ink)' }}>
+          <Refrigerator size={44} strokeWidth={2} />
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 }}>
+          {voce(Milk, i18n.t('onboarding.demo_milk'), 0)}
+          {voce(Package, i18n.t('onboarding.demo_cheese'), 1)}
+          {voce(Beef, i18n.t('onboarding.demo_meat'), 2)}
         </div>
       </div>
     )
   },
   {
-    gradient: 'linear-gradient(135deg, #64C8FF22, #64C8FF44)',
-    accent: 'var(--c-muted)',
     id: 'add',
     visual: (
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '16px' }}>
-        {[['📷', 'demo_barcode'], ['🧾', 'demo_photo'], ['✍️', 'demo_manual']].map(([emoji, chiave], i) => (
-          <div key={chiave} style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            {i > 0 && <div style={{ width: '1px', height: '80px', background: 'var(--c-surface)' }} />}
-            <div style={{ textAlign: 'center' }}>
-              <div aria-hidden="true" style={{ fontSize: '50px', marginBottom: '8px' }}>{emoji}</div>
-              <div style={{ fontSize: '0.7rem', color: 'var(--c-muted)', fontWeight: 700 }}>{i18n.t(`onboarding.${chiave}`)}</div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', alignItems: 'start', minHeight: '160px', gap: '8px', paddingTop: '12px' }}>
+        {([[ScanBarcode, 'demo_barcode'], [Receipt, 'demo_photo'], [PenLine, 'demo_manual']] as const).map(([Icona, chiave]) => (
+          <div key={chiave} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', textAlign: 'center' }}>
+            <div aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: '72px', height: '72px', borderRadius: 'var(--radius-pill)', background: 'var(--c-bar)', color: 'var(--c-accent)' }}>
+              <Icona size={32} />
             </div>
+            <div style={{ fontSize: '0.875rem', color: 'var(--c-text)', fontWeight: 700, lineHeight: 1.25 }}>{i18n.t(`onboarding.${chiave}`)}</div>
           </div>
         ))}
       </div>
     )
   },
   {
-    gradient: 'linear-gradient(135deg, #FF9F0A22, #FF9F0A44)',
-    accent: 'var(--c-accent)',
     id: 'alerts',
     visual: (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '160px', gap: '10px' }}>
-        {[`🔔 ${i18n.t('onboarding.demo_alert')}`, `✉️ ${i18n.t('onboarding.demo_weekly')}`].map((item, i) => (
-          <div key={i} style={{
-            background: 'var(--c-surface)', border: '1px solid var(--c-rule)',
-            borderRadius: '12px', padding: '10px 16px', color: 'var(--c-text)', fontSize: '0.85rem', fontWeight: 600,
-            maxWidth: '260px', animation: `slideIn 0.4s ${i * 0.15}s both`
-          }}>{item}</div>
-        ))}
+      <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', minHeight: '160px', gap: '10px' }}>
+        {voce(BellRing, i18n.t('onboarding.demo_alert'), 0)}
+        {voce(Mail, i18n.t('onboarding.demo_weekly'), 1)}
       </div>
     )
   }
@@ -101,28 +99,29 @@ export default function Onboarding() {
   return (
     <div style={{
       minHeight: '100dvh',
-      background: 'var(--c-surface), var(--bg-main)',
+      background: 'var(--c-bg)',
       display: 'flex', flexDirection: 'column', color: 'var(--c-text)',
-      overflow: 'hidden', position: 'relative'
+      overflow: 'hidden', position: 'relative',
+      paddingTop: 'env(safe-area-inset-top, 0px)', paddingBottom: 'env(safe-area-inset-bottom, 0px)'
     }}>
 
       {/* Top bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '20px 24px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '12px 16px 12px 24px' }}>
         <div style={{ display: 'flex', gap: '6px' }}>
           {SLIDES.map((_, i) => (
             <div key={i} onClick={() => setCurrentSlide(i)} style={{
-              height: '4px',
-              width: i === currentSlide ? '24px' : '8px',
-              borderRadius: '2px',
-              background: i <= currentSlide ? slide.accent : 'var(--c-muted)',
-              transition: 'all 0.35s ease',
+              height: '6px',
+              width: i === currentSlide ? '28px' : '10px',
+              borderRadius: 'var(--radius-pill)',
+              background: i <= currentSlide ? 'var(--c-accent)' : 'var(--c-rule)',
+              transition: 'width 0.2s ease-out',
               cursor: 'pointer'
             }} />
           ))}
         </div>
         <button
           onClick={handleSkip}
-          style={{ background: 'none', border: 'none', color: 'var(--c-muted)', fontSize: '0.9rem', cursor: 'pointer', fontWeight: 600 }}
+          style={{ background: 'none', border: 'none', color: 'var(--c-muted)', fontSize: '0.95rem', cursor: 'pointer', fontWeight: 700, minHeight: '44px', padding: '0 8px' }}
         >
           {t('common.skip')}
         </button>
@@ -130,35 +129,34 @@ export default function Onboarding() {
 
       {/* Main slide area */}
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '0 24px 32px' }} key={currentSlide}>
-        
+
         {/* Badge */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
+        <div style={{ display: 'flex', marginBottom: '16px' }}>
           <div style={{
-            background: `${slide.accent}20`, border: `1px solid ${slide.accent}50`,
-            borderRadius: '20px', padding: '4px 14px',
-            color: slide.accent, fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.5px'
+            background: 'var(--c-surface)',
+            borderRadius: 'var(--radius-pill)', padding: '6px 14px',
+            color: 'var(--c-text)', fontSize: '0.8125rem', fontWeight: 700
           }}>
-            ✦ {t(`onboarding.${slide.id}_badge`)}
+            {t(`onboarding.${slide.id}_badge`)}
           </div>
         </div>
 
         {/* Visual area */}
         <div style={{
-          background: slide.gradient,
-          border: `1px solid ${slide.accent}20`,
-          borderRadius: '28px', marginBottom: '28px',
-          padding: '24px 16px', overflow: 'hidden',
-          animation: 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
+          background: 'var(--c-bar)',
+          borderRadius: 'var(--radius-card)', marginBottom: '28px',
+          padding: '20px 16px', overflow: 'hidden',
+          animation: 'slideUp 0.3s ease-out'
         }}>
           {slide.visual}
         </div>
 
         {/* Text */}
-        <div style={{ marginBottom: '32px', animation: 'slideUp 0.4s 0.05s cubic-bezier(0.16, 1, 0.3, 1) both' }}>
-          <h1 style={{ margin: '0 0 12px', fontSize: '1.9rem', fontWeight: 900, lineHeight: 1.1 }}>
+        <div style={{ marginBottom: '32px', animation: 'slideUp 0.3s 0.05s ease-out both' }}>
+          <h1 style={{ margin: '0 0 12px', fontSize: '2.1rem', lineHeight: 1.05 }}>
             {t(`onboarding.${slide.id}_title`)}
           </h1>
-          <p style={{ margin: 0, color: 'var(--c-muted)', fontSize: '1rem', lineHeight: '1.55' }}>
+          <p style={{ margin: 0, color: 'var(--c-muted)', fontSize: '1.05rem', lineHeight: '1.5' }}>
             {t(`onboarding.${slide.id}_desc`)}
           </p>
         </div>
@@ -167,40 +165,19 @@ export default function Onboarding() {
         <button
           onClick={handleNext}
           disabled={isSubmitting}
-          style={{
-            width: '100%', padding: '18px',
-            background: `linear-gradient(135deg, ${slide.accent}, ${slide.accent}99)`,
-            border: 'none', borderRadius: '20px',
-            color: 'var(--c-accent-ink)', fontWeight: 900, fontSize: '1.05rem',
-            cursor: 'pointer',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-            boxShadow: `0 12px 32px ${slide.accent}40`,
-            transition: 'all 0.2s',
-            animation: 'slideUp 0.4s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both'
-          }}
+          className="btn-primary"
+          style={{ width: '100%', marginTop: 'auto', padding: '16px', fontSize: '1.1rem', fontWeight: 800 }}
         >
           {isLast
-            ? <><CheckCircle2 size={22} /> {t('onboarding.start')}</>
-            : <>{t('common.next')} <ChevronRight size={22} /></>}
+            ? <><CheckCircle2 size={22} aria-hidden="true" /> {t('onboarding.start')}</>
+            : <>{t('common.next')} <ChevronRight size={22} aria-hidden="true" /></>}
         </button>
-
-        {/* Dots below button */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '6px', marginTop: '20px' }}>
-          {SLIDES.map((_, i) => (
-            <div key={i} style={{
-              width: i === currentSlide ? '20px' : '6px', height: '6px',
-              borderRadius: '3px',
-              background: i === currentSlide ? slide.accent : 'var(--c-muted)',
-              transition: 'all 0.3s'
-            }} />
-          ))}
-        </div>
       </div>
 
       {isSubmitting && (
-        <div style={{ position: 'absolute', inset: 0, background: 'var(--c-scrim)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, backdropFilter: 'blur(10px)' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'var(--c-scrim)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100 }}>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: '48px', marginBottom: '16px', animation: 'float 1s ease-in-out infinite' }}>🚀</div>
+            <Loader2 size={44} className="animate-spin" color="var(--c-accent)" aria-hidden="true" style={{ marginBottom: '16px' }} />
             <h2 style={{ margin: 0, color: 'var(--c-text)' }}>{t('onboarding.configuring')}</h2>
           </div>
         </div>
@@ -210,10 +187,6 @@ export default function Onboarding() {
         @keyframes slideUp {
           from { transform: translateY(24px); opacity: 0; }
           to   { transform: translateY(0);    opacity: 1; }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50%       { transform: translateY(-8px); }
         }
         @keyframes slideIn {
           from { transform: translateX(-20px); opacity: 0; }
