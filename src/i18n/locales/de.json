@@ -628,6 +628,9 @@
     "filter": "Nach Supermarkt filtern",
     "all": "Alle",
     "show_more": "Weitere Angebote ({{n}})",
-    "added_cart": "Im Angebotskorb unter «Meine Liste»"
+    "added_cart": "Im Angebotskorb unter «Meine Liste»",
+    "official": "{{c}}-Prospekt ansehen",
+    "official_sub": "Auf der offiziellen Seite: diese Angebote sind nicht in der Suche",
+    "link_only": "Prospekt auf der offiziellen Seite"
   }
 }

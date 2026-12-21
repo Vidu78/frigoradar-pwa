@@ -628,6 +628,9 @@
     "filter": "Filtrar por supermercado",
     "all": "Todos",
     "show_more": "Ver más ofertas ({{n}})",
-    "added_cart": "Añadida al carrito de ofertas en «Mi lista»"
+    "added_cart": "Añadida al carrito de ofertas en «Mi lista»",
+    "official": "Ver el folleto de {{c}}",
+    "official_sub": "En la web oficial: estas ofertas no entran en la búsqueda",
+    "link_only": "Folleto para ver en la web oficial"
   }
 }

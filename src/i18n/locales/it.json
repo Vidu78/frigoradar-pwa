@@ -634,6 +634,9 @@
     "filter": "Filtra per supermercato",
     "all": "Tutti",
     "show_more": "Mostra altre offerte ({{n}})",
-    "added_cart": "Messa nel carrello offerte, in «La mia lista»"
+    "added_cart": "Messa nel carrello offerte, in «La mia lista»",
+    "official": "Sfoglia il volantino {{c}}",
+    "official_sub": "Sul sito ufficiale: queste offerte non entrano nella ricerca",
+    "link_only": "Volantino da sfogliare sul sito ufficiale"
   }
 }

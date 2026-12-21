@@ -9,9 +9,9 @@ import { CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useOfferteStore } from '../store/offerteStore';
 import { offertePer, euro, giornoMese } from '../utils/offerte';
-import { nomeCatena } from '../data/catene';
+import { nomeCatena, CATENE } from '../data/catene';
 import { OffertaSuVoce, SceltaSupermercati, CercaOfferte, NegoziVicini } from '../components/Volantini';
-import { Star, Tag } from 'lucide-react';
+import { Star, Tag, ExternalLink } from 'lucide-react';
 
 export default function ShoppingList() {
   const { t } = useTranslation();
@@ -199,6 +199,18 @@ export default function ShoppingList() {
           </button>
         </div>
       )}
+
+      {/* Catene scelte il cui volantino non si puo' importare: si apre quello ufficiale */}
+      {CATENE.filter((c) => catene.includes(c.id) && !c.volantino && c.sito).map((c) => (
+        <a key={c.id} href={c.sito} target="_blank" rel="noopener noreferrer"
+          style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, padding: '12px 16px', minHeight: 44, borderRadius: 'var(--radius-control)', background: 'var(--c-surface)', color: 'var(--c-text)', textDecoration: 'none', fontWeight: 700 }}>
+          <Tag size={16} color="var(--c-muted)" aria-hidden="true" />
+          <span style={{ flex: 1 }}>{t('offers.official', { defaultValue: 'Sfoglia il volantino {{c}}', c: c.nome })}
+            <span style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--c-muted)' }}>{t('offers.official_sub', { defaultValue: 'Sul sito ufficiale: queste offerte non entrano nella ricerca' })}</span>
+          </span>
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+      ))}
 
       {catene.length > 0 && (
         <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(o) => {

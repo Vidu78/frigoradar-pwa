@@ -634,6 +634,9 @@
     "filter": "Filter by supermarket",
     "all": "All",
     "show_more": "Show more deals ({{n}})",
-    "added_cart": "Added to the deals cart in «My list»"
+    "added_cart": "Added to the deals cart in «My list»",
+    "official": "Browse the {{c}} flyer",
+    "official_sub": "On the official site: these deals are not in the search",
+    "link_only": "Flyer to browse on the official site"
   }
 }

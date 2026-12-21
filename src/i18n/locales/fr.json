@@ -628,6 +628,9 @@
     "filter": "Filtrer par supermarché",
     "all": "Tous",
     "show_more": "Voir plus de promos ({{n}})",
-    "added_cart": "Ajoutée au panier promos dans «Ma liste»"
+    "added_cart": "Ajoutée au panier promos dans «Ma liste»",
+    "official": "Feuilleter le prospectus {{c}}",
+    "official_sub": "Sur le site officiel : ces promos ne sont pas dans la recherche",
+    "link_only": "Prospectus à feuilleter sur le site officiel"
   }
 }

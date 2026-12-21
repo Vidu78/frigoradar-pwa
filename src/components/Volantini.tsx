@@ -99,7 +99,8 @@ export function SceltaSupermercati({ onClose }: { onClose: () => void }) {
                   <span>
                     {c.nome}
                     {!c.volantino && <span style={{ display: 'block', fontSize: '0.8125rem', fontWeight: 500, color: 'var(--c-muted)' }}>
-                      {t('offers.no_flyer', { defaultValue: 'Volantino non ancora collegato: solo negozi vicini' })}
+                      {c.sito ? t('offers.link_only', { defaultValue: 'Volantino da sfogliare sul sito ufficiale' })
+                        : t('offers.no_flyer', { defaultValue: 'Volantino non ancora collegato: solo negozi vicini' })}
                     </span>}
                   </span>
                 </label>
