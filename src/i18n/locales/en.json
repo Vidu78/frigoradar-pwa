@@ -623,6 +623,10 @@
     "on_list": "{{n}} items on your list are on offer",
     "no_flyer": "Flyer not connected yet: nearby stores only",
     "disclaimer": "Prices from the flyers, they may change: check in store.",
-    "from_to": "from {{a}} to {{b}}"
+    "from_to": "from {{a}} to {{b}}",
+    "add_cart": "Put {{p}} in your deals cart",
+    "cart_title": "Deals cart",
+    "cart_sub": "The deals you picked from the flyers, by supermarket.",
+    "expired": "deal expired"
   }
 }

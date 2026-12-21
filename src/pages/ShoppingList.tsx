@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useShoppingStore } from '../store/shoppingStore';
+import { useShoppingStore, type ShoppingItem, type OffertaSalvata } from '../store/shoppingStore';
 import { useInventoryStore } from '../store/inventoryStore';
 import { useToastStore } from '../store/toastStore';
 import { ShoppingCart, CheckCircle2, Circle, Plus, Trash2, ArrowRight } from 'lucide-react';
@@ -8,7 +8,7 @@ import { LoyaltyWalletModal } from './LoyaltyWallet';
 import { CreditCard } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useOfferteStore } from '../store/offerteStore';
-import { offertePer } from '../utils/offerte';
+import { offertePer, euro, giornoMese } from '../utils/offerte';
 import { nomeCatena } from '../data/catene';
 import { OffertaSuVoce, SceltaSupermercati, CercaOfferte, NegoziVicini } from '../components/Volantini';
 import { Star, Tag } from 'lucide-react';
@@ -34,7 +34,13 @@ export default function ShoppingList() {
   const [sceltaAperta, setSceltaAperta] = useState(false);
   useEffect(() => { void carica(); }, [carica]);
   const offerteVoce = (name: string) => offertePer(name, offerte, prima);
-  const inOfferta = items.filter((i) => !i.checked && offerteVoce(i.name).length > 0).length;
+  // Carrello offerte: le voci prese dai volantini, divise per supermercato
+  // (prima scelta in cima). Restano anche a volantino scaduto, segnate "scaduta".
+  const voci = items.filter((i) => !i.offerta);
+  const carrello = items.filter((i) => i.offerta);
+  const negozi = [...new Set(carrello.map((i) => i.offerta!.catena))]
+    .sort((a, b) => Number(b === prima) - Number(a === prima) || nomeCatena(a).localeCompare(nomeCatena(b)));
+  const inOfferta = voci.filter((i) => !i.checked && offerteVoce(i.name).length > 0).length;
   
   // State for magic flow
   // State for magic flow
@@ -80,6 +86,53 @@ export default function ShoppingList() {
     await removeItem(transferItem.id);
     setTransferItem(null);
   };
+
+  // Una voce della lista: uguale per la spesa normale e per il carrello offerte
+  const riga = (item: ShoppingItem) => (
+    <div key={item.id} style={{
+      // spuntata: fondo scuro invece della trasparenza (resta leggibile)
+      background: item.checked ? 'var(--c-bar)' : 'var(--c-surface)',
+      padding: '10px 8px 10px 6px', borderRadius: 'var(--radius-control)', display: 'flex', alignItems: 'center', gap: '8px'
+    }}>
+      <button 
+        onClick={() => toggleItemCheck(item.id, !item.checked)}
+        style={{ background: 'none', border: 'none', color: item.checked ? 'var(--c-brand)' : 'var(--c-muted)', width: '44px', height: '44px', flexShrink: 0, display: 'grid', placeItems: 'center', cursor: 'pointer' }}
+      >
+        {item.checked ? <CheckCircle2 size={24} /> : <Circle size={24} />}
+      </button>
+      
+      <span style={{ flex: 1, minWidth: 0, fontSize: '1.05rem', fontWeight: 600, color: item.checked ? 'var(--c-muted)' : 'var(--c-text)', textDecoration: item.checked ? 'line-through' : 'none' }}>
+        {item.name}
+        {!item.checked && giaInCasa(item.name) > 0 && (
+          <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--c-muted)', fontWeight: 600, marginTop: '2px' }}>
+            {t('shopping.already_have', { count: giaInCasa(item.name) })}
+          </span>
+        )}
+        {item.offerta ? <OffertaPresa o={item.offerta} />
+          : !item.checked && <OffertaSuVoce trovate={offerteVoce(item.name)} prima={prima} />}
+      </span>
+
+      {item.checked && (
+        <button 
+          onClick={() => setTransferItem({ id: item.id, name: item.name })}
+          style={{
+            background: 'var(--c-accent)', color: 'var(--c-accent-ink)', border: 'none',
+            minHeight: '40px', padding: '8px 12px', borderRadius: 'var(--radius-pill)', fontSize: '0.875rem', fontWeight: 700, flexShrink: 0,
+            display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer'
+          }}
+        >
+          {t('shopping.to_fridge')} <ArrowRight size={14} aria-hidden="true" />
+        </button>
+      )}
+
+      <button 
+        onClick={() => removeItem(item.id)}
+        style={{ background: 'none', border: 'none', color: 'var(--c-muted)', width: '44px', height: '44px', flexShrink: 0, display: 'grid', placeItems: 'center', cursor: 'pointer' }}
+      >
+        <Trash2 size={20} />
+      </button>
+    </div>
+  );
 
   return (
     <div style={{ padding: '20px', paddingBottom: 'var(--fab-space)', minHeight: '100%', color: 'var(--c-text)' }}>
@@ -161,51 +214,8 @@ export default function ShoppingList() {
 
       {/* Items list */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        {items.map(item => (
-          <div key={item.id} style={{
-            // spuntata: fondo scuro invece della trasparenza (resta leggibile)
-            background: item.checked ? 'var(--c-bar)' : 'var(--c-surface)',
-            padding: '10px 8px 10px 6px', borderRadius: 'var(--radius-control)', display: 'flex', alignItems: 'center', gap: '8px'
-          }}>
-            <button 
-              onClick={() => toggleItemCheck(item.id, !item.checked)}
-              style={{ background: 'none', border: 'none', color: item.checked ? 'var(--c-brand)' : 'var(--c-muted)', width: '44px', height: '44px', flexShrink: 0, display: 'grid', placeItems: 'center', cursor: 'pointer' }}
-            >
-              {item.checked ? <CheckCircle2 size={24} /> : <Circle size={24} />}
-            </button>
-            
-            <span style={{ flex: 1, minWidth: 0, fontSize: '1.05rem', fontWeight: 600, color: item.checked ? 'var(--c-muted)' : 'var(--c-text)', textDecoration: item.checked ? 'line-through' : 'none' }}>
-              {item.name}
-              {!item.checked && giaInCasa(item.name) > 0 && (
-                <span style={{ display: 'block', fontSize: '0.8125rem', color: 'var(--c-muted)', fontWeight: 600, marginTop: '2px' }}>
-                  {t('shopping.already_have', { count: giaInCasa(item.name) })}
-                </span>
-              )}
-              {!item.checked && <OffertaSuVoce trovate={offerteVoce(item.name)} prima={prima} />}
-            </span>
-
-            {item.checked && (
-              <button 
-                onClick={() => setTransferItem({ id: item.id, name: item.name })}
-                style={{
-                  background: 'var(--c-accent)', color: 'var(--c-accent-ink)', border: 'none',
-                  minHeight: '40px', padding: '8px 12px', borderRadius: 'var(--radius-pill)', fontSize: '0.875rem', fontWeight: 700, flexShrink: 0,
-                  display: 'flex', alignItems: 'center', gap: '6px', cursor: 'pointer'
-                }}
-              >
-                {t('shopping.to_fridge')} <ArrowRight size={14} aria-hidden="true" />
-              </button>
-            )}
-
-            <button 
-              onClick={() => removeItem(item.id)}
-              style={{ background: 'none', border: 'none', color: 'var(--c-muted)', width: '44px', height: '44px', flexShrink: 0, display: 'grid', placeItems: 'center', cursor: 'pointer' }}
-            >
-              <Trash2 size={20} />
-            </button>
-          </div>
-        ))}
-        {items.length === 0 && (
+        {voci.map(riga)}
+        {voci.length === 0 && (
           <div style={{ textAlign: 'center', padding: '40px 20px', color: 'var(--c-muted)' }}>
             <ShoppingCart size={48} aria-hidden="true" style={{ marginBottom: '16px', color: 'var(--c-rule)' }} />
             <p>{t('shopping.empty')}</p>
@@ -213,8 +223,28 @@ export default function ShoppingList() {
         )}
       </div>
 
+      {carrello.length > 0 && (
+        <section aria-labelledby="titolo-carrello" style={{ marginTop: 24 }}>
+          <h2 id="titolo-carrello" style={{ margin: '0 0 4px', fontSize: '1.3rem' }}>{t('offers.cart_title', { defaultValue: 'Carrello offerte' })}</h2>
+          <p style={{ margin: '0 0 12px', color: 'var(--c-muted)', fontSize: '0.9rem' }}>{t('offers.cart_sub', { defaultValue: 'Le offerte che hai scelto dai volantini, per supermercato.' })}</p>
+          {negozi.map((c) => (
+            <div key={c} style={{ marginBottom: 16 }}>
+              <h3 style={{ margin: '0 0 8px', fontSize: '1rem', display: 'flex', alignItems: 'center', gap: 6 }}>
+                {c === prima && <Star size={14} fill="var(--c-muted)" color="var(--c-muted)" aria-hidden="true" />}{nomeCatena(c)}
+              </h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                {carrello.filter((i) => i.offerta!.catena === c).map(riga)}
+              </div>
+            </div>
+          ))}
+        </section>
+      )}
+
       {catene.length > 0 && (
-        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(nome) => addItem(nome).catch((e) => { useToastStore.getState().showToast(t('common.save_error'), 'error'); throw e; })} />
+        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(o) => {
+          const { id: _id, nome, ...offerta } = o;
+          return addItem(nome, 1, null, offerta).catch((e) => { useToastStore.getState().showToast(t('common.save_error'), 'error'); throw e; });
+        }} />
       )}
       <NegoziVicini scelte={catene} prima={prima} />
 
@@ -230,5 +260,24 @@ export default function ShoppingList() {
 
       {showWallet && <LoyaltyWalletModal onClose={() => setShowWallet(false)} />}
     </div>
+  );
+}
+
+// Sotto una voce del carrello: supermercato, prezzo e periodo del volantino
+function OffertaPresa({ o }: { o: OffertaSalvata }) {
+  const { t } = useTranslation();
+  const scaduta = o.valida_al < new Date().toLocaleDateString('sv-SE');
+  const quando = o.valida_dal
+    ? t('offers.from_to', { defaultValue: 'dal {{a}} al {{b}}', a: giornoMese(o.valida_dal), b: giornoMese(o.valida_al) })
+    : t('offers.until', { defaultValue: 'fino al {{d}}', d: giornoMese(o.valida_al) });
+  return (
+    <span style={{ display: 'block', marginTop: 4, fontSize: '0.875rem', fontWeight: 500, color: 'var(--c-muted)', textDecoration: 'none' }}>
+      <b className="num" style={{ color: 'var(--c-text)', fontSize: '1rem' }}>{euro(o.prezzo)}</b>
+      {o.prezzo_pieno && o.prezzo_pieno > o.prezzo && <s style={{ marginLeft: 6 }}>{euro(o.prezzo_pieno)}</s>}
+      {o.formato ? `, ${o.formato}` : ''}, {nomeCatena(o.catena)}
+      <span style={{ display: 'block', fontWeight: scaduta ? 700 : 500 }}>
+        {quando}{scaduta && ` · ${t('offers.expired', { defaultValue: 'offerta scaduta' })}`}
+      </span>
+    </span>
   );
 }

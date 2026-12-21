@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 import { supabase } from '../lib/supabase';
 import { useAuthStore } from './authStore';
+import type { Offerta } from '../utils/offerte';
+
+// Copia dell'offerta presa dal volantino: resta anche quando il volantino scade
+export type OffertaSalvata = Omit<Offerta, 'id' | 'nome'>;
 
 export interface ShoppingItem {
   id: string;
@@ -10,6 +14,7 @@ export interface ShoppingItem {
   unit: string | null;
   checked: boolean;
   created_at: string;
+  offerta?: OffertaSalvata | null;
 }
 
 interface ShoppingState {
@@ -17,7 +22,7 @@ interface ShoppingState {
   loading: boolean;
   error: string | null;
   fetchItems: () => Promise<void>;
-  addItem: (name: string, quantity?: number, unit?: string | null) => Promise<void>;
+  addItem: (name: string, quantity?: number, unit?: string | null, offerta?: OffertaSalvata | null) => Promise<void>;
   toggleItemCheck: (id: string, checked: boolean) => Promise<void>;
   removeItem: (id: string) => Promise<void>;
 }
@@ -45,7 +50,7 @@ export const useShoppingStore = create<ShoppingState>((set) => ({
     set({ items: data as ShoppingItem[], loading: false });
   },
 
-  addItem: async (name: string, quantity = 1, unit = null) => {
+  addItem: async (name: string, quantity = 1, unit = null, offerta = null) => {
     const { session } = useAuthStore.getState();
     if (!session) return;
 
@@ -53,7 +58,7 @@ export const useShoppingStore = create<ShoppingState>((set) => ({
 
     const { data, error } = await supabase
       .from('shopping_items')
-      .insert([{ user_id: session.user.id, family_id: familyId, name, quantity, unit }])
+      .insert([{ user_id: session.user.id, family_id: familyId, name, quantity, unit, ...(offerta ? { offerta } : {}) }])
       .select()
       .single();
 

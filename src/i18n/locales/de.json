@@ -617,6 +617,10 @@
     "on_list": "{{n}} Produkte deiner Liste sind im Angebot",
     "no_flyer": "Prospekt noch nicht verbunden: nur Geschäfte in der Nähe",
     "disclaimer": "Preise aus den Prospekten, sie können sich ändern: bitte im Geschäft prüfen.",
-    "from_to": "vom {{a}} bis {{b}}"
+    "from_to": "vom {{a}} bis {{b}}",
+    "add_cart": "{{p}} in den Angebotskorb legen",
+    "cart_title": "Angebotskorb",
+    "cart_sub": "Deine Angebote aus den Prospekten, nach Supermarkt.",
+    "expired": "Angebot abgelaufen"
   }
 }

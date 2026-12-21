@@ -128,7 +128,7 @@ export function SceltaSupermercati({ onClose }: { onClose: () => void }) {
 
 export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
   prima: string | null;
-  onAggiungi: (nome: string) => Promise<void>;
+  onAggiungi: (o: Offerta) => Promise<void>;
   giaInCasa: (nome: string) => number;
 }) {
   const { t } = useTranslation();
@@ -178,8 +178,8 @@ export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
                 <div className="num" style={{ color: GIALLO, fontSize: '1.25rem' }}>{euro(o.prezzo)}</div>
                 {o.prezzo_pieno && o.prezzo_pieno > o.prezzo && <div style={{ fontSize: '0.8125rem', color: 'var(--c-muted)', textDecoration: 'line-through' }}>{euro(o.prezzo_pieno)}</div>}
               </div>
-              <button disabled={fatto} aria-label={t('offers.add', { defaultValue: 'Aggiungi {{p}} alla lista', p: o.nome })}
-                onClick={async () => { await onAggiungi(o.nome); setAggiunte((a) => [...a, o.id]); }}
+              <button disabled={fatto} aria-label={t('offers.add_cart', { defaultValue: 'Metti {{p}} nel carrello offerte', p: o.nome })}
+                onClick={async () => { await onAggiungi(o); setAggiunte((a) => [...a, o.id]); }}
                 style={{ width: 44, height: 44, borderRadius: 'var(--radius-control)', border: 'none', background: fatto ? 'var(--c-bar)' : 'var(--c-accent)', color: fatto ? 'var(--c-brand)' : 'var(--c-accent-ink)', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: fatto ? 'default' : 'pointer', flexShrink: 0 }}>
                 {fatto ? <Check size={20} aria-hidden="true" /> : <Plus size={20} aria-hidden="true" />}
               </button>

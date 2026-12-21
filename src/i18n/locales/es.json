@@ -617,6 +617,10 @@
     "on_list": "{{n}} productos de tu lista están en oferta",
     "no_flyer": "Folleto aún no conectado: solo tiendas cercanas",
     "disclaimer": "Precios de los folletos, pueden cambiar: compruébalo en la tienda.",
-    "from_to": "del {{a}} al {{b}}"
+    "from_to": "del {{a}} al {{b}}",
+    "add_cart": "Añadir {{p}} al carrito de ofertas",
+    "cart_title": "Carrito de ofertas",
+    "cart_sub": "Las ofertas que elegiste de los folletos, por supermercado.",
+    "expired": "oferta caducada"
   }
 }

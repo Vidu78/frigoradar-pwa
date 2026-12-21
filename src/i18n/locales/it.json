@@ -623,6 +623,10 @@
     "on_list": "{{n}} prodotti della tua lista sono in offerta",
     "no_flyer": "Volantino non ancora collegato: solo negozi vicini",
     "disclaimer": "Prezzi dai volantini, possono cambiare: verifica in negozio.",
-    "from_to": "dal {{a}} al {{b}}"
+    "from_to": "dal {{a}} al {{b}}",
+    "add_cart": "Metti {{p}} nel carrello offerte",
+    "cart_title": "Carrello offerte",
+    "cart_sub": "Le offerte che hai scelto dai volantini, per supermercato.",
+    "expired": "offerta scaduta"
   }
 }
