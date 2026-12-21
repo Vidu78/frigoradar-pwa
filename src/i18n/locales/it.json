@@ -627,6 +627,13 @@
     "add_cart": "Metti {{p}} nel carrello offerte",
     "cart_title": "Carrello offerte",
     "cart_sub": "Le offerte che hai scelto dai volantini, per supermercato.",
-    "expired": "offerta scaduta"
+    "expired": "offerta scaduta",
+    "tab_list": "La mia lista",
+    "tab_flyers": "Volantini",
+    "flyers_title": "Offerte dei volantini",
+    "filter": "Filtra per supermercato",
+    "all": "Tutti",
+    "show_more": "Mostra altre offerte ({{n}})",
+    "added_cart": "Messa nel carrello offerte, in «La mia lista»"
   }
 }

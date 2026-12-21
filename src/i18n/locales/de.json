@@ -621,6 +621,13 @@
     "add_cart": "{{p}} in den Angebotskorb legen",
     "cart_title": "Angebotskorb",
     "cart_sub": "Deine Angebote aus den Prospekten, nach Supermarkt.",
-    "expired": "Angebot abgelaufen"
+    "expired": "Angebot abgelaufen",
+    "tab_list": "Meine Liste",
+    "tab_flyers": "Prospekte",
+    "flyers_title": "Angebote aus den Prospekten",
+    "filter": "Nach Supermarkt filtern",
+    "all": "Alle",
+    "show_more": "Weitere Angebote ({{n}})",
+    "added_cart": "Im Angebotskorb unter «Meine Liste»"
   }
 }

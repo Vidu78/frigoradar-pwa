@@ -32,6 +32,8 @@ export default function ShoppingList() {
   const { offerte, caricate, carica, scelta } = useOfferteStore();
   const { catene, prima } = scelta();
   const [sceltaAperta, setSceltaAperta] = useState(false);
+  // Chi non ha ancora scelto i supermercati parte dalla lista; il cambio vista e' in alto
+  const [vista, setVista] = useState<'lista' | 'volantini'>('lista');
   useEffect(() => { void carica(); }, [carica]);
   const offerteVoce = (name: string) => offertePer(name, offerte, prima);
   // Carrello offerte: le voci prese dai volantini, divise per supermercato
@@ -154,7 +156,21 @@ export default function ShoppingList() {
         </button>
       </div>
 
+      {/* Due viste: la lista e i volantini, cosi' le offerte non stanno in fondo alla pagina */}
+      <div role="tablist" aria-label={t('shopping.title')} style={{ display: 'flex', gap: 4, padding: 4, marginBottom: 20, background: 'var(--c-surface)', borderRadius: 'var(--radius-pill)' }}>
+        {([['lista', t('offers.tab_list', { defaultValue: 'La mia lista' }), voci.filter((i) => !i.checked).length + carrello.length],
+          ['volantini', t('offers.tab_flyers', { defaultValue: 'Volantini' }), offerte.length]] as const).map(([v, label, n]) => (
+          <button key={v} role="tab" aria-selected={vista === v} onClick={() => setVista(v)}
+            style={{ flex: 1, minHeight: 44, border: 'none', borderRadius: 'var(--radius-pill)', cursor: 'pointer', fontWeight: 700, fontSize: '0.95rem',
+              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
+              background: vista === v ? 'var(--c-accent)' : 'transparent', color: vista === v ? 'var(--c-accent-ink)' : 'var(--c-text)' }}>
+            {v === 'volantini' ? <Tag size={16} aria-hidden="true" /> : <ShoppingCart size={16} aria-hidden="true" />}
+            {label}{n > 0 && <span className="num" style={{ opacity: 0.8 }}>{n}</span>}
+          </button>
+        ))}
+      </div>
 
+      {vista === 'volantini' && (<>
       {/* I tuoi supermercati */}
       {catene.length === 0 ? (
         <button onClick={() => setSceltaAperta(true)} style={{
@@ -181,14 +197,27 @@ export default function ShoppingList() {
           <button onClick={() => setSceltaAperta(true)} style={{ background: 'none', border: 'none', color: 'var(--c-accent)', fontWeight: 700, fontSize: '0.9rem', cursor: 'pointer', minHeight: '44px', padding: '0 8px', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
             {t('offers.change', { defaultValue: 'Cambia' })}
           </button>
-          {caricate && inOfferta > 0 && (<>
-            <p style={{ width: '100%', margin: '6px 0 0', color: 'var(--c-text)', fontWeight: 700, fontSize: '0.95rem' }}>
-              <Tag size={15} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6, color: 'var(--c-muted)' }} />
-              {t('offers.on_list', { defaultValue: '{{n}} prodotti della tua lista sono in offerta', n: inOfferta })}
-            </p>
-            <p style={{ width: '100%', margin: '2px 0 0', color: 'var(--c-muted)', fontSize: '0.8125rem' }}>{t('offers.disclaimer')}</p>
-          </>)}
         </div>
+      )}
+
+      {catene.length > 0 && (
+        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(o) => {
+          const { id: _id, nome, ...offerta } = o;
+          return addItem(nome, 1, null, offerta)
+            .then(() => useToastStore.getState().showToast(t('offers.added_cart', { defaultValue: 'Messa nel carrello offerte, in «La mia lista»' }), 'success'))
+            .catch((e) => { useToastStore.getState().showToast(t('common.save_error'), 'error'); throw e; });
+        }} />
+      )}
+      <NegoziVicini scelte={catene} prima={prima} />
+      </>)}
+
+      {vista === 'lista' && (<>
+      {caricate && inOfferta > 0 && (
+        <button onClick={() => setVista('volantini')} style={{ width: '100%', textAlign: 'left', marginBottom: 16, padding: '12px 16px', borderRadius: 'var(--radius-card)', background: 'var(--c-surface)', border: 'none', color: 'var(--c-text)', cursor: 'pointer', font: 'inherit', fontWeight: 700 }}>
+          <Tag size={15} aria-hidden="true" style={{ verticalAlign: '-2px', marginRight: 6, color: 'var(--c-muted)' }} />
+          {t('offers.on_list', { defaultValue: '{{n}} prodotti della tua lista sono in offerta', n: inOfferta })}
+          <span style={{ display: 'block', marginTop: 2, color: 'var(--c-muted)', fontSize: '0.8125rem', fontWeight: 500 }}>{t('offers.disclaimer')}</span>
+        </button>
       )}
 
       {/* Add form */}
@@ -239,14 +268,7 @@ export default function ShoppingList() {
           ))}
         </section>
       )}
-
-      {catene.length > 0 && (
-        <CercaOfferte prima={prima} giaInCasa={giaInCasa} onAggiungi={(o) => {
-          const { id: _id, nome, ...offerta } = o;
-          return addItem(nome, 1, null, offerta).catch((e) => { useToastStore.getState().showToast(t('common.save_error'), 'error'); throw e; });
-        }} />
-      )}
-      <NegoziVicini scelte={catene} prima={prima} />
+      </>)}
 
       {sceltaAperta && <SceltaSupermercati onClose={() => setSceltaAperta(false)} />}
 

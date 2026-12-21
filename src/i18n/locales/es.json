@@ -621,6 +621,13 @@
     "add_cart": "Añadir {{p}} al carrito de ofertas",
     "cart_title": "Carrito de ofertas",
     "cart_sub": "Las ofertas que elegiste de los folletos, por supermercado.",
-    "expired": "oferta caducada"
+    "expired": "oferta caducada",
+    "tab_list": "Mi lista",
+    "tab_flyers": "Folletos",
+    "flyers_title": "Ofertas de los folletos",
+    "filter": "Filtrar por supermercado",
+    "all": "Todos",
+    "show_more": "Ver más ofertas ({{n}})",
+    "added_cart": "Añadida al carrito de ofertas en «Mi lista»"
   }
 }

@@ -616,6 +616,13 @@
     "add_cart": "把 {{p}} 加入优惠购物车",
     "cart_title": "优惠购物车",
     "cart_sub": "你从传单中选的优惠，按超市分组。",
-    "expired": "优惠已过期"
+    "expired": "优惠已过期",
+    "tab_list": "我的清单",
+    "tab_flyers": "传单",
+    "flyers_title": "传单优惠",
+    "filter": "按超市筛选",
+    "all": "全部",
+    "show_more": "显示更多优惠（{{n}}）",
+    "added_cart": "已加入「我的清单」中的优惠购物车"
   }
 }

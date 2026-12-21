@@ -616,6 +616,13 @@
     "add_cart": "{{p}} をお得カートに入れる",
     "cart_title": "お得カート",
     "cart_sub": "チラシから選んだお得情報（スーパー別）。",
-    "expired": "期限切れ"
+    "expired": "期限切れ",
+    "tab_list": "マイリスト",
+    "tab_flyers": "チラシ",
+    "flyers_title": "チラシのお得情報",
+    "filter": "スーパーで絞り込む",
+    "all": "すべて",
+    "show_more": "さらに表示（{{n}}）",
+    "added_cart": "「マイリスト」のお得カートに追加しました"
   }
 }

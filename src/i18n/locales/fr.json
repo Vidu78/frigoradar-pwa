@@ -621,6 +621,13 @@
     "add_cart": "Mettre {{p}} dans le panier promos",
     "cart_title": "Panier promos",
     "cart_sub": "Les promos choisies dans les prospectus, par supermarché.",
-    "expired": "promo expirée"
+    "expired": "promo expirée",
+    "tab_list": "Ma liste",
+    "tab_flyers": "Prospectus",
+    "flyers_title": "Promos des prospectus",
+    "filter": "Filtrer par supermarché",
+    "all": "Tous",
+    "show_more": "Voir plus de promos ({{n}})",
+    "added_cart": "Ajoutée au panier promos dans «Ma liste»"
   }
 }

@@ -88,7 +88,8 @@ export function SceltaSupermercati({ onClose }: { onClose: () => void }) {
           {t('offers.where_sub', { defaultValue: 'Scegli i tuoi supermercati e tocca la stella su quello dove vai più spesso: le sue offerte vengono mostrate per prime.' })}
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          {CATENE.map((c) => {
+          {/* prima le catene col volantino collegato: sono quelle che danno offerte */}
+          {[...CATENE].sort((a, b) => Number(!!b.volantino) - Number(!!a.volantino)).map((c) => {
             const on = s.catene.includes(c.id);
             const prima = s.prima === c.id;
             return (
@@ -134,16 +135,23 @@ export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
   const { t } = useTranslation();
   const { offerte } = useOfferteStore();
   const [q, setQ] = useState('');
+  const [cat, setCat] = useState<string | null>(null);
+  const [quante, setQuante] = useState(30);
   const [aggiunte, setAggiunte] = useState<number[]>([]);
   const cerca = q.trim();
-  const risultati = cerca.length < 2 ? [] : offerte
-    .filter((o) => corrisponde(cerca, o.nome) || o.nome.toLowerCase().includes(cerca.toLowerCase()))
-    .sort((a, b) => Number(b.catena === prima) - Number(a.catena === prima) || a.prezzo - b.prezzo)
-    .slice(0, 30);
+  // Senza ricerca si sfoglia il volantino: prima scelta in cima, poi i piu' scontati
+  const sconto = (o: Offerta) => (o.prezzo_pieno && o.prezzo_pieno > o.prezzo ? 1 - o.prezzo / o.prezzo_pieno : 0);
+  const catenePresenti = [...new Set(offerte.map((o) => o.catena))];
+  const tutti = offerte
+    .filter((o) => !cat || o.catena === cat)
+    .filter((o) => cerca.length < 2 || corrisponde(cerca, o.nome) || o.nome.toLowerCase().includes(cerca.toLowerCase()))
+    .sort((a, b) => Number(b.catena === prima) - Number(a.catena === prima)
+      || (cerca.length < 2 ? sconto(b) - sconto(a) : a.prezzo - b.prezzo));
+  const risultati = tutti.slice(0, quante);
 
   return (
     <section aria-labelledby="titolo-cerca" style={{ ...pannello, marginTop: 24 }}>
-      <h2 id="titolo-cerca" style={{ margin: '0 0 4px', fontSize: '1.3rem' }}>{t('offers.search_title', { defaultValue: 'Cerca nei volantini' })}</h2>
+      <h2 id="titolo-cerca" style={{ margin: '0 0 4px', fontSize: '1.3rem' }}>{t('offers.flyers_title', { defaultValue: 'Offerte dei volantini' })}</h2>
       <p style={{ margin: '0 0 12px', color: 'var(--c-muted)', fontSize: '0.9rem' }}>
         {t('offers.search_count', { defaultValue: '{{n}} offerte valide nei tuoi supermercati', n: offerte.length })}
       </p>
@@ -155,6 +163,18 @@ export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
           placeholder={t('offers.search_ph', { defaultValue: 'Pasta, latte, detersivo…' })}
           className="input-field" style={{ width: '100%', paddingLeft: 42 }} />
       </div>
+      {catenePresenti.length > 1 && (
+        <div role="group" aria-label={t('offers.filter', { defaultValue: 'Filtra per supermercato' })}
+          style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
+          {[null, ...catenePresenti].map((c) => (
+            <button key={c ?? 'tutti'} onClick={() => { setCat(c); setQuante(30); }} aria-pressed={cat === c}
+              style={{ minHeight: 40, padding: '6px 14px', borderRadius: 'var(--radius-pill)', border: 'none', cursor: 'pointer', fontWeight: 700, fontSize: '0.875rem',
+                background: cat === c ? 'var(--c-accent)' : 'var(--c-bar)', color: cat === c ? 'var(--c-accent-ink)' : 'var(--c-text)' }}>
+              {c ? nomeCatena(c) : t('offers.all', { defaultValue: 'Tutti' })}
+            </button>
+          ))}
+        </div>
+      )}
       {cerca.length >= 2 && !risultati.length && (
         <p style={{ margin: '12px 0 0', color: 'var(--c-muted)', fontSize: '0.9rem' }}>
           {t('offers.none', { defaultValue: 'Nessuna offerta per "{{q}}" nei volantini di questa settimana.', q: cerca })}
@@ -187,6 +207,12 @@ export function CercaOfferte({ prima, onAggiungi, giaInCasa }: {
           );
         })}
       </ul>
+      {tutti.length > quante && (
+        <button onClick={() => setQuante(quante + 30)} className="btn-secondary"
+          style={{ width: '100%', marginTop: 12, minHeight: 44 }}>
+          {t('offers.show_more', { defaultValue: 'Mostra altre offerte ({{n}})', n: tutti.length - quante })}
+        </button>
+      )}
     </section>
   );
 }

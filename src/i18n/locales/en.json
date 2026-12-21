@@ -627,6 +627,13 @@
     "add_cart": "Put {{p}} in your deals cart",
     "cart_title": "Deals cart",
     "cart_sub": "The deals you picked from the flyers, by supermarket.",
-    "expired": "deal expired"
+    "expired": "deal expired",
+    "tab_list": "My list",
+    "tab_flyers": "Flyers",
+    "flyers_title": "Flyer deals",
+    "filter": "Filter by supermarket",
+    "all": "All",
+    "show_more": "Show more deals ({{n}})",
+    "added_cart": "Added to the deals cart in «My list»"
   }
 }
