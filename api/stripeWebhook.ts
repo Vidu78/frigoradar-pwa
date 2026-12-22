@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { segnala } from '../lib/segnala.js';
+import { avvisoPagamento } from '../lib/avvisoPagamento.js';
 
 // Il piano lo decide solo questo file, e solo dopo aver verificato la firma di
 // Stripe: e' l'unico punto autorizzato a scrivere households.plan.
@@ -76,6 +77,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
             plan: 'pro',
             pro_since: new Date().toISOString(),
             stripe_customer_id: typeof s.customer === 'string' ? s.customer : null,
+          });
+          await avvisoPagamento({
+            tipo: 'nuovo',
+            canale: 'Stripe',
+            importo: s.amount_total != null ? `${(s.amount_total / 100).toFixed(2).replace('.', ',')} ${(s.currency ?? '').toUpperCase()}` : undefined,
+            prova: !s.livemode,
+            famiglia: householdId,
           });
         }
         break;
