@@ -529,7 +529,13 @@
     "ai_msg": "AI photos, receipts and AI Chef recipes are included in FrigoRadar PRO: €4.99/month or €39.99/year, cancel anytime.",
     "ai_store": "AI features are not available in this version of the app.",
     "status_active": "Subscription active",
-    "status_off": "Not active"
+    "status_off": "Not active",
+    "cta_monthly_price": "Go PRO: {{price}}/month",
+    "cta_yearly_price": "Or {{price}}/year",
+    "restore": "Restore purchases",
+    "restore_none": "No active subscription to restore for this Apple ID.",
+    "need_account": "To subscribe, first create an account from your Profile, so PRO stays yours on every device.",
+    "legal_note_apple": "Payment is charged to your Apple ID. The subscription renews automatically at the same price unless cancelled at least 24 hours before it ends; you can cancel in Settings > Apple ID > Subscriptions."
   },
   "credits": {
     "title": "Daily limit reached",

@@ -5,7 +5,13 @@ import { Sparkles, Refrigerator, Camera, CheckCircle2, ChevronLeft, Loader2, Sta
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useDialogStore } from '../store/dialogStore';
 import { useTranslation } from 'react-i18next';
-import { nienteAcquisto } from '../lib/nativeApp';
+import { nienteAcquisto, acquistoApple, askNativeApp } from '../lib/nativeApp';
+import { supabase } from '../lib/supabase';
+
+const SKU_MESE = 'it.frigoradar.app.pro.monthly';
+const SKU_ANNO = 'it.frigoradar.app.pro.yearly';
+// guscio iOS 1.2.0: il PRO si compra con Apple (StoreKit), il server verifica
+const apple = acquistoApple();
 
 // ponytail: dentro la app Android (TWA) Google Play pretende il suo billing,
 // quindi li' l'acquisto Stripe non si mostra affatto. Il referrer c'e' solo
@@ -66,7 +72,59 @@ export default function ProUpgradePage({ scaduto = false, onAccount }: { scaduto
     }
   };
 
+  // Prezzi localizzati da Apple (li mostra lo store, non noi a mano)
+  const [prezzi, setPrezzi] = useState<Record<string, string>>({});
+  useEffect(() => {
+    if (!apple) return;
+    const suPrezzi = (e: Event) => {
+      const lista = (e as CustomEvent).detail as { id: string; price: string }[];
+      setPrezzi(Object.fromEntries((lista || []).map((p) => [p.id, p.price])));
+    };
+    // esito di acquisto o ripristino: il piano lo ha gia' scritto il server
+    const suEsito = async (e: Event) => {
+      const d = (e as CustomEvent).detail as { ok: boolean; cancelled?: boolean; restore?: boolean; error?: string };
+      if (d.ok) {
+        setAttesaPagamento(true);
+        for (let i = 0; i < 5; i++) {
+          if (await refreshPlan()) break;
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+        setAttesaPagamento(false);
+      } else if (!d.cancelled) {
+        showDialog({
+          title: t('common.error'),
+          message: d.restore && !d.error ? t('pro.restore_none') : d.error || t('pro.checkout_error'),
+          type: 'danger', isAlert: true, confirmText: 'Ok'
+        });
+      }
+      setLoading(false);
+    };
+    window.addEventListener('native-iap-products', suPrezzi);
+    window.addEventListener('native-iap', suEsito);
+    askNativeApp({ type: 'iap-products' });
+    return () => {
+      window.removeEventListener('native-iap-products', suPrezzi);
+      window.removeEventListener('native-iap', suEsito);
+    };
+  }, [refreshPlan, showDialog, t]);
+
+  const compraApple = async (sku: string | null) => {
+    const { data } = await supabase.auth.getSession();
+    const utente = data.session?.user;
+    // l'abbonamento si lega a un account: un ospite pagherebbe senza poterlo ritrovare
+    if (!utente || utente.is_anonymous) {
+      showDialog({ title: t('pro.title'), message: t('pro.need_account'), type: 'info', isAlert: true, confirmText: 'Ok' });
+      return;
+    }
+    setLoading(true);
+    const token = data.session!.access_token;
+    if (!sku) return askNativeApp({ type: 'iap-restore', token });
+    const famiglia = String(utente.user_metadata?.family_id || utente.id);
+    askNativeApp({ type: 'iap-buy', sku, account: famiglia, token });
+  };
+
   const handleUpgrade = async (piano: 'mensile' | 'annuale' = 'mensile') => {
+    if (apple) return compraApple(piano === 'annuale' ? SKU_ANNO : SKU_MESE);
     setLoading(true);
     try {
       const res = await fetch('/api/createCheckout', {
@@ -173,7 +231,7 @@ export default function ProUpgradePage({ scaduto = false, onAccount }: { scaduto
           </p>
           {/* nelle app (iOS/Android) niente link alla gestione Stripe: Apple e Play lo contano come acquisto esterno */}
           {!niente_acquisto && <button
-            onClick={apriGestione}
+            onClick={apple ? () => askNativeApp({ type: 'iap-manage' }) : apriGestione}
             disabled={loading}
             className="btn-secondary"
             style={{ marginTop: '8px', width: '100%', background: 'transparent', fontSize: '0.95rem' }}
@@ -207,7 +265,7 @@ export default function ProUpgradePage({ scaduto = false, onAccount }: { scaduto
             fontFamily: 'var(--font-display)', fontSize: '1.3rem', fontWeight: 800
           }}
         >
-          {loading ? <Loader2 size={24} className="animate-spin" /> : t('pro.cta_monthly')}
+          {loading ? <Loader2 size={24} className="animate-spin" /> : apple && prezzi[SKU_MESE] ? t('pro.cta_monthly_price', { price: prezzi[SKU_MESE] }) : t('pro.cta_monthly')}
         </button>
         <button
           onClick={() => handleUpgrade('annuale')}
@@ -218,10 +276,19 @@ export default function ProUpgradePage({ scaduto = false, onAccount }: { scaduto
             color: 'var(--c-card-ink)', fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 800, cursor: 'pointer'
           }}
         >
-          {t('pro.cta_yearly')}
+          {apple && prezzi[SKU_ANNO] ? t('pro.cta_yearly_price', { price: prezzi[SKU_ANNO] }) : t('pro.cta_yearly')}
         </button>
+        {apple && (
+          <button
+            onClick={() => compraApple(null)}
+            disabled={loading}
+            style={{ width: '100%', marginTop: '8px', padding: '10px', minHeight: '44px', border: 'none', background: 'transparent', color: 'var(--c-card-ink)', fontSize: '0.95rem', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer' }}
+          >
+            {t('pro.restore')}
+          </button>
+        )}
         <p style={{ fontSize: '0.8125rem', color: 'var(--c-card-muted)', lineHeight: 1.5, margin: '12px 0 0', textAlign: 'center' }}>
-          {t('pro.legal_note', { manage: t('pro.manage') })}{' '}
+          {apple ? t('pro.legal_note_apple') : t('pro.legal_note', { manage: t('pro.manage') })}{' '}
           <a href="https://frigoradar.it/termini" target="_blank" rel="noopener" style={{ color: 'var(--c-card-ink)', fontWeight: 700 }}>{t('pro.terms_link')}</a>
           {' · '}
           <a href="https://frigoradar.it/privacy" target="_blank" rel="noopener" style={{ color: 'var(--c-card-ink)', fontWeight: 700 }}>{t('auth.privacy')}</a>

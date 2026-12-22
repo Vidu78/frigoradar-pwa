@@ -524,7 +524,13 @@
     "ai_msg": "AI 拍照、小票识别和 AI 厨师食谱包含在 FrigoRadar PRO 中：4.99 €/月 或 39.99 €/年，可随时取消。",
     "ai_store": "此版本的应用暂不提供 AI 功能。",
     "status_active": "订阅有效",
-    "status_off": "未开通"
+    "status_off": "未开通",
+    "cta_monthly_price": "Go PRO: {{price}}/month",
+    "cta_yearly_price": "Or {{price}}/year",
+    "restore": "Restore purchases",
+    "restore_none": "No active subscription to restore for this Apple ID.",
+    "need_account": "To subscribe, first create an account from your Profile, so PRO stays yours on every device.",
+    "legal_note_apple": "Payment is charged to your Apple ID. The subscription renews automatically at the same price unless cancelled at least 24 hours before it ends; you can cancel in Settings > Apple ID > Subscriptions."
   },
   "credits": {
     "title": "已达到每日上限",

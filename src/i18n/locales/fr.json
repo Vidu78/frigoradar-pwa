@@ -529,7 +529,13 @@
     "ai_msg": "Les photos IA, les tickets et les recettes du Chef IA sont inclus dans FrigoRadar PRO : 4,99 €/mois ou 39,99 €/an, résiliable à tout moment.",
     "ai_store": "Les fonctions IA ne sont pas disponibles dans cette version de l'appli.",
     "status_active": "Abonnement actif",
-    "status_off": "Inactif"
+    "status_off": "Inactif",
+    "cta_monthly_price": "Passer à PRO : {{price}}/mois",
+    "cta_yearly_price": "Ou {{price}}/an",
+    "restore": "Restaurer les achats",
+    "restore_none": "Aucun abonnement actif à restaurer pour cet identifiant Apple.",
+    "need_account": "Pour vous abonner, créez d'abord un compte (Profil > Créer un compte).",
+    "legal_note_apple": "Le paiement est débité sur votre identifiant Apple. L'abonnement se renouvelle automatiquement au même prix sauf résiliation au moins 24 heures avant l'échéance ; résiliez dans Réglages > Identifiant Apple > Abonnements."
   },
   "credits": {
     "title": "Limite quotidienne atteinte",

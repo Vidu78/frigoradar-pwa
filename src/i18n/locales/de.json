@@ -529,7 +529,13 @@
     "ai_msg": "KI-Fotos, Kassenbons und Rezepte vom KI-Koch sind in FrigoRadar PRO enthalten: 4,99 €/Monat oder 39,99 €/Jahr, jederzeit kündbar.",
     "ai_store": "KI-Funktionen sind in dieser Version der App nicht verfügbar.",
     "status_active": "Abo aktiv",
-    "status_off": "Nicht aktiv"
+    "status_off": "Nicht aktiv",
+    "cta_monthly_price": "PRO holen: {{price}}/Monat",
+    "cta_yearly_price": "Oder {{price}}/Jahr",
+    "restore": "Käufe wiederherstellen",
+    "restore_none": "Kein aktives Abo für diese Apple-ID zum Wiederherstellen.",
+    "need_account": "Lege zum Abonnieren zuerst ein Konto an (Profil > Konto erstellen).",
+    "legal_note_apple": "Die Zahlung wird über deine Apple-ID abgerechnet. Das Abo verlängert sich automatisch zum gleichen Preis, wenn du es nicht mindestens 24 Stunden vor Ablauf kündigst; kündigen unter Einstellungen > Apple-ID > Abonnements."
   },
   "credits": {
     "title": "Tageslimit erreicht",

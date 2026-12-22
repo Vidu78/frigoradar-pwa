@@ -524,7 +524,13 @@
     "ai_msg": "صور الذكاء الاصطناعي والإيصالات ووصفات الشيف الذكي متضمنة في FrigoRadar PRO: ‏4.99 € شهريًا أو 39.99 € سنويًا، ويمكنك الإلغاء متى شئت.",
     "ai_store": "ميزات الذكاء الاصطناعي غير متاحة في هذا الإصدار من التطبيق.",
     "status_active": "الاشتراك مفعّل",
-    "status_off": "غير مفعّل"
+    "status_off": "غير مفعّل",
+    "cta_monthly_price": "Go PRO: {{price}}/month",
+    "cta_yearly_price": "Or {{price}}/year",
+    "restore": "Restore purchases",
+    "restore_none": "No active subscription to restore for this Apple ID.",
+    "need_account": "To subscribe, first create an account from your Profile, so PRO stays yours on every device.",
+    "legal_note_apple": "Payment is charged to your Apple ID. The subscription renews automatically at the same price unless cancelled at least 24 hours before it ends; you can cancel in Settings > Apple ID > Subscriptions."
   },
   "credits": {
     "title": "تم بلوغ الحد اليومي",

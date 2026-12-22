@@ -529,7 +529,13 @@
     "ai_msg": "Las fotos con IA, los tiques y las recetas del Chef IA están incluidos en FrigoRadar PRO: 4,99 €/mes o 39,99 €/año, cancela cuando quieras.",
     "ai_store": "Las funciones de IA no están disponibles en esta versión de la app.",
     "status_active": "Suscripción activa",
-    "status_off": "No activa"
+    "status_off": "No activa",
+    "cta_monthly_price": "Hazte PRO: {{price}}/mes",
+    "cta_yearly_price": "O {{price}}/año",
+    "restore": "Restaurar compras",
+    "restore_none": "No hay ninguna suscripción activa para restaurar con este ID de Apple.",
+    "need_account": "Para suscribirte, crea primero una cuenta (Perfil > Crear cuenta).",
+    "legal_note_apple": "El pago se carga a tu ID de Apple. La suscripción se renueva automáticamente al mismo precio salvo que la canceles al menos 24 horas antes del vencimiento; puedes cancelarla en Ajustes > ID de Apple > Suscripciones."
   },
   "credits": {
     "title": "Límite diario alcanzado",

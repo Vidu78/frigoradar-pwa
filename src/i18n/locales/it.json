@@ -529,7 +529,13 @@
     "ai_msg": "Foto AI, scontrini e ricette dello Chef AI sono inclusi in FrigoRadar PRO: 4,99 €/mese o 39,99 €/anno, disdici quando vuoi.",
     "ai_store": "Le funzioni AI non sono disponibili in questa versione dell'app.",
     "status_active": "Abbonamento attivo",
-    "status_off": "Non attivo"
+    "status_off": "Non attivo",
+    "cta_monthly_price": "Passa a PRO: {{price}}/mese",
+    "cta_yearly_price": "Oppure {{price}}/anno",
+    "restore": "Ripristina acquisti",
+    "restore_none": "Nessun abbonamento attivo da ripristinare per questo ID Apple.",
+    "need_account": "Per abbonarti crea prima un account dal Profilo: così il PRO resta tuo su ogni dispositivo.",
+    "legal_note_apple": "Pagamento addebitato sul tuo ID Apple. L'abbonamento si rinnova automaticamente allo stesso prezzo se non lo disdici almeno 24 ore prima della scadenza; puoi disdirlo in Impostazioni > ID Apple > Abbonamenti."
   },
   "credits": {
     "title": "Limite giornaliero raggiunto",

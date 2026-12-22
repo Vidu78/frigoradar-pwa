@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useDialogStore } from '../store/dialogStore';
 import { useTranslation } from 'react-i18next';
-import { inNativeApp, askNativeApp, nienteAcquisto } from '../lib/nativeApp';
+import { inNativeApp, askNativeApp, appStore } from '../lib/nativeApp';
 
 export default function AuthPage() {
   const { t } = useTranslation();
@@ -218,7 +218,7 @@ export default function AuthPage() {
           {/* Ospite solo nelle app degli store (Apple 5.1.1(v)): sul web si entra con
               un account, cosi' la prova di 7 giorni e' una per persona e non si
               ricomincia a ogni nuovo ospite. */}
-          {nienteAcquisto() && (
+          {appStore() && (
             <button type="button" onClick={handleGuest} className="btn-secondary" disabled={loading} style={{ width: '100%', padding: '12px', marginTop: '12px', fontSize: '0.95rem' }}>
               {t('auth.guest')}
             </button>

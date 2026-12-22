@@ -524,7 +524,13 @@
     "ai_msg": "AI 写真、レシート、AI シェフのレシピは FrigoRadar PRO に含まれます：月額 4.99 € または年額 39.99 €、いつでも解約できます。",
     "ai_store": "このバージョンのアプリでは AI 機能は利用できません。",
     "status_active": "サブスクリプション有効",
-    "status_off": "無効"
+    "status_off": "無効",
+    "cta_monthly_price": "Go PRO: {{price}}/month",
+    "cta_yearly_price": "Or {{price}}/year",
+    "restore": "Restore purchases",
+    "restore_none": "No active subscription to restore for this Apple ID.",
+    "need_account": "To subscribe, first create an account from your Profile, so PRO stays yours on every device.",
+    "legal_note_apple": "Payment is charged to your Apple ID. The subscription renews automatically at the same price unless cancelled at least 24 hours before it ends; you can cancel in Settings > Apple ID > Subscriptions."
   },
   "credits": {
     "title": "1 日の上限に達しました",
