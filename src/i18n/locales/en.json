@@ -286,6 +286,7 @@
   },
   "auth": {
     "welcome_back": "Welcome back! Sign in to continue.",
+    "trial_promise": "7-day free trial, no card needed. The trial ends by itself.",
     "create_account": "Create your account.",
     "email": "Email",
     "email_placeholder": "e.g. mario@email.com",

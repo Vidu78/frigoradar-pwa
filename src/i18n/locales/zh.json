@@ -285,6 +285,7 @@
   },
   "auth": {
     "welcome_back": "欢迎回来！登录以继续。",
+    "trial_promise": "免费试用 7 天，无需银行卡。试用到期自动结束。",
     "create_account": "创建你的账户。",
     "email": "邮箱",
     "email_placeholder": "例如 mario@email.com",

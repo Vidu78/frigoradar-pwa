@@ -1,5 +1,9 @@
 # PERFORMANCE.md — FrigoRadar app (app.frigoradar.it)
 
+## 26/12/2026: pagina di accesso
+
+Un `sendBeacon` sulla pagina di accesso, nessuna libreria nuova.
+
 Data: 20/12/2026 · ramo `audit-dicembre-2026` · metodo: skill `verifica-prestazioni` (30 punti), `npm run build` (Vite 8) prima e dopo, `curl -sI` sul live, Obscura sulla build locale (`vite preview`).
 Correzioni nel commit `4e567b9` (perf). La landing `frigoradar.it` è un altro repo e non è stata toccata.
 

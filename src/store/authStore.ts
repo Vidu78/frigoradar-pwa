@@ -82,6 +82,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     });
 
     supabase.auth.onAuthStateChange((_event, session) => {
+      if (session && !session.user.is_anonymous) {
+        try { localStorage.setItem('frigoradar_conosciuto', '1'); } catch { /* memoria bloccata */ }
+      }
       set({
         session,
         // Stesso utente (es. preferenze salvate): il piano non cambia, niente lucchetto che lampeggia

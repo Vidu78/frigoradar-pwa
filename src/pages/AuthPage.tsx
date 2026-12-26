@@ -6,6 +6,11 @@ import { supabase } from '../lib/supabase';
 import { useDialogStore } from '../store/dialogStore';
 import { useTranslation } from 'react-i18next';
 import { inNativeApp, askNativeApp, appStore } from '../lib/nativeApp';
+import { contaVista } from '../lib/contatore';
+
+const conosciuto = () => {
+  try { return localStorage.getItem('frigoradar_conosciuto') === '1'; } catch { return true; }
+};
 
 export default function AuthPage() {
   const { t } = useTranslation();
@@ -13,7 +18,9 @@ export default function AuthPage() {
   const navigate = useNavigate();
   const { showDialog } = useDialogStore();
   
-  const [isLogin, setIsLogin] = useState(true);
+  // Chi non e' mai entrato da qui (o arriva da "Crea il mio frigo") parte dalla registrazione:
+  // prima "Prova gratis" portava a "Bentornato! Accedi per continuare".
+  const [isLogin, setIsLogin] = useState(() => !location.search.includes('registrati') && conosciuto());
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -30,6 +37,11 @@ export default function AuthPage() {
       navigate('/', { replace: true });
     }
   }, [session, isGuest, navigate]);
+
+  // Solo dal browser: nelle app degli store non si conta nulla.
+  useEffect(() => {
+    if (!session) contaVista(isLogin ? '/auth/accedi' : '/auth/registrati');
+  }, [session, isLogin]);
 
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,6 +119,10 @@ export default function AuthPage() {
           <p style={{ color: 'var(--c-text)', marginBottom: '16px', fontSize: '1.15rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
             {isLogin ? t('auth.welcome_back') : t('auth.create_account')}
           </p>
+          {/* La prova di 7 giorni e i prezzi valgono sul web, non nelle app degli store */}
+          {!isLogin && !appStore() && (
+            <p style={{ color: 'var(--c-text-2)', margin: '-8px 0 16px', fontSize: '0.95rem', lineHeight: 1.45 }}>{t('auth.trial_promise')}</p>
+          )}
 
           {error && (
             <div role="alert" style={{ padding: '12px 14px', borderRadius: 'var(--radius-control)', marginBottom: '20px', backgroundColor: 'var(--c-bar)', border: '1px solid var(--c-accent)', color: 'var(--c-text)', fontSize: '0.9rem' }}>

@@ -286,6 +286,7 @@
   },
   "auth": {
     "welcome_back": "Bentornato! Accedi per continuare.",
+    "trial_promise": "7 giorni di prova gratis, senza carta. La prova finisce da sola.",
     "create_account": "Crea il tuo account.",
     "email": "Email",
     "email_placeholder": "es. mario@email.com",

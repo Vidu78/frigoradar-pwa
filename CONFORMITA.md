@@ -1,5 +1,11 @@
 # CONFORMITA.md — FrigoRadar (app.frigoradar.it)
 
+## 26/12/2026: pagina di accesso
+
+- Chi non è mai entrato trova aperta la registrazione, con «7 giorni di prova gratis, senza carta. La prova finisce da sola.» (solo web, non nelle app degli store), in 10 lingue.
+- Contatore senza cookie sulla sola pagina di accesso dal browser; mai negli store né dentro il frigo. Informativa aggiornata su frigoradar.it/privacy.
+- Voce locale `frigoradar_conosciuto`: tecnica, descritta nell'informativa.
+
 Data: 20/12/2026 · ramo `audit-dicembre-2026` · metodo: skill `conformita-sito` + `~/.claude/regole-ogni-app.md`, lettura del codice, header e pagine live con `curl`, MX dei domini con `nslookup`, contrasti calcolati con la formula WCAG.
 Accanto a `SECURITY-AUDIT.md` (sicurezza) e `PERFORMANCE.md` (prestazioni).
 

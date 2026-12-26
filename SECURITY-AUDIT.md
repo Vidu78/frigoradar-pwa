@@ -1,5 +1,9 @@
 # Security audit — checklist 20 punti
 
+## 26/12/2026: pagina di accesso
+
+Solo client. CSP: aggiunto `https://cruscotto-fawn.vercel.app` a `connect-src`. Nessun dato dell'account nel contatore. `frigoradar_conosciuto` sceglie solo la scheda aperta.
+
 ## 31/10/2026 — release 1.3.0 (azioni anti-spreco nella scheda prodotto)
 
 Perimetro della modifica: solo client. Nuove scritture `update` su `inventory_items`

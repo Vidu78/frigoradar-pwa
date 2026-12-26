@@ -285,6 +285,7 @@
   },
   "auth": {
     "welcome_back": "おかえりなさい！ログインして続けましょう。",
+    "trial_promise": "7日間無料、カード不要。お試しは自動で終了します。",
     "create_account": "アカウントを作成しましょう。",
     "email": "メール",
     "email_placeholder": "例: mario@email.com",
